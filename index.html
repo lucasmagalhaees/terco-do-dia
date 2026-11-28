@@ -132,7 +132,7 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .btn[disabled]{opacity:.4;pointer-events:none}
 .mini{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:.8rem;min-height:36px;white-space:nowrap}
 .mini[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.med{margin:4px 0 8px;font-style:italic;color:var(--ink);font-size:1.18rem;line-height:1.55}
+.med{margin:4px 0 10px;color:var(--ink);font-size:clamp(1.14rem,4.4vw,1.28rem);line-height:1.6}
 .med .ref{font-style:normal;font-family:var(--display);font-size:.72rem;letter-spacing:.06em;color:var(--accent);margin-right:6px}
 .fruit{margin:0 0 6px;font-size:.82rem;color:var(--muted)}
 .timerow{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;margin:0 0 10px}
@@ -241,29 +241,29 @@ var PRAYERS = {
 
 var SETS = {
   gozosos:{ short:'Gozosos', name:{pt:'Mistérios Gozosos',la:'Mystéria Gaudii'}, days:'segunda e sábado', acc:'#d3a437', on:'#2b2117', items:[
-    {pt:'A Anunciação do Anjo a Maria',la:'Annuntiátio Angeli ad Maríam',ref:'Lc 1,26-38',fruto:'Humildade',med:'Neste mistério contemplamos o Anjo Gabriel anunciar a Maria que ela será a Mãe de Deus, e o seu sim: "Faça-se em mim segundo a vossa palavra."'},
-    {pt:'A Visitação de Maria a Isabel',la:'Visitátio Maríæ ad Elísabeth',ref:'Lc 1,39-56',fruto:'Caridade',med:'Neste mistério contemplamos Maria visitar sua prima Isabel, que a saúda bendita entre as mulheres, e o seu cântico, o Magnificat.'},
-    {pt:'O Nascimento de Jesus em Belém',la:'Nativitas Dómini in Béthlehem',ref:'Lc 2,1-20',fruto:'Pobreza',med:'Neste mistério contemplamos o nascimento de Jesus em Belém, deitado numa manjedoura e adorado pelos pastores.'},
-    {pt:'A Apresentação de Jesus no Templo',la:'Præsentátio Iesu in Templo',ref:'Lc 2,22-39',fruto:'Obediência',med:'Neste mistério contemplamos Maria e José apresentarem Jesus no Templo, reconhecido por Simeão como luz dos povos.'},
-    {pt:'O Encontro do Menino Jesus no Templo',la:'Invéntio Púeri Iesu in Templo',ref:'Lc 2,41-52',fruto:'Busca de Jesus',med:'Neste mistério contemplamos Maria e José encontrarem, após três dias, o Menino Jesus no Templo, entre os doutores.'}]},
+    {pt:'A Anunciação do Anjo a Maria',la:'Annuntiátio Angeli ad Maríam',ref:'Lc 1,26-38',fruto:'Humildade',med:'Neste mistério contemplamos o Anjo Gabriel anunciar a Maria que ela será a Mãe de Deus, e o seu sim: "Faça-se em mim segundo a vossa palavra."',medLa:'In hoc mystério contemplámur Angelum Gabriélem Maríæ annuntiáre eam Matrem Dei futúram esse, et eius assénsum: «Fiat mihi secúndum verbum tuum.»',frutoLa:'Humílitas'},
+    {pt:'A Visitação de Maria a Isabel',la:'Visitátio Maríæ ad Elísabeth',ref:'Lc 1,39-56',fruto:'Caridade',med:'Neste mistério contemplamos Maria visitar sua prima Isabel, que a saúda bendita entre as mulheres, e o seu cântico, o Magnificat.',medLa:'In hoc mystério contemplámur Maríam Elísabeth cognátam suam visitáre, quæ eam benedíctam inter mulíeres salútat, et eius cánticum, Magníficat.',frutoLa:'Cáritas'},
+    {pt:'O Nascimento de Jesus em Belém',la:'Nativitas Dómini in Béthlehem',ref:'Lc 2,1-20',fruto:'Pobreza',med:'Neste mistério contemplamos o nascimento de Jesus em Belém, deitado numa manjedoura e adorado pelos pastores.',medLa:'In hoc mystério contemplámur nativitátem Iesu in Béthlehem, in præsépio reclinátum et a pastóribus adorátum.',frutoLa:'Paupértas'},
+    {pt:'A Apresentação de Jesus no Templo',la:'Præsentátio Iesu in Templo',ref:'Lc 2,22-39',fruto:'Obediência',med:'Neste mistério contemplamos Maria e José apresentarem Jesus no Templo, reconhecido por Simeão como luz dos povos.',medLa:'In hoc mystério contemplámur Maríam et Ioseph Iesum in Templo præsentántes, a Simeóne ut lumen géntium agnítum.',frutoLa:'Oboediéntia'},
+    {pt:'O Encontro do Menino Jesus no Templo',la:'Invéntio Púeri Iesu in Templo',ref:'Lc 2,41-52',fruto:'Busca de Jesus',med:'Neste mistério contemplamos Maria e José encontrarem, após três dias, o Menino Jesus no Templo, entre os doutores.',medLa:'In hoc mystério contemplámur Maríam et Ioseph post tres dies Púerum Iesum in Templo inter doctóres inveniéntes.',frutoLa:'Iesum quǽrere'}]},
   luminosos:{ short:'Luminosos', name:{pt:'Mistérios Luminosos',la:'Mystéria Lucis'}, days:'quinta-feira', acc:'#3f73b0', on:'#ffffff', items:[
-    {pt:'O Batismo de Jesus no Jordão',la:'Baptísmus Iesu in Iordáne',ref:'Mt 3,13-17',fruto:'Fidelidade ao Batismo',med:'Neste mistério contemplamos o Batismo de Jesus no Jordão, quando o Pai o proclama: "Este é o meu Filho amado."'},
-    {pt:'As Bodas de Caná',la:'Núptiæ in Cana',ref:'Jo 2,1-12',fruto:'Confiança em Maria',med:'Neste mistério contemplamos as bodas de Caná, onde, por intercessão de Maria, Jesus transforma a água em vinho: "Fazei tudo o que Ele vos disser."'},
-    {pt:'O Anúncio do Reino de Deus',la:'Annuntiátio Regni Dei',ref:'Mc 1,14-15',fruto:'Conversão',med:'Neste mistério contemplamos Jesus anunciar o Reino de Deus e chamar à conversão: "Convertei-vos e crede no Evangelho."'},
-    {pt:'A Transfiguração de Jesus',la:'Transfiguratio Dómini',ref:'Mt 17,1-8',fruto:'Desejo da santidade',med:'Neste mistério contemplamos a Transfiguração de Jesus no monte, revelando a sua glória a Pedro, Tiago e João.'},
-    {pt:'A Instituição da Eucaristia',la:'Institútio Eucharístiæ',ref:'Mt 26,26-28',fruto:'Amor eucarístico',med:'Neste mistério contemplamos a instituição da Eucaristia na Última Ceia: "Isto é o meu corpo... isto é o meu sangue."'}]},
+    {pt:'O Batismo de Jesus no Jordão',la:'Baptísmus Iesu in Iordáne',ref:'Mt 3,13-17',fruto:'Fidelidade ao Batismo',med:'Neste mistério contemplamos o Batismo de Jesus no Jordão, quando o Pai o proclama: "Este é o meu Filho amado."',medLa:'In hoc mystério contemplámur Baptísmum Iesu in Iordáne, cum Pater eum próclamat: «Hic est Fílius meus diléctus.»',frutoLa:'Fidélitas Baptísmo'},
+    {pt:'As Bodas de Caná',la:'Núptiæ in Cana',ref:'Jo 2,1-12',fruto:'Confiança em Maria',med:'Neste mistério contemplamos as bodas de Caná, onde, por intercessão de Maria, Jesus transforma a água em vinho: "Fazei tudo o que Ele vos disser."',medLa:'In hoc mystério contemplámur núptias in Cana, ubi, intercedénte María, Iesus aquam in vinum convértit: «Quodcúmque díxerit vobis, fácite.»',frutoLa:'Fidúcia in María'},
+    {pt:'O Anúncio do Reino de Deus',la:'Annuntiátio Regni Dei',ref:'Mc 1,14-15',fruto:'Conversão',med:'Neste mistério contemplamos Jesus anunciar o Reino de Deus e chamar à conversão: "Convertei-vos e crede no Evangelho."',medLa:'In hoc mystério contemplámur Iesum Regnum Dei annuntiántem et ad conversiónem vocántem: «Pæniténtiam ágite et crédite Evangélio.»',frutoLa:'Convérsio'},
+    {pt:'A Transfiguração de Jesus',la:'Transfiguratio Dómini',ref:'Mt 17,1-8',fruto:'Desejo da santidade',med:'Neste mistério contemplamos a Transfiguração de Jesus no monte, revelando a sua glória a Pedro, Tiago e João.',medLa:'In hoc mystério contemplámur Transfiguratiónem Iesu in monte, qui glóriam suam Petro, Iacóbo et Ioánni revélat.',frutoLa:'Desidérium sanctitátis'},
+    {pt:'A Instituição da Eucaristia',la:'Institútio Eucharístiæ',ref:'Mt 26,26-28',fruto:'Amor eucarístico',med:'Neste mistério contemplamos a instituição da Eucaristia na Última Ceia: "Isto é o meu corpo... isto é o meu sangue."',medLa:'In hoc mystério contemplámur institutiónem Eucharístiæ in última Cena: «Hoc est corpus meum... hic est sanguis meus.»',frutoLa:'Amor eucharísticus'}]},
   dolorosos:{ short:'Dolorosos', name:{pt:'Mistérios Dolorosos',la:'Mystéria Dolóris'}, days:'terça e sexta-feira', acc:'#8c2a3a', on:'#ffffff', items:[
-    {pt:'A Agonia de Jesus no Horto',la:'Agonía Iesu in Horto',ref:'Mt 26,36-46',fruto:'Contrição',med:'Neste mistério contemplamos a agonia de Jesus no Horto: "Pai, não se faça a minha vontade, mas a vossa."'},
-    {pt:'A Flagelação de Jesus',la:'Flagellátio Dómini',ref:'Jo 19,1',fruto:'Mortificação',med:'Neste mistério contemplamos Jesus preso à coluna e flagelado por nossos pecados.'},
-    {pt:'A Coroação de Espinhos',la:'Coronátio Spinis',ref:'Mt 27,27-31',fruto:'Humildade',med:'Neste mistério contemplamos Jesus coroado de espinhos e escarnecido como rei.'},
-    {pt:'Jesus carrega a Cruz',la:'Baiulátio Crucis',ref:'Jo 19,16-17',fruto:'Paciência',med:'Neste mistério contemplamos Jesus carregar a cruz até o Calvário, caindo sob o seu peso.'},
-    {pt:'A Crucificação e Morte de Jesus',la:'Crucifíxio et Mors Dómini',ref:'Jo 19,18-30',fruto:'Perseverança',med:'Neste mistério contemplamos Jesus crucificado, que entrega o espírito: "Está consumado."'}]},
+    {pt:'A Agonia de Jesus no Horto',la:'Agonía Iesu in Horto',ref:'Mt 26,36-46',fruto:'Contrição',med:'Neste mistério contemplamos a agonia de Jesus no Horto: "Pai, não se faça a minha vontade, mas a vossa."',medLa:'In hoc mystério contemplámur agoníam Iesu in Horto: «Pater, non mea volúntas, sed tua fiat.»',frutoLa:'Contrítio'},
+    {pt:'A Flagelação de Jesus',la:'Flagellátio Dómini',ref:'Jo 19,1',fruto:'Mortificação',med:'Neste mistério contemplamos Jesus preso à coluna e flagelado por nossos pecados.',medLa:'In hoc mystério contemplámur Iesum ad colúmnam vinctum et pro peccátis nostris flagellátum.',frutoLa:'Mortificátio'},
+    {pt:'A Coroação de Espinhos',la:'Coronátio Spinis',ref:'Mt 27,27-31',fruto:'Humildade',med:'Neste mistério contemplamos Jesus coroado de espinhos e escarnecido como rei.',medLa:'In hoc mystério contemplámur Iesum spinis coronátum et tamquam regem illúsum.',frutoLa:'Humílitas'},
+    {pt:'Jesus carrega a Cruz',la:'Baiulátio Crucis',ref:'Jo 19,16-17',fruto:'Paciência',med:'Neste mistério contemplamos Jesus carregar a cruz até o Calvário, caindo sob o seu peso.',medLa:'In hoc mystério contemplámur Iesum crucem ad Calváriam baiulántem, sub eius póndere cadéntem.',frutoLa:'Patiéntia'},
+    {pt:'A Crucificação e Morte de Jesus',la:'Crucifíxio et Mors Dómini',ref:'Jo 19,18-30',fruto:'Perseverança',med:'Neste mistério contemplamos Jesus crucificado, que entrega o espírito: "Está consumado."',medLa:'In hoc mystério contemplámur Iesum crucifíxum, qui spíritum trádit: «Consummátum est.»',frutoLa:'Perseverántia'}]},
   gloriosos:{ short:'Gloriosos', name:{pt:'Mistérios Gloriosos',la:'Mystéria Glóriæ'}, days:'quarta-feira e domingo', acc:'#c7b06a', on:'#2b2117', items:[
-    {pt:'A Ressurreição de Jesus',la:'Resurréctio Dómini',ref:'Mc 16,1-7',fruto:'Fé',med:'Neste mistério contemplamos a Ressurreição de Jesus, que ao terceiro dia vence a morte.'},
-    {pt:'A Ascensão de Jesus ao Céu',la:'Ascénsio Dómini',ref:'At 1,6-11',fruto:'Esperança',med:'Neste mistério contemplamos Jesus subir ao Céu, quarenta dias após a Ressurreição.'},
-    {pt:'A Vinda do Espírito Santo',la:'Descénsus Spíritus Sancti',ref:'At 2,1-13',fruto:'Dons do Espírito',med:'Neste mistério contemplamos a vinda do Espírito Santo sobre Maria e os apóstolos, em línguas de fogo.'},
-    {pt:'A Assunção de Maria',la:'Assúmptio Maríæ',ref:'Ap 12,1',fruto:'Graça de boa morte',med:'Neste mistério contemplamos Maria ser elevada, em corpo e alma, à glória do Céu.'},
-    {pt:'A Coroação de Maria',la:'Coronátio Maríæ',ref:'Ap 12,1',fruto:'Confiança em Maria',med:'Neste mistério contemplamos Maria ser coroada Rainha do Céu e da terra.'}]}
+    {pt:'A Ressurreição de Jesus',la:'Resurréctio Dómini',ref:'Mc 16,1-7',fruto:'Fé',med:'Neste mistério contemplamos a Ressurreição de Jesus, que ao terceiro dia vence a morte.',medLa:'In hoc mystério contemplámur Resurrectiónem Iesu, qui tértia die mortem vincit.',frutoLa:'Fides'},
+    {pt:'A Ascensão de Jesus ao Céu',la:'Ascénsio Dómini',ref:'At 1,6-11',fruto:'Esperança',med:'Neste mistério contemplamos Jesus subir ao Céu, quarenta dias após a Ressurreição.',medLa:'In hoc mystério contemplámur Iesum in cælum ascendéntem, quadragínta diébus post Resurrectiónem.',frutoLa:'Spes'},
+    {pt:'A Vinda do Espírito Santo',la:'Descénsus Spíritus Sancti',ref:'At 2,1-13',fruto:'Dons do Espírito',med:'Neste mistério contemplamos a vinda do Espírito Santo sobre Maria e os apóstolos, em línguas de fogo.',medLa:'In hoc mystério contemplámur advéntum Spíritus Sancti super Maríam et apóstolos, in linguis ignis.',frutoLa:'Dona Spíritus'},
+    {pt:'A Assunção de Maria',la:'Assúmptio Maríæ',ref:'Ap 12,1',fruto:'Graça de boa morte',med:'Neste mistério contemplamos Maria ser elevada, em corpo e alma, à glória do Céu.',medLa:'In hoc mystério contemplámur Maríam córpore et ánima in glóriam cæli assúmptam.',frutoLa:'Grátia bonæ mortis'},
+    {pt:'A Coroação de Maria',la:'Coronátio Maríæ',ref:'Ap 12,1',fruto:'Confiança em Maria',med:'Neste mistério contemplamos Maria ser coroada Rainha do Céu e da terra.',medLa:'In hoc mystério contemplámur Maríam Regínam cæli et terræ coronátam.',frutoLa:'Fidúcia in María'}]}
 };
 var MOTIFS={
  lily:'<svg viewBox="0 0 48 48"><g fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"><path d="M24 40V18"/><path d="M24 18c-5-6-12-5-13 2 6 2 11-1 13-2z"/><path d="M24 18c5-6 12-5 13 2-6 2-11-1-13-2z"/><path d="M24 16c-2-7 2-11 0-13-2 2 2 6 0 13z"/></g></svg>',
@@ -824,13 +824,16 @@ var IC={
 };
 /* Modo de reza: Manual (avança no botão), Automático (avança sozinho, sem
    áudio) e Ouvir (automático + narração). Mutuamente exclusivos. */
+var PAUSED=false;
 function playModeSeg(){
   var cur = S.say ? 'listen' : (S.auto ? 'auto' : 'manual');
   var o = (S.lang==='pt'||S.lang==='la') ? [['manual','Manual'],['auto','Automático'],['listen','Ouvir']]
                           : [['manual','Manual'],['auto','Automático']];
   return '<div class="seg modeseg" role="group" aria-label="Modo de reza" style="flex:1">'+o.map(function(x){
-    var prog=(x[0]==='listen'&&S.say)?'<i class="aprog" id="aprog"></i>':'';
-    return '<button data-pmode="'+x[0]+'" aria-pressed="'+(cur===x[0])+'">'+x[1]+prog+'</button>';
+    var label=x[1];
+    if(x[0]==='listen' && S.say){ label = PAUSED ? '▶ Retomar' : '❚❚ Pausar'; }
+    var prog=(x[0]==='listen'&&S.say&&!PAUSED)?'<i class="aprog" id="aprog"></i>':'';
+    return '<button data-pmode="'+x[0]+'" aria-pressed="'+(cur===x[0])+'">'+label+prog+'</button>';
   }).join('')+'</div>';
 }
 function pray(){
@@ -858,7 +861,10 @@ function pray(){
   if(typeof st.dec==='number'){
     var emb=(st.announce && st.myst.motif && MOTIFS[st.myst.motif]) ? '<div class="emblem">'+MOTIFS[st.myst.motif]+'</div>' : '';
     head = emb+'<h2 class="myst">'+nm(st.myst)+'</h2>';
-    if(st.announce && st.myst.med){ head += '<p class="med"><span class="ref">'+st.myst.ref+'</span> '+st.myst.med+'</p><p class="fruit">Fruto do mistério: '+st.myst.fruto+'</p>'; }
+    if(st.announce && st.myst.med){
+      var _lam=(S.lang==='la'), _med=(_lam&&st.myst.medLa)?st.myst.medLa:st.myst.med, _fr=(_lam&&st.myst.frutoLa)?st.myst.frutoLa:st.myst.fruto;
+      head += '<p class="med"><span class="ref">'+st.myst.ref+'</span> '+_med+'</p><p class="fruit">'+(_lam?'Fructus mystérii: ':'Fruto do mistério: ')+_fr+'</p>';
+    }
   }
   var title = '<p class="eyebrow" style="margin-bottom:8px">'+(S.lang==='pt'?p.name.pt:(S.lang==='la'?p.name.la:p.name.la+' · '+p.name.pt))+'</p>';
   var note = st.note ? '<p class="note">'+(S.lang==='la'?st.note.la:(S.lang==='both'?st.note.pt:st.note.pt))+'</p>' : '';
@@ -989,7 +995,7 @@ var ORDPT=['Primeiro','Segundo','Terceiro','Quarto','Quinto'];
 function stepSpeech(){
   var st=STEPS[S.i], p=PRAYERS[st.k], pt=(S.lang==='pt'), txt='';
   if(st.firstOfSet && S.mode==='rosario'){ txt+= (pt?SETS[st.setKey].name.pt:SETS[st.setKey].name.la)+'. '; }
-  if(st.announce){ txt+= pt ? ORDPT[st.dec]+' mistério. '+st.myst.pt+'. ' : st.myst.la+'. '; if(st.myst.med) txt+= st.myst.med+' '; }
+  if(st.announce){ txt+= pt ? ORDPT[st.dec]+' mistério. '+st.myst.pt+'. ' : st.myst.la+'. '; var _m=(S.lang==='la'&&st.myst.medLa)?st.myst.medLa:st.myst.med; if(_m) txt+= _m+' '; }
   txt+= pt ? p.pt : p.la;
   return pt ? txt : latinForSpeech(txt);
 }
@@ -1046,7 +1052,7 @@ function audioEl(){
   }
   return AUD;
 }
-var HASLA={pelosinal:1,pai:1,ave:1,gloria:1,fatima:1,credo:1,salve:1,defuntos:1};
+var HASLA={pelosinal:1,pai:1,ave:1,gloria:1,fatima:1,credo:1,salve:1,defuntos:1,anjo:1,oferecimento:1,gracas:1};
 function clipUrl(id){ return S.lang==='la' ? 'audio/la/'+id+'.mp3' : 'audio/'+(S.voice==='m'?'m':'f')+'/'+id+'.mp3'; }
 function stepClips(){
   var st=STEPS[S.i], arr=[];
@@ -1061,8 +1067,8 @@ function setMedia(){
   try{
     var st=STEPS[S.i], p=PRAYERS[st.k];
     if(window.MediaMetadata) navigator.mediaSession.metadata=new MediaMetadata({title:(p?p.name.pt:'Terço'), artist:'Terço do Dia'});
-    navigator.mediaSession.setActionHandler('play', function(){ if(!S.say){ S.say=true; S.auto=true; save(); render(); } });
-    navigator.mediaSession.setActionHandler('pause', function(){ if(S.say){ S.say=false; S.auto=false; save(); render(); } });
+    navigator.mediaSession.setActionHandler('play', function(){ if(!S.say){ S.say=true; S.auto=true; PAUSED=false; save(); render(); } else if(PAUSED){ PAUSED=false; render(); } });
+    navigator.mediaSession.setActionHandler('pause', function(){ if(S.say && !PAUSED){ PAUSED=true; render(); } });
     navigator.mediaSession.setActionHandler('nexttrack', function(){ next(); });
     navigator.mediaSession.setActionHandler('previoustrack', function(){ back(); });
   }catch(e){}
@@ -1089,6 +1095,8 @@ function speakStep(tok, done){ playClips(stepClips(), tok, done); }
 function schedule(){
   clearTimeout(autoTimer);
   if(S.view!=='pray') return;
+  if('mediaSession' in navigator){ try{ navigator.mediaSession.playbackState=(S.say&&!PAUSED)?'playing':(PAUSED?'paused':'none'); }catch(e){} }
+  if(PAUSED) return;
   var tok=speakTok, gap=Math.round(350*S.pace);
   if(S.say && (S.lang==='pt'||S.lang==='la')){
     speakStep(tok, function(ok){
@@ -1157,7 +1165,10 @@ app.addEventListener('click', function(e){
     return;
   }
   if(t.dataset.lset){ S.learnSet=t.dataset.lset; S.li=0; lstopRec(); learnView(); return; }
-  if(t.dataset.pmode){ var m=t.dataset.pmode; S.say=(m==='listen'); S.auto=(m!=='manual'); save(); render(); return; }
+  if(t.dataset.pmode){ var m=t.dataset.pmode;
+    if(m==='listen'){ if(S.say){ PAUSED=!PAUSED; } else { S.say=true; S.auto=true; PAUSED=false; } }
+    else { S.say=false; S.auto=(m!=='manual'); PAUSED=false; }
+    save(); render(); return; }
   if(t.dataset.themeOpt){ S.theme=t.dataset.themeOpt; save(); render(); return; }
   if(t.dataset.lang){ S.lang=t.dataset.lang; save(); render(); return; }
   if(t.dataset.mode){
