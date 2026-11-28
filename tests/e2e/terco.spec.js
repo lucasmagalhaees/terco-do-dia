@@ -123,3 +123,27 @@ test('valores antigos de velocidade continuam válidos e marcam o preset mais pr
   await expect(page.locator('[data-vrate][aria-pressed="true"]')).toHaveCount(1);
   await expect(page.locator('[data-pace][aria-pressed="true"]')).toHaveCount(1);
 });
+
+test('missas: abre calendário, marca missa de hoje, calcula dia litúrgico e streak', async ({ page }) => {
+  await page.goto(url);
+  await page.getByRole('button', { name: 'Missas e calendário' }).click();
+  await expect(page.locator('.calgrid')).toBeVisible();
+  await expect(page.locator('.litbar')).toBeVisible();
+  // marca missa de hoje
+  await page.getByRole('button', { name: 'Marcar missa de hoje' }).click();
+  const hoje = await page.evaluate(() => window.dayISO(new Date()));
+  expect(await page.evaluate(() => window.S.missas)).toContain(hoje);
+  // streak de missa >= 1 semana
+  expect(await page.evaluate(() => window.missaStreakWeeks())).toBeGreaterThanOrEqual(1);
+  // dia litúrgico tem rótulo e cor
+  const lit = await page.evaluate(() => window.litInfo(new Date()));
+  expect(typeof lit.label).toBe('string');
+  expect(lit.label.length).toBeGreaterThan(3);
+  expect(lit.color).toMatch(/^#/);
+  // páscoa 2025 = 20/04 (validação do cômputo)
+  const p = await page.evaluate(() => { var d=window.pascoaDate(2025); return [d.getMonth()+1, d.getDate()]; });
+  expect(p).toEqual([4, 20]);
+  // persistência
+  const salvo = await page.evaluate(() => JSON.parse(localStorage.getItem('terco-do-dia-v1')));
+  expect(salvo.missas).toContain(hoje);
+});
