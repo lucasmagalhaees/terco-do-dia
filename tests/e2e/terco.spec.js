@@ -89,7 +89,8 @@ test('home: escolhe velocidade da voz e ritmo do automático antes de rezar', as
 test('reza: player enxuto, ajustes recolhidos e separados (voz × ritmo)', async ({ page }) => {
   await page.goto(url);
   await page.getByRole('button', { name: 'Começar o terço' }).click();
-  await expect(page.locator('.player .pbtn')).toHaveCount(3);
+  await expect(page.locator('.player .modeseg button')).toHaveCount(3);
+  await expect(page.locator('.player .pbtn.tune')).toHaveCount(1);
   await expect(page.locator('#tunebox')).toBeHidden();
   await page.getByRole('button', { name: 'Ajustar velocidades' }).click();
   await expect(page.locator('#tunebox')).toBeVisible();
@@ -101,6 +102,17 @@ test('reza: player enxuto, ajustes recolhidos e separados (voz × ritmo)', async
   await expect(page.locator('#tunebox')).toBeVisible();
   // sem scroll horizontal no iPhone
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
+test('modo de reza é exclusivo: Manual / Automático / Ouvir', async ({ page }) => {
+  await page.goto(url);
+  await page.getByRole('button', { name: 'Começar o terço' }).click();
+  await page.locator('.player [data-pmode="auto"]').click();
+  expect(await page.evaluate(() => [window.S.say, window.S.auto])).toEqual([false, true]);
+  await page.locator('.player [data-pmode="manual"]').click();
+  expect(await page.evaluate(() => [window.S.say, window.S.auto])).toEqual([false, false]);
+  await page.locator('.player [data-pmode="listen"]').click();
+  expect(await page.evaluate(() => [window.S.say, window.S.auto])).toEqual([true, true]);
 });
 
 test('valores antigos de velocidade continuam válidos e marcam o preset mais próximo', async ({ page }) => {
