@@ -18,7 +18,7 @@
 /* Layout: uma tela só, coluna única; topo com progresso, centro com a oração, base com o botão grande. */
 :root{
   --bg:#f2ead9; --card:#faf4e6; --ink:#2b2117; --muted:#74685a; --line:#d8cbb0;
-  --accent:#8c2a3a; --on-accent:#ffffff;
+  --accent:#8c2a3a; --on-accent:#ffffff; --liturgy:#4e7d5e;
   --display:"Cinzel","Trajan Pro",Georgia,serif;
   --body:"EB Garamond",Georgia,"Times New Roman",serif;
   color-scheme:light;
@@ -33,7 +33,7 @@
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
-body{height:100vh;height:100svh;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:20px;line-height:1.5;-webkit-text-size-adjust:100%}
+body{height:100vh;height:100svh;background:var(--bg);background-image:linear-gradient(180deg,color-mix(in srgb,var(--liturgy) 9%,transparent),transparent 260px);color:var(--ink);font-family:var(--body);font-size:20px;line-height:1.5;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 #app{height:100vh;height:100svh;display:flex;flex-direction:column;max-width:640px;margin:0 auto;
@@ -202,8 +202,8 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .nudge .nverse span{display:block;font-style:normal;font-size:.78rem;color:var(--muted);margin-top:2px}
 .nudge .nbtn{background:var(--accent);color:var(--on-accent);border:0;border-radius:10px;padding:9px 14px;font-size:.85rem;font-weight:600;cursor:pointer}
 /* Barra litúrgica + streaks + calendário */
-.litbar{display:flex;align-items:center;gap:8px;border-left:4px solid var(--accent);background:var(--card);border-radius:8px;padding:9px 12px;margin:6px 0 14px;font-family:var(--display);font-size:1rem;color:var(--ink)}
-.litbar .litdot{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+.litbar{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-left:4px solid var(--liturgy);background:color-mix(in srgb,var(--liturgy) 7%,var(--card));border-radius:10px;padding:10px 13px;margin:6px 0 14px;font-family:var(--display);font-size:.98rem;color:var(--ink)}
+.litbar .litdot{width:9px;height:9px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 0 3px color-mix(in srgb,var(--liturgy) 22%,transparent)}
 .srow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
 .srow .slbl{margin:2px 0 0;font-size:.74rem;color:var(--muted);line-height:1.2}
 .calhead{display:flex;align-items:center;justify-content:space-between;margin:6px 0 8px}
@@ -222,6 +222,28 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .callegend{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:10px;font-size:.78rem;color:var(--muted)}
 .callegend .cdot{margin-right:4px}
 .callegend .chint{flex-basis:100%;color:var(--muted)}
+/* profundidade sutil + resposta ao toque */
+.streak,.scard,.santo,.tunebox,.timerow,.nudge,.lcard,.statcard,.ros,.litbar{box-shadow:0 1px 2px rgba(40,30,15,.04),0 6px 18px rgba(40,30,15,.05)}
+.btn:not(.ghost){box-shadow:0 4px 16px color-mix(in srgb,var(--accent) 24%,transparent);transition:transform .12s ease,box-shadow .2s ease}
+.btn:not(.ghost):active{transform:translateY(2px);box-shadow:0 2px 8px color-mix(in srgb,var(--accent) 18%,transparent)}
+.navbtn,.chip,.pbtn,.mini,.cnav,.seg button,.btn.ghost,.exit{transition:transform .12s ease}
+.navbtn:active,.chip:active,.pbtn:active,.mini:active,.cnav:active,.seg button:active,.btn.ghost:active,.exit:active,.clklock:active{transform:scale(.96)}
+/* streak compacto (calendário) */
+.statrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+.statcard{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:13px 14px}
+.statcard .sic{width:32px;height:32px;flex:0 0 auto;color:var(--accent)}
+.statcard .sic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.statcard .snum{font-family:var(--display);font-weight:600;font-size:1.8rem;line-height:1;color:var(--accent);font-variant-numeric:tabular-nums;margin:0}
+.statcard .slbl{margin:3px 0 0;font-size:.72rem;color:var(--muted);line-height:1.2}
+/* transição entre telas */
+@keyframes viewin{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+#app.vin{animation:viewin .3s ease}
+/* emblema da tela de conclusão */
+.done-emblem{display:flex;justify-content:center;margin:0 0 6px}
+.done-emblem svg{width:74px;height:74px}
+.done-seal{display:inline-flex;align-items:center;gap:8px;align-self:center;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 15px;margin-top:14px;font-size:.82rem;color:var(--muted);box-shadow:0 1px 2px rgba(40,30,15,.04),0 6px 18px rgba(40,30,15,.05)}
+.done-seal b{font-family:var(--display);color:var(--accent);font-size:1.1rem;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion: reduce){ #app.vin{animation:none} .btn:not(.ghost),.navbtn,.chip,.pbtn,.mini,.cnav,.seg button,.btn.ghost,.exit{transition:none} }
 </style>
 </head>
 <body>
@@ -307,6 +329,9 @@ var MOTIFS={
  cross:'<svg viewBox="0 0 48 48"><g fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"><path d="M24 6v36"/><path d="M14 17h20"/></g></svg>',
  crown:'<svg viewBox="0 0 48 48"><g fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linejoin="round"><path d="M8 34l-2-16 10 7 8-13 8 13 10-7-2 16z"/><path d="M8 34h32"/></g></svg>'
 };
+var SETMOTIF={gozosos:'lily',luminosos:'sun',dolorosos:'cross',gloriosos:'crown'};
+var IC_TERCO='<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.2" stroke-dasharray="1.4 2.6"/><path d="M12 15.4v5M9.6 17.9h4.8"/></svg>';
+var IC_MISSA='<svg viewBox="0 0 24 24"><path d="M7 4.2h10c0 4.3-2.2 6.8-5 6.8S7 8.5 7 4.2Z"/><path d="M12 11v8M8.2 19.4h7.6"/><circle cx="12" cy="6.3" r="1.25"/></svg>';
 var MOTIF_MAP={ gozosos:['lily','dove','star','flame','sun'], luminosos:['water','chalice','sun','flame','chalice'], dolorosos:['chalice','cross','crown','cross','cross'], gloriosos:['sun','sun','flame','crown','crown'] };
 var COLOR_MAP={ gozosos:['#b8863a','#5a8a6e','#c6922b','#a8742f','#c79a3a'], luminosos:['#3f73b0','#5a6fb0','#3f8fb0','#6a74c0','#3f73b0'], dolorosos:['#7a2f3f','#8c2a3a','#9a3b4a','#7d3b2f','#8c2a3a'], gloriosos:['#c79a3a','#b08a3a','#c18a3f','#b57fa0','#c7b06a'] };
 Object.keys(SETS).forEach(function(sk){ SETS[sk].items.forEach(function(m,d){ m.motif=MOTIF_MAP[sk][d]; m.color=COLOR_MAP[sk][d]; }); });
@@ -476,7 +501,9 @@ function themeSeg(){
 function applyAccent(){
   var st=STEPS&&STEPS[S.i], c=(S.view==='pray'&&st&&st.myst&&st.myst.color)||SETS[currentSetKey()].acc, r=document.documentElement.style;
   r.setProperty('--accent', c); r.setProperty('--on-accent', onColor(c));
+  r.setProperty('--liturgy', litInfo(now).color);
 }
+function litBar(){ var l=litInfo(now); return '<div class="litbar"><span class="litdot" style="background:'+l.color+'"></span>'+l.label+'</div>'; }
 
 function dayISO(d){ return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
 function recordCompletion(){
@@ -882,9 +909,10 @@ function calendarView(){
   app.innerHTML='<div class="scroll">'+
     '<button class="btn ghost" data-act="home" style="width:auto;padding:0 16px">‹ Início</button>'+
     '<h1 style="margin-top:10px">Missas e calendário</h1>'+
-    '<div class="litbar" style="border-color:'+g.lit.color+'"><span class="litdot" style="background:'+g.lit.color+'"></span>'+g.lit.label+'</div>'+
-    '<div class="srow"><div class="scard"><p class="snum">'+stt.cur+'</p><p class="slbl">dias de terço seguidos</p></div>'+
-    '<div class="scard"><p class="snum">'+st+'</p><p class="slbl">semanas de missa seguidas</p></div></div>'+
+    litBar()+
+    '<div class="statrow">'+
+    '<div class="statcard"><span class="sic">'+IC_TERCO+'</span><div><p class="snum">'+stt.cur+'</p><p class="slbl">dias de terço seguidos</p></div></div>'+
+    '<div class="statcard"><span class="sic">'+IC_MISSA+'</span><div><p class="snum">'+st+'</p><p class="slbl">semanas de missa seguidas</p></div></div></div>'+
     '<div class="calhead"><button class="cnav" data-cal="-1" aria-label="Mês anterior">‹</button><span class="caltitle">'+g.title+'</span><button class="cnav" data-cal="1" aria-label="Próximo mês">›</button></div>'+
     '<div class="calgrid">'+g.cells+'</div>'+
     '<div class="callegend"><span><span class="cdot t"></span> Terço</span><span><span class="cdot mi"></span> Missa</span><span class="chint">toque num dia para marcar missa</span></div>'+
@@ -927,6 +955,7 @@ function home(){
     '<p class="eyebrow">'+date+'</p>'+
     '<h1 style="margin-top:8px">'+title+'</h1>'+
     '<div class="rule"></div>'+
+    litBar()+
     '<ol class="list" style="margin-top:0">'+list+'</ol>'+
     santoHome()+
     streakHome()+
@@ -941,11 +970,11 @@ function settingsView(){
     '<div class="top"><button class="exit" data-act="home" aria-label="Voltar ao início">✕</button><p class="eyebrow" style="flex:1;align-self:center">Ajustes</p></div>'+
     '<div class="scroll">'+
     ((S.lang==='pt'||S.lang==='la')?'<p class="eyebrow label">Velocidade da voz</p>'+vrateSeg():'')+
-    (S.lang==='la'?'<p class="eyebrow label">Voz do latim</p>'+lavoiceSeg():'')+
     '<p class="eyebrow label">Ritmo do automático</p>'+paceSeg()+
     '<p class="note" style="margin:8px 0 0;font-size:.85rem">'+((S.lang==='pt'||S.lang==='la')?'A voz muda a fala da narração (Ouvir). ':'')+'O ritmo muda só a pausa entre as orações.</p>'+
     '<p class="eyebrow label">Tema</p>'+themeSeg()+
     '<p class="eyebrow label">Idioma</p>'+langSeg()+
+    (S.lang==='la'?'<p class="eyebrow label">Voz do latim</p>'+lavoiceSeg():'')+
     '<p class="eyebrow label">Lembrete diário</p>'+
     '<p class="note" style="margin:0 0 8px">Horário: ajuste no relógio do topo da tela.</p>'+
     '<div class="stack"><button class="btn ghost" data-act="ics">Adicionar ao calendário</button>'+
@@ -1124,11 +1153,15 @@ window.addEventListener('resize', function(){ if(ROS&&ROS.isConnected) wake(); }
 function done(){
   var isRos=(S.mode==='rosario');
   var label=isRos?(S.lang==='la'?'Rosárium':'Rosário completo'):nm(SETS[S.set].name).replace(/<[^>]+>/g,' ');
+  var emb=MOTIFS[isRos?'cross':(SETMOTIF[S.set]||'cross')]||'';
+  var cur=streakInfo().cur;
   app.innerHTML =
-    '<div class="done-screen"><p class="eyebrow">'+label+'</p><p class="amen">Amém.</p>'+
-    '<div class="rule"></div><p class="prayer">'+(isRos?'Rosário concluído.':'Terço concluído.')+' Laudetur Iesus Christus.</p>'+
+    '<div class="done-screen"><div class="done-emblem">'+emb+'</div><p class="eyebrow" style="text-align:center">'+label+'</p>'+
+    '<p class="amen" style="text-align:center">Amém.</p>'+
+    '<div class="rule" style="margin-left:auto;margin-right:auto"></div>'+
+    '<p class="prayer" style="text-align:center;max-width:28rem;margin-left:auto;margin-right:auto">'+(isRos?'Rosário concluído.':'Terço concluído.')+' Laudetur Iesus Christus.</p>'+
     (SANTOS[santoKey()]?'<p class="ssub" style="text-align:center;margin-top:8px">Santo desbloqueado: '+SANTOS[santoKey()]+'</p>':'')+
-    '<p class="ssub" style="text-align:center;margin-top:10px">Sequência: '+streakInfo().cur+' '+(streakInfo().cur===1?'dia':'dias')+'</p></div>'+
+    '<span class="done-seal"><b>'+cur+'</b> '+(cur===1?'dia seguido':'dias seguidos')+'</span></div>'+
     '<div class="stack"><button class="btn" data-act="finish">Voltar ao início</button></div>';
 }
 
@@ -1277,6 +1310,7 @@ function render(){
   applyAccent();
   if(S.view==='home') home(); else if(S.view==='pray'){ pray(); schedule(); } else if(S.view==='angelus') angelusView(); else if(S.view==='album') albumView(); else if(S.view==='learn') learnView(); else if(S.view==='calendar') calendarView(); else if(S.view==='settings') settingsView(); else done();
   app.insertAdjacentHTML('afterbegin', clockBar());
+  if(S.view!==RVIEW){ app.classList.remove('vin'); void app.offsetWidth; app.classList.add('vin'); }
   RVIEW=S.view;
   if(_fromHome && S.view==='home' && _top){ var _sc=app.querySelector('.scroll'); if(_sc) _sc.scrollTop=_top; }
 }
