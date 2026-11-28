@@ -123,3 +123,22 @@ test('valores antigos de velocidade continuam válidos e marcam o preset mais pr
   await expect(page.locator('[data-vrate][aria-pressed="true"]')).toHaveCount(1);
   await expect(page.locator('[data-pace][aria-pressed="true"]')).toHaveCount(1);
 });
+
+test('latim: seletor de voz (Padrão/Italiana) muda a fonte do áudio e persiste', async ({ page }) => {
+  await page.goto(url);
+  await page.getByRole('group', { name: 'Idioma' }).getByRole('button', { name: 'Latim' }).click();
+  const voz = page.getByRole('group', { name: 'Voz do latim' });
+  await expect(voz.getByRole('button', { name: 'Padrão' })).toBeVisible();
+  await expect(voz.getByRole('button', { name: 'Italiana' })).toBeVisible();
+  // padrão: terco (raiz)
+  expect(await page.evaluate(() => window.clipUrl('ave'))).toBe('audio/la/ave.mp3');
+  await voz.getByRole('button', { name: 'Italiana' }).click();
+  expect(await page.evaluate(() => window.S.lavoice)).toBe('ita');
+  // italiana: usa subpasta quando existe; cai na terco para oferecimento/gracas
+  expect(await page.evaluate(() => window.clipUrl('ave'))).toBe('audio/la/ita/ave.mp3');
+  expect(await page.evaluate(() => window.clipUrl('myst-gozosos-0'))).toBe('audio/la/ita/myst-gozosos-0.mp3');
+  expect(await page.evaluate(() => window.clipUrl('oferecimento'))).toBe('audio/la/oferecimento.mp3');
+  const salvo = await page.evaluate(() => JSON.parse(localStorage.getItem('terco-do-dia-v1')));
+  expect(salvo.lavoice).toBe('ita');
+  await expect(page.locator('[data-lavoice="ita"]')).toHaveAttribute('aria-pressed', 'true');
+});
