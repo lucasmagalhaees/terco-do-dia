@@ -81,7 +81,13 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .prog i{flex:1;height:6px;border-radius:3px;background:var(--line);position:relative;overflow:hidden}
 .prog i.done{background:var(--accent)}
 .prog i.cur::after{content:"";position:absolute;inset:0;background:var(--accent);width:var(--p,0%)}
-.where{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:2px 0 8px}
+.where{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 0 8px}
+.eq{display:inline-flex;align-items:flex-end;gap:3px;height:15px;flex:0 0 auto}
+.eq i{width:3px;height:100%;background:var(--accent);border-radius:2px;transform-origin:bottom;animation:eqbar .9s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.18s}
+.eq i:nth-child(3){animation-delay:.36s}
+.eq i:nth-child(4){animation-delay:.12s}
+@keyframes eqbar{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
 .myst{margin:6px 0 14px}
 .myst .la{display:block;font-style:italic;font-weight:400;font-family:var(--body);font-size:.95rem;letter-spacing:0;color:var(--muted);margin-top:4px}
 .prayer{margin:0 0 .9em;font-size:clamp(1.22rem,4.8vw,1.42rem);line-height:1.55;max-width:34rem}
@@ -168,8 +174,10 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .sthumb .fl{fill:currentColor;stroke:none}
 .sthumb .rim{fill:none;stroke:currentColor;stroke-width:.8;opacity:.4}
 .sthumb .sym{opacity:.7}
-.scard.got{border-color:var(--m);border-color:color-mix(in srgb,var(--m) 55%,var(--line))}
-.scard.got .sthumbwrap{color:#fff;background:var(--m);background:radial-gradient(circle at 34% 26%,color-mix(in srgb,var(--m) 78%,#fff),var(--m) 62%);border:2px solid var(--card);box-shadow:0 0 0 2px var(--m),0 3px 8px rgba(0,0,0,.22)}
+.scard.got{border-color:var(--m);border-color:color-mix(in srgb,var(--m) 55%,var(--line));background:color-mix(in srgb,var(--m) 8%,var(--card))}
+.albprog{height:9px;border-radius:5px;background:var(--line);overflow:hidden;margin:0 0 16px;box-shadow:inset 0 1px 2px rgba(40,30,15,.08)}
+.albprog i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 80%,#fff),var(--accent))}
+.scard.got .sthumbwrap{color:#fff;background:var(--m);background:radial-gradient(circle at 34% 26%,color-mix(in srgb,var(--m) 78%,#fff),var(--m) 62%);border:2px solid var(--card);box-shadow:0 0 0 2px var(--m),0 0 0 3.5px color-mix(in srgb,var(--m) 35%,var(--card)),0 3px 9px rgba(0,0,0,.24)}
 .scard.got .sthumb .rim{opacity:.6;stroke-dasharray:1.2 2.4;stroke-width:1.2}
 .scard.got .sthumb .sym{opacity:1}
 .sdate{margin:0;font-family:var(--display);font-size:.7rem;letter-spacing:.05em;color:var(--muted)}
@@ -248,7 +256,19 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .done-emblem svg{width:74px;height:74px}
 .done-seal{display:inline-flex;align-items:center;gap:8px;align-self:center;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 15px;margin-top:14px;font-size:.82rem;color:var(--muted);box-shadow:0 1px 2px rgba(40,30,15,.04),0 6px 18px rgba(40,30,15,.05)}
 .done-seal b{font-family:var(--display);color:var(--accent);font-size:1.1rem;font-variant-numeric:tabular-nums}
-@media (prefers-reduced-motion: reduce){ #app.vin{animation:none} .btn:not(.ghost),.navbtn,.chip,.pbtn,.mini,.cnav,.seg button,.btn.ghost,.exit{transition:none} }
+/* conta "acende" ao ser rezada */
+@keyframes beadlit{0%{filter:none}28%{filter:drop-shadow(0 0 5px var(--accent))}100%{filter:none}}
+.ros .lit .bd{animation:beadlit .55s ease}
+/* entrada encadeada da tela de conclusão */
+@keyframes embin{from{opacity:0;transform:scale(.68)}to{opacity:1;transform:scale(1)}}
+@keyframes risein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.done-emblem{animation:embin .55s cubic-bezier(.2,1.3,.4,1) both}
+.done-screen .eyebrow{animation:risein .5s .10s ease both}
+.amen{animation:risein .5s .16s ease both}
+.done-screen .rule{animation:risein .5s .24s ease both}
+.done-screen .prayer{animation:risein .5s .32s ease both}
+.done-seal{animation:risein .5s .42s ease both}
+@media (prefers-reduced-motion: reduce){ #app.vin{animation:none} .btn:not(.ghost),.navbtn,.chip,.pbtn,.mini,.cnav,.seg button,.btn.ghost,.exit{transition:none} .ros .lit .bd,.done-emblem,.done-screen .eyebrow,.amen,.done-screen .rule,.done-screen .prayer,.done-seal{animation:none} .eq i{animation:none;transform:scaleY(.6)} }
 </style>
 </head>
 <body>
@@ -654,8 +674,11 @@ function albumView(){
     return '<div class="scard'+(un?' got':'')+'"'+(un?' style="--m:'+saintColor(k,saintKind(k))+'"':'')+'>'+saintThumb(k)+
       '<p class="sdate">'+k.slice(3,5)+'/'+k.slice(0,2)+'</p><p class="snm">'+SANTOS[k]+'</p></div>';
   }).join('');
+  var pct=Math.round(n/keys.length*100);
   app.innerHTML='<div class="top"><button class="exit" data-act="home" aria-label="Voltar ao início">✕</button><p class="eyebrow" style="flex:1;align-self:center">Álbum de santos · '+n+'/'+keys.length+'</p></div>'+
-    '<div class="scroll"><p class="note" style="margin:0 0 12px">Os que você já tem vêm primeiro. Reze o terço no dia do santo para colecioná-lo.</p><div class="agrid">'+cards+'</div></div>';
+    '<div class="scroll"><p class="note" style="margin:0 0 10px">Os que você já tem vêm primeiro. Reze o terço no dia do santo para colecioná-lo.</p>'+
+    '<div class="albprog" aria-hidden="true"><i style="width:'+Math.max(pct,2)+'%"></i></div>'+
+    '<div class="agrid">'+cards+'</div></div>';
 }
 function exportData(){
   try{
@@ -1064,7 +1087,7 @@ function pray(){
   app.innerHTML =
     '<div class="top"><button class="exit" data-act="home" aria-label="Voltar ao início">✕</button><div class="prog" aria-hidden="true">'+seg+'</div><button class="exit" data-act="reset" aria-label="Reiniciar do começo">↺</button></div>'+
     '<div id="rosHolder"></div>'+
-    '<div class="where"><p class="eyebrow">'+where+'</p></div>'+
+    '<div class="where"><p class="eyebrow">'+where+'</p>'+((S.say&&!PAUSED)?'<span class="eq" aria-label="Narração tocando"><i></i><i></i><i></i><i></i></span>':'')+'</div>'+
     '<div class="player">'+
       playModeSeg()+
       '<button class="pbtn tune" data-act="tune" aria-label="Ajustar velocidades" aria-expanded="'+TUNE+'" aria-controls="tunebox">'+IC.tune+'</button>'+
@@ -1084,7 +1107,7 @@ function pray(){
 
 /* ---------- Terço virtual ---------- */
 var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-var ROS=null, ROSVG=null, BEADS={}, CAM=null, CAMUNTIL=0, CAMRAF=0, OVERVIEW=false, CURID='cross';
+var ROS=null, ROSVG=null, BEADS={}, CAM=null, CAMUNTIL=0, CAMRAF=0, OVERVIEW=false, CURID='cross', PREVCUR=null;
 var CX=150, CY=120, CR=105;
 function svgEl(n,a,p){ var e=document.createElementNS('http://www.w3.org/2000/svg',n); for(var k in a) e.setAttribute(k,a[k]); if(p) p.appendChild(e); return e; }
 function slotXY(k){ var t=(90+k*360/56)*Math.PI/180; return [CX+CR*Math.cos(t), CY+CR*Math.sin(t)]; }
@@ -1132,6 +1155,8 @@ function curBead(){
 function updateRosary(){
   var c=curBead(); CURID=c.id;
   for(var id in BEADS){ var b=BEADS[id]; b.g.setAttribute('class', id===c.id?'cur':(b.p<c.p?'done':'')); }
+  if(PREVCUR && PREVCUR!==c.id){ var pb=BEADS[PREVCUR]; if(pb && pb.p<c.p){ pb.g.classList.add('lit'); (function(g){ setTimeout(function(){ g.classList.remove('lit'); },560); })(pb.g); } }
+  PREVCUR=c.id;
   wake();
 }
 function camTarget(){
