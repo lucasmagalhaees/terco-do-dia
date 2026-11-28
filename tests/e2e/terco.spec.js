@@ -126,7 +126,7 @@ test('valores antigos de velocidade continuam válidos e marcam o preset mais pr
 
 test('missas: abre calendário, marca missa de hoje, calcula dia litúrgico e streak', async ({ page }) => {
   await page.goto(url);
-  await page.getByRole('button', { name: 'Missas e calendário' }).click();
+  await page.getByRole('button', { name: 'Missas' }).click();
   await expect(page.locator('.calgrid')).toBeVisible();
   await expect(page.locator('.litbar')).toBeVisible();
   // marca missa de hoje
@@ -146,4 +146,29 @@ test('missas: abre calendário, marca missa de hoje, calcula dia litúrgico e st
   // persistência
   const salvo = await page.evaluate(() => JSON.parse(localStorage.getItem('terco-do-dia-v1')));
   expect(salvo.missas).toContain(hoje);
+});
+
+test('latim: seletor de voz (Padrão/Italiana/Clara) muda a fonte do áudio e persiste', async ({ page }) => {
+  await page.goto(url);
+  await page.getByRole('button', { name: 'Ajustes' }).click();
+  await page.getByRole('group', { name: 'Idioma' }).getByRole('button', { name: 'Latim' }).click();
+  const voz = page.getByRole('group', { name: 'Voz do latim' });
+  await expect(voz.getByRole('button', { name: 'Padrão' })).toBeVisible();
+  await expect(voz.getByRole('button', { name: 'Italiana' })).toBeVisible();
+  // padrão: terco (raiz)
+  expect(await page.evaluate(() => window.clipUrl('ave'))).toBe('audio/la/ave.mp3');
+  await voz.getByRole('button', { name: 'Italiana' }).click();
+  expect(await page.evaluate(() => window.S.lavoice)).toBe('ita');
+  // italiana: usa subpasta quando existe; cai na terco para oferecimento/gracas
+  expect(await page.evaluate(() => window.clipUrl('ave'))).toBe('audio/la/ita/ave.mp3');
+  expect(await page.evaluate(() => window.clipUrl('myst-gozosos-0'))).toBe('audio/la/ita/myst-gozosos-0.mp3');
+  expect(await page.evaluate(() => window.clipUrl('oferecimento'))).toBe('audio/la/oferecimento.mp3');
+  const salvo = await page.evaluate(() => JSON.parse(localStorage.getItem('terco-do-dia-v1')));
+  expect(salvo.lavoice).toBe('ita');
+  await expect(page.locator('[data-lavoice="ita"]')).toHaveAttribute('aria-pressed', 'true');
+  // 3ª voz: clara
+  await voz.getByRole('button', { name: 'Clara' }).click();
+  expect(await page.evaluate(() => window.S.lavoice)).toBe('clara');
+  expect(await page.evaluate(() => window.clipUrl('ave'))).toBe('audio/la/clara/ave.mp3');
+  expect(await page.evaluate(() => window.clipUrl('oferecimento'))).toBe('audio/la/oferecimento.mp3');
 });
