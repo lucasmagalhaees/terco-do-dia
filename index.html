@@ -156,6 +156,7 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .dayhead{display:flex;align-items:center;gap:14px;margin-top:2px}
 .dayemblem{width:52px;height:52px;flex:0 0 auto}
 .dayemblem svg{width:100%;height:100%}
+.prayscroll{display:flex;flex-direction:column;justify-content:safe center}
 .agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .scard{border:1px solid var(--line);border-radius:14px;padding:12px 6px 10px;text-align:center;background:var(--card)}
 .scard:not(.got){opacity:.66}
@@ -1071,7 +1072,7 @@ function pray(){
       (pt?'<div class="setl"><p class="eyebrow">Velocidade da voz</p><small>fala da narração</small></div>'+vrateSeg():'')+
       '<div class="setl"><p class="eyebrow">Ritmo do automático</p><small>pausa entre as orações</small></div>'+paceSeg()+
     '</div>'+
-    '<div class="scroll">'+
+    '<div class="scroll prayscroll">'+
       head+title+note+pair(p)+
     '</div>'+
     count+
