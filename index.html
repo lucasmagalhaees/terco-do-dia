@@ -120,6 +120,16 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .setl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 6px}
 .seg+.setl{margin-top:12px}
 .setl small{font-size:.8rem;font-style:italic;color:var(--muted);text-align:right}
+.lprog{display:flex;gap:6px;justify-content:center;margin:6px 0 2px;flex-wrap:wrap}
+.lprog i{width:16px;height:4px;border-radius:2px;background:var(--line)}
+.lprog i.done{background:var(--accent);opacity:.45}
+.lprog i.on{background:var(--accent)}
+.lcard{border:1px solid var(--line);border-radius:16px;background:var(--card);padding:22px 16px;text-align:center;margin-top:8px}
+.lla{font-family:var(--display);font-size:1.5rem;line-height:1.35;margin:0 0 14px}
+.lph{font-size:1.1rem;color:var(--accent);font-style:italic;margin:0 0 14px}
+.lpt{font-size:.98rem;color:var(--muted);margin:0}
+.pbtn.rec{background:#b3261e;border-color:#b3261e;color:#fff}
+.btn[disabled]{opacity:.4;pointer-events:none}
 .mini{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:.8rem;min-height:36px;white-space:nowrap}
 .mini[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .med{margin:4px 0 8px;font-style:italic;color:var(--ink);font-size:1.18rem;line-height:1.55}
@@ -290,7 +300,7 @@ var KEY = 'terco-do-dia-v1';
 var now = new Date();
 var todayKey = now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
 var todaySet = BY_DAY[now.getDay()];
-var S = { lang:'pt', set:todaySet, view:'home', i:0, c:0, day:todayKey, started:false, auto:false, notif:false, voice:'m', say:false, vrate:1, theme:'auto', remTime:'20:10', timeLock:true, pace:1.2, log:[], setsDone:{}, rosDone:false, santos:{}, mode:'terco' };
+var S = { lang:'pt', set:todaySet, view:'home', i:0, c:0, day:todayKey, started:false, auto:false, notif:false, voice:'m', say:false, vrate:1, theme:'auto', remTime:'20:10', timeLock:true, pace:1.2, log:[], setsDone:{}, rosDone:false, santos:{}, mode:'terco', learnSet:'ave', li:0 };
 
 function load(){
   try{
@@ -617,6 +627,69 @@ function angelusView(){
   app.innerHTML='<div class="top"><button class="exit" data-act="home" aria-label="Voltar ao início">✕</button><p class="eyebrow" style="flex:1;align-self:center">'+(la?'Ángelus Dómini':'Angelus')+'</p></div>'+
     '<div class="scroll">'+body+'</div>';
 }
+/* ---------- Modo aprender (latim, frase por frase, gravar e comparar) ---------- */
+var LEARN={
+  ave:{ title:'Ave Maria', phrases:[
+    {la:'Ave María, grátia plena,', ph:'Áve María, grátsia pléna', pt:'Ave Maria, cheia de graça,'},
+    {la:'Dóminus tecum.', ph:'Dóminus tékum', pt:'o Senhor é convosco.'},
+    {la:'Benedícta tu in muliéribus,', ph:'Benedíkta tu in muliéribus', pt:'Bendita sois vós entre as mulheres,'},
+    {la:'et benedíctus fructus ventris tui, Iesus.', ph:'et benedíktus frúktus véntris túi, Yézus', pt:'e bendito é o fruto do vosso ventre, Jesus.'},
+    {la:'Sancta María, Mater Dei,', ph:'Sánkta María, Máter Déi', pt:'Santa Maria, Mãe de Deus,'},
+    {la:'ora pro nobis peccatóribus,', ph:'óra pro nóbis pekatóribus', pt:'rogai por nós, pecadores,'},
+    {la:'nunc et in hora mortis nostræ.', ph:'nunk et in óra mórtis nóstre', pt:'agora e na hora da nossa morte.'},
+    {la:'Amen.', ph:'Ámen', pt:'Amém.'}
+  ]}
+};
+var LAUD=null, MR=null, RECURL={}, recActive=false;
+function lrefEl(){ if(!LAUD){ LAUD=new Audio(); LAUD.preload='auto'; LAUD.setAttribute('playsinline',''); } return LAUD; }
+function lplay(){ var a=lrefEl(); try{ a.pause(); }catch(e){} a.onended=null; a.src='audio/la/learn/'+S.learnSet+'/'+S.li+'.mp3'; a.play().catch(function(){}); }
+function lstopRec(){ try{ if(MR&&MR.state&&MR.state!=='inactive') MR.stop(); }catch(e){} recActive=false; }
+function lrec(){
+  if(recActive){ lstopRec(); return; }
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof MediaRecorder==='undefined'){ alert('Gravação de áudio não disponível neste navegador.'); return; }
+  navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+    var chunks=[]; MR=new MediaRecorder(stream);
+    MR.ondataavailable=function(e){ if(e.data&&e.data.size) chunks.push(e.data); };
+    MR.onstop=function(){
+      var blob=new Blob(chunks,{type:(MR&&MR.mimeType)||'audio/webm'});
+      var key=S.learnSet+'-'+S.li; if(RECURL[key]) URL.revokeObjectURL(RECURL[key]);
+      RECURL[key]=URL.createObjectURL(blob); recActive=false;
+      stream.getTracks().forEach(function(t){ t.stop(); });
+      if(S.view==='learn') learnView();
+    };
+    MR.start(); recActive=true; if(S.view==='learn') learnView();
+  }).catch(function(){ recActive=false; alert('Não consegui acessar o microfone. Permita o acesso e tente de novo.'); });
+}
+function lmine(){ var key=S.learnSet+'-'+S.li; if(!RECURL[key]) return; var a=new Audio(RECURL[key]); a.play().catch(function(){}); }
+function lall(){ var a=lrefEl(), i=0, set=S.learnSet, arr=LEARN[set].phrases; try{ a.pause(); }catch(e){}
+  function one(){ if(i>=arr.length){ a.onended=null; return; } a.src='audio/la/learn/'+set+'/'+i+'.mp3'; a.onended=function(){ i++; setTimeout(one,280); }; a.play().catch(function(){ a.onended=null; }); }
+  one();
+}
+function learnView(){
+  var set=LEARN[S.learnSet], ph=set.phrases[S.li], n=set.phrases.length;
+  var key=S.learnSet+'-'+S.li, hasRec=!!RECURL[key];
+  var dots=''; for(var d=0;d<n;d++){ dots+='<i class="'+(d===S.li?'on':(d<S.li?'done':''))+'"></i>'; }
+  app.innerHTML=
+   '<div class="top"><button class="exit" data-act="home" aria-label="Voltar ao início">✕</button>'+
+     '<p class="eyebrow" style="flex:1;align-self:center;text-align:center">Aprender · '+set.title+'</p>'+
+     '<span style="width:40px"></span></div>'+
+   '<div class="lprog" aria-hidden="true">'+dots+'</div>'+
+   '<div class="scroll">'+
+     '<p class="eyebrow" style="text-align:center">Frase '+(S.li+1)+' de '+n+'</p>'+
+     '<div class="lcard"><p class="lla">'+ph.la+'</p><p class="lph">'+ph.ph+'</p><p class="lpt">'+ph.pt+'</p></div>'+
+     '<div class="player" style="margin-top:14px">'+
+       '<button class="pbtn" data-act="lplay">'+IC.play+'Ouvir</button>'+
+       '<button class="pbtn'+(recActive?' rec':'')+'" data-act="lrec">'+(recActive?'■ Parar':'● Gravar')+'</button>'+
+       (hasRec?'<button class="pbtn" data-act="lmine">'+IC.play+'Você</button>':'')+
+     '</div>'+
+     '<p class="note" style="text-align:center;margin-top:10px">Ouça a referência, grave a sua voz e compare. A pronúncia é eclesiástica (de igreja).</p>'+
+   '</div>'+
+   '<div class="row">'+
+     '<button class="btn ghost" data-act="lprev" aria-label="Frase anterior"'+(S.li===0?' disabled':'')+'>←</button>'+
+     (S.li<n-1?'<button class="btn" data-act="lnext">Próxima frase</button>':'<button class="btn" data-act="lall">▶ Ouvir tudo</button>')+
+   '</div>';
+  var sc=app.querySelector('.scroll'); if(sc) sc.scrollTop=0;
+}
 function home(){
   var ros=(S.mode==='rosario');
   var date = now.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
@@ -664,7 +737,8 @@ function home(){
     '<button class="btn ghost" data-act="notif">'+notifLabel()+'</button></div>'+
     '<p class="note" style="margin-top:10px">O calendário avisa todo dia, mesmo com o app fechado. O aviso do app só toca com ele aberto.</p>'+
     '<p class="eyebrow label">Outras orações</p>'+
-    '<div class="stack"><button class="btn ghost" data-act="angelus">Rezar o Angelus</button></div>'+
+    '<div class="stack"><button class="btn ghost" data-act="angelus">Rezar o Angelus</button>'+
+    '<button class="btn ghost" data-act="learn">Aprender a rezar em latim</button></div>'+
     '<p class="eyebrow label">Backup</p>'+
     '<div class="stack"><button class="btn ghost" data-act="export">Exportar progresso</button>'+
     '<button class="btn ghost" data-act="import">Importar progresso</button></div>'+
@@ -957,9 +1031,11 @@ function render(){
   speakTok++;
   if('speechSynthesis' in window) speechSynthesis.cancel();
   if(AUD){ try{ AUD.pause(); }catch(e){} }
+  if(LAUD){ try{ LAUD.pause(); LAUD.onended=null; }catch(e){} }
+  lstopRec();
   applyTheme();
   applyAccent();
-  if(S.view==='home') home(); else if(S.view==='pray'){ pray(); schedule(); } else if(S.view==='angelus') angelusView(); else if(S.view==='album') albumView(); else done();
+  if(S.view==='home') home(); else if(S.view==='pray'){ pray(); schedule(); } else if(S.view==='angelus') angelusView(); else if(S.view==='album') albumView(); else if(S.view==='learn') learnView(); else done();
   app.insertAdjacentHTML('afterbegin', clockBar());
 }
 
@@ -1018,6 +1094,13 @@ app.addEventListener('click', function(e){
   else if(a==='ros'){ OVERVIEW=!OVERVIEW; ROS.classList.toggle('big',OVERVIEW); wake(); }
   else if(a==='reset'){ S.i=0; S.c=0; STEPS=build(); save(); render(); }
   else if(a==='angelus'){ S.view='angelus'; render(); }
+  else if(a==='learn'){ S.learnSet='ave'; S.li=0; S.view='learn'; render(); }
+  else if(a==='lprev'){ if(S.li>0){ lstopRec(); S.li--; learnView(); } }
+  else if(a==='lnext'){ if(S.li<LEARN[S.learnSet].phrases.length-1){ lstopRec(); S.li++; learnView(); } }
+  else if(a==='lplay') lplay();
+  else if(a==='lrec') lrec();
+  else if(a==='lmine') lmine();
+  else if(a==='lall') lall();
   else if(a==='album'){ S.view='album'; render(); }
   else if(a==='clocklock'){ S.timeLock=!S.timeLock; save(); render(); }
   else if(a==='export') exportData();
