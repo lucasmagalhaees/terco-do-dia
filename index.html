@@ -1060,7 +1060,7 @@ function audioEl(){
   }
   return AUD;
 }
-var HASLA={pelosinal:1,pai:1,ave:1,gloria:1,fatima:1,credo:1,salve:1,defuntos:1,sinal:1};
+var HASLA={pelosinal:1,pai:1,ave:1,gloria:1,fatima:1,credo:1,salve:1,defuntos:1,anjo:1,oferecimento:1,gracas:1,sinal:1};
 var HASITA={pelosinal:1,pai:1,ave:1,gloria:1,fatima:1,credo:1,salve:1,defuntos:1,anjo:1,sinal:1,'vint-0':1,'vint-1':1,'vint-2':1};
 for(var _is in SETS){ for(var _id=0;_id<5;_id++) HASITA['myst-'+_is+'-'+_id]=1; }
 function clipUrl(id){ if(S.lang==='la'){ var v=(S.lavoice==='ita' && HASITA[id]) ? 'ita/' : ''; return 'audio/la/'+v+id+'.mp3'; } return 'audio/'+(S.voice==='m'?'m':'f')+'/'+id+'.mp3'; }
