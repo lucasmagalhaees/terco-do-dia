@@ -150,6 +150,9 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 #clocktime{font-family:var(--display);font-size:1.05rem;letter-spacing:.1em;color:var(--muted);font-variant-numeric:tabular-nums}
 .clklock{border:1px solid var(--line);background:var(--card);border-radius:8px;min-width:34px;min-height:30px;font-size:.85rem;line-height:1}
 .clklock.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.navrow{display:flex;gap:8px;justify-content:flex-end;margin:0 0 6px}
+.navbtn{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:6px 12px;font-size:.82rem;line-height:1;cursor:pointer}
+.navbtn:active{transform:scale(.97)}
 .agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .scard{border:1px solid var(--line);border-radius:14px;padding:12px 6px 10px;text-align:center;background:var(--card)}
 .scard:not(.got){opacity:.66}
@@ -916,6 +919,10 @@ function home(){
   }
   app.innerHTML =
     '<div class="scroll">'+
+    '<div class="navrow">'+
+      '<button class="navbtn" data-act="go-calendar" aria-label="Missas e calendário">📅 Missas</button>'+
+      '<button class="navbtn" data-act="go-settings" aria-label="Ajustes">⚙️ Ajustes</button>'+
+    '</div>'+
     nudgeBanner()+
     '<p class="eyebrow">'+date+'</p>'+
     '<h1 style="margin-top:8px">'+title+'</h1>'+
@@ -923,9 +930,16 @@ function home(){
     '<ol class="list" style="margin-top:0">'+list+'</ol>'+
     santoHome()+
     streakHome()+
-    '<button class="btn ghost" data-act="go-calendar" style="margin-top:12px">📅 Missas e calendário</button>'+
     '<p class="eyebrow label">Rezar</p>'+modeSeg()+
     chipsBlock+
+    '</div>'+
+    '<div class="stack">'+cont+'</div>';
+}
+
+function settingsView(){
+  app.innerHTML =
+    '<div class="top"><button class="exit" data-act="home" aria-label="Voltar ao início">✕</button><p class="eyebrow" style="flex:1;align-self:center">Ajustes</p></div>'+
+    '<div class="scroll">'+
     ((S.lang==='pt'||S.lang==='la')?'<p class="eyebrow label">Velocidade da voz</p>'+vrateSeg():'')+
     (S.lang==='la'?'<p class="eyebrow label">Voz do latim</p>'+lavoiceSeg():'')+
     '<p class="eyebrow label">Ritmo do automático</p>'+paceSeg()+
@@ -945,8 +959,7 @@ function home(){
     '<button class="btn ghost" data-act="import">Importar progresso</button></div>'+
     '<input type="file" id="impFile" accept="application/json" style="display:none">'+
     '<p class="note" style="margin-top:6px">O progresso fica salvo neste aparelho. Exporte um backup pra não perder se limpar os dados.</p>'+
-    '</div>'+
-    '<div class="stack">'+cont+'</div>';
+    '</div>';
 }
 
 var TUNE=false;
@@ -1262,7 +1275,7 @@ function render(){
   lstopRec();
   applyTheme();
   applyAccent();
-  if(S.view==='home') home(); else if(S.view==='pray'){ pray(); schedule(); } else if(S.view==='angelus') angelusView(); else if(S.view==='album') albumView(); else if(S.view==='learn') learnView(); else if(S.view==='calendar') calendarView(); else done();
+  if(S.view==='home') home(); else if(S.view==='pray'){ pray(); schedule(); } else if(S.view==='angelus') angelusView(); else if(S.view==='album') albumView(); else if(S.view==='learn') learnView(); else if(S.view==='calendar') calendarView(); else if(S.view==='settings') settingsView(); else done();
   app.insertAdjacentHTML('afterbegin', clockBar());
   RVIEW=S.view;
   if(_fromHome && S.view==='home' && _top){ var _sc=app.querySelector('.scroll'); if(_sc) _sc.scrollTop=_top; }
@@ -1320,6 +1333,7 @@ app.addEventListener('click', function(e){
   if(t.dataset.cal){ var b=S.calYM?new Date(S.calYM+'-01T00:00:00'):new Date(); b.setDate(1); b.setMonth(b.getMonth()+(+t.dataset.cal)); S.calYM=b.getFullYear()+'-'+pad2(b.getMonth()+1); calendarView(); return; }
   var a=t.dataset.act;
   if(a==='go-calendar'){ S.calYM=null; S.view='calendar'; render(); return; }
+  if(a==='go-settings'){ S.view='settings'; render(); return; }
   else if(a==='missa-hoje'){ toggleMissa(dayISO(new Date())); save(); calendarView(); return; }
   else if(a==='nudgehide'){ S.nudgeHid=dayISO(new Date()); save(); render(); return; }
   else if(a==='start'||a==='restart') start();

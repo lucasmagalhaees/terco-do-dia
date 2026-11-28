@@ -75,8 +75,9 @@ test('modo Ouvir avança sozinho ao terminar a prece', async ({ page }) => {
   expect(falou).toBeGreaterThan(0);
 });
 
-test('home: escolhe velocidade da voz e ritmo do automático antes de rezar', async ({ page }) => {
+test('ajustes: escolhe velocidade da voz e ritmo do automático', async ({ page }) => {
   await page.goto(url);
+  await page.getByRole('button', { name: 'Ajustes' }).click();
   await page.getByRole('group', { name: 'Velocidade da voz' }).getByRole('button', { name: '1,2×' }).click();
   await page.getByRole('group', { name: 'Ritmo do automático' }).getByRole('button', { name: 'Calmo' }).click();
   expect(await page.evaluate(() => [window.S.vrate, window.S.pace])).toEqual([1.2, 1.6]);
@@ -120,6 +121,7 @@ test('valores antigos de velocidade continuam válidos e marcam o preset mais pr
   await page.evaluate(() => localStorage.setItem('terco-do-dia-v1', JSON.stringify({ vrate: 1.1, pace: 1.8 })));
   await page.evaluate(() => { window.load(); window.render(); });
   expect(await page.evaluate(() => [window.S.vrate, window.S.pace])).toEqual([1.1, 1.8]);
+  await page.getByRole('button', { name: 'Ajustes' }).click();
   await expect(page.locator('[data-vrate][aria-pressed="true"]')).toHaveCount(1);
   await expect(page.locator('[data-pace][aria-pressed="true"]')).toHaveCount(1);
 });
