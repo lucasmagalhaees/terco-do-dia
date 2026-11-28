@@ -1050,7 +1050,7 @@ var HASLA={pelosinal:1,pai:1,ave:1,gloria:1,fatima:1,credo:1,salve:1,defuntos:1}
 function clipUrl(id){ return S.lang==='la' ? 'audio/la/'+id+'.mp3' : 'audio/'+(S.voice==='m'?'m':'f')+'/'+id+'.mp3'; }
 function stepClips(){
   var st=STEPS[S.i], arr=[];
-  if(S.lang==='la'){ if(st.k && HASLA[st.k]) arr.push(st.k); return arr; }
+  if(S.lang==='la'){ if(st.phase==='Início' && st.k==='ave' && st.count===3) arr.push('vint-'+S.c); if(st.k && HASLA[st.k]) arr.push(st.k); return arr; }
   if(st.announce && st.setKey) arr.push('myst-'+st.setKey+'-'+st.dec);
   if(st.k) arr.push(st.k);
   return arr;
