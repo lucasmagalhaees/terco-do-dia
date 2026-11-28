@@ -75,8 +75,9 @@ test('modo Ouvir avança sozinho ao terminar a prece', async ({ page }) => {
   expect(falou).toBeGreaterThan(0);
 });
 
-test('home: escolhe velocidade da voz e ritmo do automático antes de rezar', async ({ page }) => {
+test('ajustes: escolhe velocidade da voz e ritmo do automático', async ({ page }) => {
   await page.goto(url);
+  await page.getByRole('button', { name: 'Ajustes' }).click();
   await page.getByRole('group', { name: 'Velocidade da voz' }).getByRole('button', { name: '1,2×' }).click();
   await page.getByRole('group', { name: 'Ritmo do automático' }).getByRole('button', { name: 'Calmo' }).click();
   expect(await page.evaluate(() => [window.S.vrate, window.S.pace])).toEqual([1.2, 1.6]);
@@ -120,12 +121,38 @@ test('valores antigos de velocidade continuam válidos e marcam o preset mais pr
   await page.evaluate(() => localStorage.setItem('terco-do-dia-v1', JSON.stringify({ vrate: 1.1, pace: 1.8 })));
   await page.evaluate(() => { window.load(); window.render(); });
   expect(await page.evaluate(() => [window.S.vrate, window.S.pace])).toEqual([1.1, 1.8]);
+  await page.getByRole('button', { name: 'Ajustes' }).click();
   await expect(page.locator('[data-vrate][aria-pressed="true"]')).toHaveCount(1);
   await expect(page.locator('[data-pace][aria-pressed="true"]')).toHaveCount(1);
 });
 
-test('latim: seletor de voz (Padrão/Italiana) muda a fonte do áudio e persiste', async ({ page }) => {
+test('missas: abre calendário, marca missa de hoje, calcula dia litúrgico e streak', async ({ page }) => {
   await page.goto(url);
+  await page.getByRole('button', { name: 'Missas' }).click();
+  await expect(page.locator('.calgrid')).toBeVisible();
+  await expect(page.locator('.litbar')).toBeVisible();
+  // marca missa de hoje
+  await page.getByRole('button', { name: 'Marcar missa de hoje' }).click();
+  const hoje = await page.evaluate(() => window.dayISO(new Date()));
+  expect(await page.evaluate(() => window.S.missas)).toContain(hoje);
+  // streak de missa >= 1 semana
+  expect(await page.evaluate(() => window.missaStreakWeeks())).toBeGreaterThanOrEqual(1);
+  // dia litúrgico tem rótulo e cor
+  const lit = await page.evaluate(() => window.litInfo(new Date()));
+  expect(typeof lit.label).toBe('string');
+  expect(lit.label.length).toBeGreaterThan(3);
+  expect(lit.color).toMatch(/^#/);
+  // páscoa 2025 = 20/04 (validação do cômputo)
+  const p = await page.evaluate(() => { var d=window.pascoaDate(2025); return [d.getMonth()+1, d.getDate()]; });
+  expect(p).toEqual([4, 20]);
+  // persistência
+  const salvo = await page.evaluate(() => JSON.parse(localStorage.getItem('terco-do-dia-v1')));
+  expect(salvo.missas).toContain(hoje);
+});
+
+test('latim: seletor de voz (Padrão/Italiana/Clara) muda a fonte do áudio e persiste', async ({ page }) => {
+  await page.goto(url);
+  await page.getByRole('button', { name: 'Ajustes' }).click();
   await page.getByRole('group', { name: 'Idioma' }).getByRole('button', { name: 'Latim' }).click();
   const voz = page.getByRole('group', { name: 'Voz do latim' });
   await expect(voz.getByRole('button', { name: 'Padrão' })).toBeVisible();
@@ -141,4 +168,9 @@ test('latim: seletor de voz (Padrão/Italiana) muda a fonte do áudio e persiste
   const salvo = await page.evaluate(() => JSON.parse(localStorage.getItem('terco-do-dia-v1')));
   expect(salvo.lavoice).toBe('ita');
   await expect(page.locator('[data-lavoice="ita"]')).toHaveAttribute('aria-pressed', 'true');
+  // 3ª voz: clara
+  await voz.getByRole('button', { name: 'Clara' }).click();
+  expect(await page.evaluate(() => window.S.lavoice)).toBe('clara');
+  expect(await page.evaluate(() => window.clipUrl('ave'))).toBe('audio/la/clara/ave.mp3');
+  expect(await page.evaluate(() => window.clipUrl('oferecimento'))).toBe('audio/la/oferecimento.mp3');
 });
