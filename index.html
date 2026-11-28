@@ -47,7 +47,7 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 
 /* segmented control */
 .seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
-.seg button{flex:1;border:0;background:none;padding:11px 8px;font-size:.95rem;min-height:44px}
+.seg button{position:relative;overflow:hidden;flex:1;border:0;background:none;padding:11px 8px;font-size:.95rem;min-height:44px}
 .seg button+button{border-left:1px solid var(--line)}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
 
@@ -109,7 +109,7 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .pbtn{position:relative;overflow:hidden;flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 12px;font-family:var(--display);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
 .pbtn svg{width:14px;height:14px;flex:0 0 auto;fill:currentColor}
 .pbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-.pbtn .aprog{position:absolute;left:0;bottom:0;height:3px;width:var(--ap,0%);background:var(--on-accent);opacity:.55;transition:width .25s linear}
+.pbtn .aprog,.seg .aprog{position:absolute;left:0;bottom:0;height:3px;width:var(--ap,0%);background:var(--on-accent);opacity:.55;transition:width .25s linear}
 .pbtn.tune{flex:0 0 46px;padding:0}
 .pbtn.tune svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
 .pbtn.tune[aria-expanded="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
@@ -681,6 +681,17 @@ var IC={
   skip:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3l6 5-6 5zM8.5 3l6 5-6 5z"/></svg>',
   tune:'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h7M16 6h1M3 14h1M10 14h7"/><circle cx="13" cy="6" r="2.2"/><circle cx="7" cy="14" r="2.2"/></svg>'
 };
+/* Modo de reza: Manual (avança no botão), Automático (avança sozinho, sem
+   áudio) e Ouvir (automático + narração). Mutuamente exclusivos. */
+function playModeSeg(){
+  var cur = S.say ? 'listen' : (S.auto ? 'auto' : 'manual');
+  var o = (S.lang==='pt') ? [['manual','Manual'],['auto','Automático'],['listen','Ouvir']]
+                          : [['manual','Manual'],['auto','Automático']];
+  return '<div class="seg modeseg" role="group" aria-label="Modo de reza" style="flex:1">'+o.map(function(x){
+    var prog=(x[0]==='listen'&&S.say)?'<i class="aprog" id="aprog"></i>':'';
+    return '<button data-pmode="'+x[0]+'" aria-pressed="'+(cur===x[0])+'">'+x[1]+prog+'</button>';
+  }).join('')+'</div>';
+}
 function pray(){
   var st=STEPS[S.i], p=PRAYERS[st.k];
   var decDone = typeof st.dec==='number' ? st.dec : (st.phase==='Final'?5:-1);
@@ -726,8 +737,7 @@ function pray(){
     '<div id="rosHolder"></div>'+
     '<div class="where"><p class="eyebrow">'+where+'</p></div>'+
     '<div class="player">'+
-      (pt?'<button class="pbtn" data-act="say" aria-pressed="'+S.say+'">'+(S.say?IC.pause+'Ouvindo<i class="aprog" id="aprog"></i>':IC.play+'Ouvir')+'</button>':'')+
-      '<button class="pbtn" data-act="auto" aria-pressed="'+S.auto+'">'+(S.auto?IC.pause:IC.skip)+'Auto</button>'+
+      playModeSeg()+
       '<button class="pbtn tune" data-act="tune" aria-label="Ajustar velocidades" aria-expanded="'+TUNE+'" aria-controls="tunebox">'+IC.tune+'</button>'+
     '</div>'+
     '<div class="tunebox" id="tunebox"'+(TUNE?'':' hidden')+'>'+
@@ -907,8 +917,8 @@ function setMedia(){
   try{
     var st=STEPS[S.i], p=PRAYERS[st.k];
     if(window.MediaMetadata) navigator.mediaSession.metadata=new MediaMetadata({title:(p?p.name.pt:'Terço'), artist:'Terço do Dia'});
-    navigator.mediaSession.setActionHandler('play', function(){ if(!S.say){ S.say=true; save(); render(); } });
-    navigator.mediaSession.setActionHandler('pause', function(){ if(S.say){ S.say=false; save(); render(); } });
+    navigator.mediaSession.setActionHandler('play', function(){ if(!S.say){ S.say=true; S.auto=true; save(); render(); } });
+    navigator.mediaSession.setActionHandler('pause', function(){ if(S.say){ S.say=false; S.auto=false; save(); render(); } });
     navigator.mediaSession.setActionHandler('nexttrack', function(){ next(); });
     navigator.mediaSession.setActionHandler('previoustrack', function(){ back(); });
   }catch(e){}
@@ -995,6 +1005,7 @@ app.addEventListener('click', function(e){
     if(S.view==='pray') syncTune(); else render();
     return;
   }
+  if(t.dataset.pmode){ var m=t.dataset.pmode; S.say=(m==='listen'); S.auto=(m!=='manual'); save(); render(); return; }
   if(t.dataset.themeOpt){ S.theme=t.dataset.themeOpt; save(); render(); return; }
   if(t.dataset.lang){ S.lang=t.dataset.lang; save(); render(); return; }
   if(t.dataset.mode){
