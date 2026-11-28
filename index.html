@@ -638,6 +638,17 @@ var LEARN={
     {la:'ora pro nobis peccatóribus,', ph:'óra pro nóbis pekatóribus', pt:'rogai por nós, pecadores,'},
     {la:'nunc et in hora mortis nostræ.', ph:'nunk et in óra mórtis nóstre', pt:'agora e na hora da nossa morte.'},
     {la:'Amen.', ph:'Ámen', pt:'Amém.'}
+  ]},
+  pai:{ title:'Pai Nosso', phrases:[
+    {la:'Pater noster, qui es in cælis,', ph:'Páter nóster, kui es in tchélis', pt:'Pai nosso, que estais nos céus,'},
+    {la:'sanctificétur nomen tuum;', ph:'sanktifitchétur nómen túum', pt:'santificado seja o vosso nome;'},
+    {la:'advéniat regnum tuum;', ph:'advéniat rénhum túum', pt:'venha a nós o vosso reino;'},
+    {la:'fiat volúntas tua, sicut in cælo et in terra.', ph:'fíat volúntas túa, síkut in tchélo et in térra', pt:'seja feita a vossa vontade, assim na terra como no céu.'},
+    {la:'Panem nostrum cotidiánum da nobis hódie;', ph:'Pánem nóstrum kotidiánum da nóbis ódie', pt:'O pão nosso de cada dia nos dai hoje;'},
+    {la:'et dimítte nobis débita nostra, sicut et nos dimíttimus debitóribus nostris;', ph:'et dimítte nóbis débita nóstra, síkut et nos dimíttimus debitóribus nóstris', pt:'perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido;'},
+    {la:'et ne nos indúcas in tentatiónem;', ph:'et ne nos indúkas in tentatsiónem', pt:'e não nos deixeis cair em tentação;'},
+    {la:'sed líbera nos a malo.', ph:'sed líbera nos a málo', pt:'mas livrai-nos do mal.'},
+    {la:'Amen.', ph:'Ámen', pt:'Amém.'}
   ]}
 };
 var LAUD=null, MR=null, RECURL={}, recActive=false;
@@ -666,13 +677,25 @@ function lall(){ var a=lrefEl(), i=0, set=S.learnSet, arr=LEARN[set].phrases; tr
   one();
 }
 function learnView(){
+  if(!S.learnSet || !LEARN[S.learnSet]){
+    var keys=Object.keys(LEARN);
+    app.innerHTML=
+     '<div class="top"><button class="exit" data-act="home" aria-label="Voltar ao início">✕</button>'+
+       '<p class="eyebrow" style="flex:1;align-self:center;text-align:center">Aprender em latim</p>'+
+       '<span style="width:40px"></span></div>'+
+     '<div class="scroll">'+
+       '<p class="note" style="text-align:center;margin:6px 0 14px">Escolha uma oração pra aprender a rezar em latim, frase por frase.</p>'+
+       '<div class="stack">'+keys.map(function(k){ return '<button class="btn ghost" data-lset="'+k+'">'+LEARN[k].title+'</button>'; }).join('')+'</div>'+
+     '</div>';
+    return;
+  }
   var set=LEARN[S.learnSet], ph=set.phrases[S.li], n=set.phrases.length;
   var key=S.learnSet+'-'+S.li, hasRec=!!RECURL[key];
   var dots=''; for(var d=0;d<n;d++){ dots+='<i class="'+(d===S.li?'on':(d<S.li?'done':''))+'"></i>'; }
   app.innerHTML=
-   '<div class="top"><button class="exit" data-act="home" aria-label="Voltar ao início">✕</button>'+
-     '<p class="eyebrow" style="flex:1;align-self:center;text-align:center">Aprender · '+set.title+'</p>'+
-     '<span style="width:40px"></span></div>'+
+   '<div class="top"><button class="exit" data-act="lback" aria-label="Escolher outra oração">‹</button>'+
+     '<p class="eyebrow" style="flex:1;align-self:center;text-align:center">'+set.title+'</p>'+
+     '<button class="exit" data-act="home" aria-label="Voltar ao início">✕</button></div>'+
    '<div class="lprog" aria-hidden="true">'+dots+'</div>'+
    '<div class="scroll">'+
      '<p class="eyebrow" style="text-align:center">Frase '+(S.li+1)+' de '+n+'</p>'+
@@ -1071,6 +1094,7 @@ app.addEventListener('click', function(e){
     if(S.view==='pray') syncTune(); else render();
     return;
   }
+  if(t.dataset.lset){ S.learnSet=t.dataset.lset; S.li=0; lstopRec(); learnView(); return; }
   if(t.dataset.themeOpt){ S.theme=t.dataset.themeOpt; save(); render(); return; }
   if(t.dataset.lang){ S.lang=t.dataset.lang; save(); render(); return; }
   if(t.dataset.mode){
@@ -1094,7 +1118,8 @@ app.addEventListener('click', function(e){
   else if(a==='ros'){ OVERVIEW=!OVERVIEW; ROS.classList.toggle('big',OVERVIEW); wake(); }
   else if(a==='reset'){ S.i=0; S.c=0; STEPS=build(); save(); render(); }
   else if(a==='angelus'){ S.view='angelus'; render(); }
-  else if(a==='learn'){ S.learnSet='ave'; S.li=0; S.view='learn'; render(); }
+  else if(a==='learn'){ S.learnSet=''; S.li=0; S.view='learn'; render(); }
+  else if(a==='lback'){ lstopRec(); S.learnSet=''; learnView(); }
   else if(a==='lprev'){ if(S.li>0){ lstopRec(); S.li--; learnView(); } }
   else if(a==='lnext'){ if(S.li<LEARN[S.learnSet].phrases.length-1){ lstopRec(); S.li++; learnView(); } }
   else if(a==='lplay') lplay();
