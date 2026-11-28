@@ -823,13 +823,16 @@ var IC={
 };
 /* Modo de reza: Manual (avança no botão), Automático (avança sozinho, sem
    áudio) e Ouvir (automático + narração). Mutuamente exclusivos. */
+var PAUSED=false;
 function playModeSeg(){
   var cur = S.say ? 'listen' : (S.auto ? 'auto' : 'manual');
   var o = (S.lang==='pt'||S.lang==='la') ? [['manual','Manual'],['auto','Automático'],['listen','Ouvir']]
                           : [['manual','Manual'],['auto','Automático']];
   return '<div class="seg modeseg" role="group" aria-label="Modo de reza" style="flex:1">'+o.map(function(x){
-    var prog=(x[0]==='listen'&&S.say)?'<i class="aprog" id="aprog"></i>':'';
-    return '<button data-pmode="'+x[0]+'" aria-pressed="'+(cur===x[0])+'">'+x[1]+prog+'</button>';
+    var label=x[1];
+    if(x[0]==='listen' && S.say){ label = PAUSED ? '▶ Retomar' : '❚❚ Pausar'; }
+    var prog=(x[0]==='listen'&&S.say&&!PAUSED)?'<i class="aprog" id="aprog"></i>':'';
+    return '<button data-pmode="'+x[0]+'" aria-pressed="'+(cur===x[0])+'">'+label+prog+'</button>';
   }).join('')+'</div>';
 }
 function pray(){
@@ -1062,8 +1065,8 @@ function setMedia(){
   try{
     var st=STEPS[S.i], p=PRAYERS[st.k];
     if(window.MediaMetadata) navigator.mediaSession.metadata=new MediaMetadata({title:(p?p.name.pt:'Terço'), artist:'Terço do Dia'});
-    navigator.mediaSession.setActionHandler('play', function(){ if(!S.say){ S.say=true; S.auto=true; save(); render(); } });
-    navigator.mediaSession.setActionHandler('pause', function(){ if(S.say){ S.say=false; S.auto=false; save(); render(); } });
+    navigator.mediaSession.setActionHandler('play', function(){ if(!S.say){ S.say=true; S.auto=true; PAUSED=false; save(); render(); } else if(PAUSED){ PAUSED=false; render(); } });
+    navigator.mediaSession.setActionHandler('pause', function(){ if(S.say && !PAUSED){ PAUSED=true; render(); } });
     navigator.mediaSession.setActionHandler('nexttrack', function(){ next(); });
     navigator.mediaSession.setActionHandler('previoustrack', function(){ back(); });
   }catch(e){}
@@ -1090,6 +1093,8 @@ function speakStep(tok, done){ playClips(stepClips(), tok, done); }
 function schedule(){
   clearTimeout(autoTimer);
   if(S.view!=='pray') return;
+  if('mediaSession' in navigator){ try{ navigator.mediaSession.playbackState=(S.say&&!PAUSED)?'playing':(PAUSED?'paused':'none'); }catch(e){} }
+  if(PAUSED) return;
   var tok=speakTok, gap=Math.round(350*S.pace);
   if(S.say && (S.lang==='pt'||S.lang==='la')){
     speakStep(tok, function(ok){
@@ -1158,7 +1163,10 @@ app.addEventListener('click', function(e){
     return;
   }
   if(t.dataset.lset){ S.learnSet=t.dataset.lset; S.li=0; lstopRec(); learnView(); return; }
-  if(t.dataset.pmode){ var m=t.dataset.pmode; S.say=(m==='listen'); S.auto=(m!=='manual'); save(); render(); return; }
+  if(t.dataset.pmode){ var m=t.dataset.pmode;
+    if(m==='listen'){ if(S.say){ PAUSED=!PAUSED; } else { S.say=true; S.auto=true; PAUSED=false; } }
+    else { S.say=false; S.auto=(m!=='manual'); PAUSED=false; }
+    save(); render(); return; }
   if(t.dataset.themeOpt){ S.theme=t.dataset.themeOpt; save(); render(); return; }
   if(t.dataset.lang){ S.lang=t.dataset.lang; save(); render(); return; }
   if(t.dataset.mode){
