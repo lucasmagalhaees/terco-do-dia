@@ -1051,6 +1051,7 @@ function clipUrl(id){ return S.lang==='la' ? 'audio/la/'+id+'.mp3' : 'audio/'+(S
 function stepClips(){
   var st=STEPS[S.i], arr=[];
   if(S.lang==='la'){ if(st.phase==='Início' && st.k==='ave' && st.count===3) arr.push('vint-'+S.c); if(st.k && HASLA[st.k]) arr.push(st.k); return arr; }
+  if(st.phase==='Início' && st.k==='ave' && st.count===3) arr.push('vint-'+S.c);
   if(st.announce && st.setKey) arr.push('myst-'+st.setKey+'-'+st.dec);
   if(st.k) arr.push(st.k);
   return arr;
