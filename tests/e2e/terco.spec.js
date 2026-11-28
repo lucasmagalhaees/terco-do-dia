@@ -141,4 +141,9 @@ test('latim: seletor de voz (Padrão/Italiana) muda a fonte do áudio e persiste
   const salvo = await page.evaluate(() => JSON.parse(localStorage.getItem('terco-do-dia-v1')));
   expect(salvo.lavoice).toBe('ita');
   await expect(page.locator('[data-lavoice="ita"]')).toHaveAttribute('aria-pressed', 'true');
+  // 3ª voz: clara
+  await voz.getByRole('button', { name: 'Clara' }).click();
+  expect(await page.evaluate(() => window.S.lavoice)).toBe('clara');
+  expect(await page.evaluate(() => window.clipUrl('ave'))).toBe('audio/la/clara/ave.mp3');
+  expect(await page.evaluate(() => window.clipUrl('oferecimento'))).toBe('audio/la/oferecimento.mp3');
 });
