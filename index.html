@@ -792,9 +792,9 @@ function home(){
     streakHome()+
     '<p class="eyebrow label">Rezar</p>'+modeSeg()+
     chipsBlock+
-    (S.lang==='pt'?'<p class="eyebrow label">Velocidade da voz</p>'+vrateSeg():'')+
+    ((S.lang==='pt'||S.lang==='la')?'<p class="eyebrow label">Velocidade da voz</p>'+vrateSeg():'')+
     '<p class="eyebrow label">Ritmo do automático</p>'+paceSeg()+
-    '<p class="note" style="margin:8px 0 0;font-size:.85rem">'+(S.lang==='pt'?'A voz muda a fala da narração (Ouvir). ':'')+'O ritmo muda só a pausa entre as orações.</p>'+
+    '<p class="note" style="margin:8px 0 0;font-size:.85rem">'+((S.lang==='pt'||S.lang==='la')?'A voz muda a fala da narração (Ouvir). ':'')+'O ritmo muda só a pausa entre as orações.</p>'+
     '<p class="eyebrow label">Tema</p>'+themeSeg()+
     '<p class="eyebrow label">Idioma</p>'+langSeg()+
     '<p class="eyebrow label">Lembrete diário</p>'+
@@ -825,7 +825,7 @@ var IC={
    áudio) e Ouvir (automático + narração). Mutuamente exclusivos. */
 function playModeSeg(){
   var cur = S.say ? 'listen' : (S.auto ? 'auto' : 'manual');
-  var o = (S.lang==='pt') ? [['manual','Manual'],['auto','Automático'],['listen','Ouvir']]
+  var o = (S.lang==='pt'||S.lang==='la') ? [['manual','Manual'],['auto','Automático'],['listen','Ouvir']]
                           : [['manual','Manual'],['auto','Automático']];
   return '<div class="seg modeseg" role="group" aria-label="Modo de reza" style="flex:1">'+o.map(function(x){
     var prog=(x[0]==='listen'&&S.say)?'<i class="aprog" id="aprog"></i>':'';
@@ -1045,9 +1045,11 @@ function audioEl(){
   }
   return AUD;
 }
-function clipUrl(id){ return 'audio/'+(S.voice==='m'?'m':'f')+'/'+id+'.mp3'; }
+var HASLA={pelosinal:1,pai:1,ave:1,gloria:1,fatima:1,credo:1,salve:1,defuntos:1};
+function clipUrl(id){ return S.lang==='la' ? 'audio/la/'+id+'.mp3' : 'audio/'+(S.voice==='m'?'m':'f')+'/'+id+'.mp3'; }
 function stepClips(){
   var st=STEPS[S.i], arr=[];
+  if(S.lang==='la'){ if(st.k && HASLA[st.k]) arr.push(st.k); return arr; }
   if(st.announce && st.setKey) arr.push('myst-'+st.setKey+'-'+st.dec);
   if(st.k) arr.push(st.k);
   return arr;
@@ -1064,10 +1066,11 @@ function setMedia(){
   }catch(e){}
 }
 function playClips(ids, tok, done){
-  if(!ids.length){ done(true); return; }
-  for(var j=0;j<ids.length;j++){ if(clipFail[ids[j]]){ narrate(stepSpeech(), tok, done); return; } }
+  var la=(S.lang==='la');
+  if(!ids.length){ done(la?false:true); return; }
+  for(var j=0;j<ids.length;j++){ if(clipFail[ids[j]]){ if(la){ done(false); } else { narrate(stepSpeech(), tok, done); } return; } }
   var a=audioEl(), i=0, fell=false;
-  function fail(){ if(fell||tok!==speakTok) return; fell=true; narrate(stepSpeech(), tok, done); }
+  function fail(){ if(fell||tok!==speakTok) return; fell=true; if(la){ done(false); } else { narrate(stepSpeech(), tok, done); } }
   function one(){
     if(tok!==speakTok) return;
     if(i>=ids.length){ done(true); return; }
@@ -1085,7 +1088,7 @@ function schedule(){
   clearTimeout(autoTimer);
   if(S.view!=='pray') return;
   var tok=speakTok, gap=Math.round(350*S.pace);
-  if(S.say && S.lang==='pt'){
+  if(S.say && (S.lang==='pt'||S.lang==='la')){
     speakStep(tok, function(ok){
       if(tok!==speakTok||!(S.auto||S.say)) return;
       autoTimer=setTimeout(next, ok?gap:delayFor());
@@ -1102,7 +1105,9 @@ function clockBar(){
   return '<div class="clock"><span class="ctlabel">Terço às</span>'+timeSelect()+
     '<button class="clklock" data-act="clocklock" aria-label="Travar horário do terço">🔓</button></div>';
 }
+var RVIEW=null;
 function render(){
+  var _sc0=app.querySelector('.scroll'), _top=_sc0?_sc0.scrollTop:0, _fromHome=(RVIEW==='home');
   clearTimeout(autoTimer);
   speakTok++;
   if('speechSynthesis' in window) speechSynthesis.cancel();
@@ -1113,6 +1118,8 @@ function render(){
   applyAccent();
   if(S.view==='home') home(); else if(S.view==='pray'){ pray(); schedule(); } else if(S.view==='angelus') angelusView(); else if(S.view==='album') albumView(); else if(S.view==='learn') learnView(); else done();
   app.insertAdjacentHTML('afterbegin', clockBar());
+  RVIEW=S.view;
+  if(_fromHome && S.view==='home' && _top){ var _sc=app.querySelector('.scroll'); if(_sc) _sc.scrollTop=_top; }
 }
 
 /* ---------- Ações ---------- */
