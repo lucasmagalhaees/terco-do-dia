@@ -382,7 +382,7 @@ var KEY = 'terco-do-dia-v1';
 var now = new Date();
 var todayKey = now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
 var todaySet = BY_DAY[now.getDay()];
-var S = { lang:'pt', set:todaySet, view:'home', i:0, c:0, day:todayKey, started:false, auto:false, notif:false, voice:'m', lavoice:'terco', say:false, vrate:1, theme:'auto', remTime:'20:10', timeLock:true, pace:1.2, log:[], setsDone:{}, rosDone:false, santos:{}, mode:'terco', learnSet:'ave', li:0, missas:[], calYM:null, nudgeHid:null };
+var S = { lang:'pt', set:todaySet, view:'home', i:0, c:0, day:todayKey, started:false, auto:false, notif:false, voice:'m', say:false, vrate:1, theme:'auto', remTime:'20:10', timeLock:true, pace:1.2, log:[], setsDone:{}, rosDone:false, santos:{}, mode:'terco', learnSet:'ave', li:0, missas:[], calYM:null, nudgeHid:null };
 
 function load(){
   try{
@@ -393,7 +393,6 @@ function load(){
     if(o.theme) S.theme = o.theme;
     if(o.notif) S.notif = o.notif;
     S.voice = 'm';
-    if(o.lavoice) S.lavoice = o.lavoice;
     if(o.say) S.say = o.say;
     if(o.vrate) S.vrate = o.vrate;
     if(o.remTime) S.remTime = o.remTime;
@@ -412,7 +411,7 @@ function load(){
   }catch(e){}
 }
 function save(){
-  try{ localStorage.setItem(KEY, JSON.stringify({lang:S.lang,theme:S.theme,notif:S.notif,voice:S.voice,lavoice:S.lavoice,say:S.say,vrate:S.vrate,remTime:S.remTime,timeLock:S.timeLock,pace:S.pace,log:S.log,missas:S.missas,nudgeHid:S.nudgeHid,setsDone:S.setsDone,rosDone:S.rosDone,santos:S.santos,mode:S.mode,set:S.set,i:S.i,c:S.c,day:S.day,started:S.started})); }catch(e){}
+  try{ localStorage.setItem(KEY, JSON.stringify({lang:S.lang,theme:S.theme,notif:S.notif,voice:S.voice,say:S.say,vrate:S.vrate,remTime:S.remTime,timeLock:S.timeLock,pace:S.pace,log:S.log,missas:S.missas,nudgeHid:S.nudgeHid,setsDone:S.setsDone,rosDone:S.rosDone,santos:S.santos,mode:S.mode,set:S.set,i:S.i,c:S.c,day:S.day,started:S.started})); }catch(e){}
 }
 
 var ROSARIO=['gozosos','luminosos','dolorosos','gloriosos'];
@@ -467,12 +466,6 @@ function langSeg(){
   var o=[['pt','Português'],['la','Latim'],['both','Os dois']];
   return '<div class="seg" role="group" aria-label="Idioma">'+o.map(function(x){
     return '<button data-lang="'+x[0]+'" aria-pressed="'+(S.lang===x[0])+'">'+x[1]+'</button>';
-  }).join('')+'</div>';
-}
-function lavoiceSeg(){
-  var o=[['terco','Padrão'],['ita','Italiana'],['clara','Clara']];
-  return '<div class="seg" role="group" aria-label="Voz do latim">'+o.map(function(x){
-    return '<button data-lavoice="'+x[0]+'" aria-pressed="'+((S.lavoice||'terco')===x[0])+'">'+x[1]+'</button>';
   }).join('')+'</div>';
 }
 function modeSeg(){
@@ -1003,7 +996,6 @@ function settingsView(){
     '<p class="note" style="margin:8px 0 0;font-size:.85rem">'+((S.lang==='pt'||S.lang==='la')?'A voz muda a fala da narração (Ouvir). ':'')+'O ritmo muda só a pausa entre as orações.</p>'+
     '<p class="eyebrow label">Tema</p>'+themeSeg()+
     '<p class="eyebrow label">Idioma</p>'+langSeg()+
-    (S.lang==='la'?'<p class="eyebrow label">Voz do latim</p>'+lavoiceSeg():'')+
     '<p class="eyebrow label">Lembrete diário</p>'+
     '<p class="note" style="margin:0 0 8px">Horário: ajuste no relógio do topo da tela.</p>'+
     '<div class="stack"><button class="btn ghost" data-act="ics">Adicionar ao calendário</button>'+
@@ -1264,9 +1256,7 @@ function audioEl(){
   return AUD;
 }
 var HASLA={pelosinal:1,pai:1,ave:1,gloria:1,fatima:1,credo:1,salve:1,defuntos:1,anjo:1,oferecimento:1,gracas:1,sinal:1};
-var HASITA={pelosinal:1,pai:1,ave:1,gloria:1,fatima:1,credo:1,salve:1,defuntos:1,anjo:1,sinal:1,'vint-0':1,'vint-1':1,'vint-2':1};
-for(var _is in SETS){ for(var _id=0;_id<5;_id++) HASITA['myst-'+_is+'-'+_id]=1; }
-function clipUrl(id){ if(S.lang==='la'){ var v=(S.lavoice && S.lavoice!=='terco' && HASITA[id]) ? S.lavoice+'/' : ''; return 'audio/la/'+v+id+'.mp3'; } return 'audio/'+(S.voice==='m'?'m':'f')+'/'+id+'.mp3'; }
+function clipUrl(id){ if(S.lang==='la') return 'audio/la/'+id+'.mp3'; return 'audio/'+(S.voice==='m'?'m':'f')+'/'+id+'.mp3'; }
 function stepClips(){
   var st=STEPS[S.i], arr=[];
   if(S.lang==='la'){ if(st.phase==='Início' && st.k==='ave' && st.count===3) arr.push('vint-'+S.c); if(st.announce && st.setKey) arr.push('myst-'+st.setKey+'-'+st.dec); if(st.k && HASLA[st.k]) arr.push(st.k); return arr; }
@@ -1385,7 +1375,6 @@ app.addEventListener('click', function(e){
     save(); render(); return; }
   if(t.dataset.themeOpt){ S.theme=t.dataset.themeOpt; save(); render(); return; }
   if(t.dataset.lang){ S.lang=t.dataset.lang; save(); render(); return; }
-  if(t.dataset.lavoice){ S.lavoice=t.dataset.lavoice; save(); render(); return; }
   if(t.dataset.mode){
     if(t.dataset.mode!==S.mode){ S.mode=t.dataset.mode; S.started=false; S.i=0; S.c=0; STEPS=build(); }
     save(); render(); return;
