@@ -152,3 +152,20 @@ test('álbum: miniatura varia por santo (símbolo pela categoria, cor determiní
   assert.strictEqual(w.saintThumb('06-13'), w.saintThumb('06-13'));
   assert.notStrictEqual(w.saintThumb('06-13'), w.saintThumb('12-25'));
 });
+
+test('latim: texto em latim sem acentos de tonicidade e respelling com et aberto', () => {
+  const w = freshWindow();
+  const acento = /[áéíóúÁÉÍÓÚǽ]/;
+  for (const [k, p] of Object.entries(w.PRAYERS)) assert.ok(!acento.test(p.la), 'PRAYERS.' + k);
+  for (const [sk, set] of Object.entries(w.SETS)) {
+    set.items.forEach((m, d) => {
+      for (const f of ['la', 'medLa', 'frutoLa']) assert.ok(!acento.test(m[f] || ''), sk + d + f);
+    });
+  }
+  for (const [k, l] of Object.entries(w.LEARN)) {
+    l.phrases.forEach((f, i) => {
+      assert.ok(!acento.test(f.la), 'LEARN.' + k + i);
+      assert.ok(!/(?<![\p{L}])et(?![\p{L}])/iu.test(f.ph), 'ph et aberto ' + k + i);
+    });
+  }
+});
