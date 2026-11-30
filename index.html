@@ -92,6 +92,11 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .myst .la{display:block;font-style:italic;font-weight:400;font-family:var(--body);font-size:.95rem;letter-spacing:0;color:var(--muted);margin-top:4px}
 .prayer{margin:0 0 .9em;font-size:clamp(1.22rem,4.8vw,1.42rem);line-height:1.55;max-width:34rem}
 .prayer.pt2{font-size:1.05rem;color:var(--muted);font-style:italic;margin-top:-.2em}
+/* karaokê do modo Automático: cada palavra acende (dourado/âmbar litúrgico) no
+   compasso do passo; o rastro fica aceso atrás da varredura, devoto e sutil. */
+.prayer.kara .kw{position:relative;display:inline-block;color:var(--ink)}
+.prayer.kara .kw::before{content:attr(data-w);position:absolute;left:0;top:0;width:var(--kwp,0%);overflow:hidden;white-space:pre;color:var(--accent);text-shadow:0 0 .45em color-mix(in srgb,var(--accent) 36%,transparent);pointer-events:none}
+@media (prefers-reduced-motion: reduce){ .prayer.kara .kw::before{display:none} }
 .note{color:var(--muted);font-style:italic;margin:0 0 .8em}
 .beads{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:6px 0 14px}
 .beads b{width:22px;height:22px;border-radius:50%;border:2px solid var(--accent);background:transparent;transition:background .18s}
@@ -157,9 +162,6 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 #clocktime{font-family:var(--display);font-size:1.05rem;letter-spacing:.1em;color:var(--muted);font-variant-numeric:tabular-nums}
 .clklock{border:1px solid var(--line);background:var(--card);border-radius:8px;min-width:34px;min-height:30px;font-size:.85rem;line-height:1}
 .clklock.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.navrow{display:flex;gap:8px;justify-content:flex-end;margin:0 0 6px}
-.navbtn{border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:999px;padding:6px 12px;font-size:.82rem;line-height:1;cursor:pointer}
-.navbtn:active{transform:scale(.97)}
 .dayhead{display:flex;align-items:center;gap:14px;margin-top:2px}
 .dayemblem{width:52px;height:52px;flex:0 0 auto}
 .dayemblem svg{width:100%;height:100%}
@@ -269,6 +271,15 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .done-screen .prayer{animation:risein .5s .32s ease both}
 .done-seal{animation:risein .5s .42s ease both}
 @media (prefers-reduced-motion: reduce){ #app.vin{animation:none} .btn:not(.ghost),.navbtn,.chip,.pbtn,.mini,.cnav,.seg button,.btn.ghost,.exit{transition:none} .ros .lit .bd,.done-emblem,.done-screen .eyebrow,.amen,.done-screen .rule,.done-screen .prayer,.done-seal{animation:none} .eq i{animation:none;transform:scaleY(.6)} }
+/* Barra de navegação inferior (tab bar) — some durante a reza */
+.navbar{display:flex;gap:4px;flex:0 0 auto;border-top:1px solid var(--line);margin:8px -4px 0;padding:7px 0 2px;background:var(--bg)}
+.navitem{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:50px;border:0;background:none;border-radius:13px;padding:6px 2px;color:var(--muted);transition:color .18s ease,background .18s ease,transform .12s ease}
+.navitem svg{width:23px;height:23px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.navitem .nlbl{font-family:var(--display);font-size:.6rem;letter-spacing:.07em;text-transform:uppercase;line-height:1}
+.navitem[aria-current="page"]{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.navitem[aria-current="page"] .nlbl{font-weight:600}
+.navitem:active{transform:scale(.93)}
+@media (prefers-reduced-motion: reduce){ .navitem{transition:none} }
 </style>
 </head>
 <body>
@@ -357,6 +368,25 @@ var MOTIFS={
 var SETMOTIF={gozosos:'lily',luminosos:'sun',dolorosos:'cross',gloriosos:'crown'};
 var IC_TERCO='<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.2" stroke-dasharray="1.4 2.6"/><path d="M12 15.4v5M9.6 17.9h4.8"/></svg>';
 var IC_MISSA='<svg viewBox="0 0 24 24"><path d="M7 4.2h10c0 4.3-2.2 6.8-5 6.8S7 8.5 7 4.2Z"/><path d="M12 11v8M8.2 19.4h7.6"/><circle cx="12" cy="6.3" r="1.25"/></svg>';
+/* ícones da tab bar (mesmo traço dos SVGs de santos) */
+var IC_SANTOS='<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.1"/><path d="M6 20c0-3.4 2.7-5.8 6-5.8s6 2.4 6 5.8"/><path d="M7.9 5.5a5.6 5.6 0 0 1 8.2 0"/></svg>';
+var IC_LEARN='<svg viewBox="0 0 24 24"><path d="M12 7.2C10.3 5.7 7.7 5.2 4.6 5.7v12c3.1-.5 5.7 0 7.4 1.5 1.7-1.5 4.3-2 7.4-1.5v-12C16.3 5.2 13.7 5.7 12 7.2Z"/><path d="M12 7.2V19"/></svg>';
+var IC_GEAR='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.4v2.3M12 18.3v2.3M4.4 7.6l2 1.15M17.6 15.25l2 1.15M4.4 16.4l2-1.15M17.6 8.75l2-1.15"/></svg>';
+var NAVITEMS=[
+  {v:'home',    act:'home',        lbl:'Terço',    aria:'Terço — início',              ic:IC_TERCO},
+  {v:'album',   act:'album',       lbl:'Santos',   aria:'Álbum de santos',             ic:IC_SANTOS},
+  {v:'calendar',act:'go-calendar', lbl:'Missas',   aria:'Missas e calendário',         ic:IC_MISSA},
+  {v:'learn',   act:'learn',       lbl:'Aprender', aria:'Aprender a rezar em latim',   ic:IC_LEARN},
+  {v:'settings',act:'go-settings', lbl:'Ajustes',  aria:'Ajustes',                     ic:IC_GEAR}
+];
+var NAVVIEWS={home:1,album:1,calendar:1,learn:1,settings:1};
+function navBar(){
+  return '<nav class="navbar" aria-label="Navegação principal">'+NAVITEMS.map(function(it){
+    var on=(S.view===it.v);
+    return '<button class="navitem" data-act="'+it.act+'" aria-label="'+it.aria+'"'+(on?' aria-current="page"':'')+'>'+
+      it.ic+'<span class="nlbl">'+it.lbl+'</span></button>';
+  }).join('')+'</nav>';
+}
 var MOTIF_MAP={ gozosos:['lily','dove','star','flame','sun'], luminosos:['water','chalice','sun','flame','chalice'], dolorosos:['chalice','cross','crown','cross','cross'], gloriosos:['sun','sun','flame','crown','crown'] };
 var COLOR_MAP={ gozosos:['#b8863a','#5a8a6e','#c6922b','#a8742f','#c79a3a'], luminosos:['#3f73b0','#5a6fb0','#3f8fb0','#6a74c0','#3f73b0'], dolorosos:['#7a2f3f','#8c2a3a','#9a3b4a','#7d3b2f','#8c2a3a'], gloriosos:['#c79a3a','#b08a3a','#c18a3f','#b57fa0','#c7b06a'] };
 Object.keys(SETS).forEach(function(sk){ SETS[sk].items.forEach(function(m,d){ m.motif=MOTIF_MAP[sk][d]; m.color=COLOR_MAP[sk][d]; }); });
@@ -969,10 +999,6 @@ function home(){
   var dayEmb = ros ? '' : (MOTIFS[SETMOTIF[S.set]]||'');
   app.innerHTML =
     '<div class="scroll">'+
-    '<div class="navrow">'+
-      '<button class="navbtn" data-act="go-calendar" aria-label="Missas e calendário">📅 Missas</button>'+
-      '<button class="navbtn" data-act="go-settings" aria-label="Ajustes">⚙️ Ajustes</button>'+
-    '</div>'+
     nudgeBanner()+
     '<div class="dayhead">'+(dayEmb?'<div class="dayemblem">'+dayEmb+'</div>':'')+
       '<div><p class="eyebrow">'+date+'</p><h1 style="margin-top:6px">'+title+'</h1></div></div>'+
@@ -1193,6 +1219,41 @@ function delayFor(){
   var st=STEPS[S.i], p=PRAYERS[st.k], w=(S.lang==='pt'?p.pt:p.la).split(/\s+/).length;
   return Math.round((1500+w*360+(st.announce?2500:0))*S.pace);
 }
+/* ---------- Karaokê (só no modo Automático) ----------
+   A varredura percorre o texto da oração palavra a palavra e dura exatamente
+   delayFor() — o mesmo valor que arma o autoTimer em schedule(), já incluindo os
+   +2500ms do passo de anúncio do mistério — então ela completa junto com o avanço.
+   Inicia em karaokeStart() (branch automático de schedule), reseta a cada passo
+   (render() chama karaokeStop) e para se o modo deixar de ser Automático. */
+var kRAF=0, kWords=[], kStart=0, kDur=0, kIdx=0;
+function kEsc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function karaokeStop(){ if(kRAF){ cancelAnimationFrame(kRAF); kRAF=0; } kWords=[]; kIdx=0; }
+function karaokeStart(){
+  karaokeStop();
+  if(RM) return;                               /* prefers-reduced-motion: texto estático */
+  var el=app.querySelector('.prayscroll .prayer:not(.pt2)');
+  if(!el) return;
+  var toks=el.textContent.split(/(\s+)/), html='';
+  for(var i=0;i<toks.length;i++){ var t=toks[i];
+    if(!t) continue;
+    if(/^\s+$/.test(t)) html+=t;
+    else html+='<span class="kw" data-w="'+kEsc(t)+'" style="--kwp:0%">'+kEsc(t)+'</span>';
+  }
+  el.innerHTML=html; el.classList.add('kara');
+  kWords=[].slice.call(el.querySelectorAll('.kw'));
+  if(!kWords.length) return;
+  kDur=delayFor(); kStart=performance.now(); kIdx=0;      /* mesma base de tempo do autoTimer */
+  kRAF=requestAnimationFrame(karaokeTick);
+}
+function karaokeTick(now){
+  if(S.view!=='pray'||S.say||!S.auto||!kWords.length){ karaokeStop(); return; }
+  var N=kWords.length, f=(now-kStart)/kDur;
+  if(f<0)f=0; if(f>1)f=1;
+  var pos=f*N, ci=Math.floor(pos);
+  while(kIdx<ci && kIdx<N){ kWords[kIdx].style.setProperty('--kwp','100%'); kIdx++; }   /* já lidas: cheias */
+  if(ci<N) kWords[ci].style.setProperty('--kwp',((pos-ci)*100).toFixed(1)+'%');          /* atual: preenche */
+  if(f<1) kRAF=requestAnimationFrame(karaokeTick); else kRAF=0;
+}
 var speakTok=0;
 var ORDPT=['Primeiro','Segundo','Terceiro','Quarto','Quinto'];
 function stepSpeech(){
@@ -1307,6 +1368,7 @@ function schedule(){
       autoTimer=setTimeout(next, ok?gap:delayFor());
     });
   } else if(S.auto){
+    karaokeStart();
     autoTimer=setTimeout(next, delayFor());
   }
 }
@@ -1322,6 +1384,7 @@ var RVIEW=null;
 function render(){
   var _sc0=app.querySelector('.scroll'), _top=_sc0?_sc0.scrollTop:0, _fromHome=(RVIEW==='home');
   clearTimeout(autoTimer);
+  karaokeStop();
   speakTok++;
   if('speechSynthesis' in window) speechSynthesis.cancel();
   if(AUD){ try{ AUD.pause(); }catch(e){} }
@@ -1331,6 +1394,7 @@ function render(){
   applyAccent();
   if(S.view==='home') home(); else if(S.view==='pray'){ pray(); schedule(); } else if(S.view==='angelus') angelusView(); else if(S.view==='album') albumView(); else if(S.view==='learn') learnView(); else if(S.view==='calendar') calendarView(); else if(S.view==='settings') settingsView(); else done();
   app.insertAdjacentHTML('afterbegin', clockBar());
+  if(NAVVIEWS[S.view]) app.insertAdjacentHTML('beforeend', navBar());
   if(S.view!==RVIEW){ app.classList.remove('vin'); void app.offsetWidth; app.classList.add('vin'); }
   RVIEW=S.view;
   if(_fromHome && S.view==='home' && _top){ var _sc=app.querySelector('.scroll'); if(_sc) _sc.scrollTop=_top; }
