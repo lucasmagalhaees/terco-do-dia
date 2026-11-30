@@ -92,6 +92,11 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .myst .la{display:block;font-style:italic;font-weight:400;font-family:var(--body);font-size:.95rem;letter-spacing:0;color:var(--muted);margin-top:4px}
 .prayer{margin:0 0 .9em;font-size:clamp(1.22rem,4.8vw,1.42rem);line-height:1.55;max-width:34rem}
 .prayer.pt2{font-size:1.05rem;color:var(--muted);font-style:italic;margin-top:-.2em}
+/* karaokê do modo Automático: cada palavra acende (dourado/âmbar litúrgico) no
+   compasso do passo; o rastro fica aceso atrás da varredura, devoto e sutil. */
+.prayer.kara .kw{position:relative;display:inline-block;color:var(--ink)}
+.prayer.kara .kw::before{content:attr(data-w);position:absolute;left:0;top:0;width:var(--kwp,0%);overflow:hidden;white-space:pre;color:var(--accent);text-shadow:0 0 .45em color-mix(in srgb,var(--accent) 36%,transparent);pointer-events:none}
+@media (prefers-reduced-motion: reduce){ .prayer.kara .kw::before{display:none} }
 .note{color:var(--muted);font-style:italic;margin:0 0 .8em}
 .beads{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:6px 0 14px}
 .beads b{width:22px;height:22px;border-radius:50%;border:2px solid var(--accent);background:transparent;transition:background .18s}
@@ -1193,6 +1198,41 @@ function delayFor(){
   var st=STEPS[S.i], p=PRAYERS[st.k], w=(S.lang==='pt'?p.pt:p.la).split(/\s+/).length;
   return Math.round((1500+w*360+(st.announce?2500:0))*S.pace);
 }
+/* ---------- Karaokê (só no modo Automático) ----------
+   A varredura percorre o texto da oração palavra a palavra e dura exatamente
+   delayFor() — o mesmo valor que arma o autoTimer em schedule(), já incluindo os
+   +2500ms do passo de anúncio do mistério — então ela completa junto com o avanço.
+   Inicia em karaokeStart() (branch automático de schedule), reseta a cada passo
+   (render() chama karaokeStop) e para se o modo deixar de ser Automático. */
+var kRAF=0, kWords=[], kStart=0, kDur=0, kIdx=0;
+function kEsc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function karaokeStop(){ if(kRAF){ cancelAnimationFrame(kRAF); kRAF=0; } kWords=[]; kIdx=0; }
+function karaokeStart(){
+  karaokeStop();
+  if(RM) return;                               /* prefers-reduced-motion: texto estático */
+  var el=app.querySelector('.prayscroll .prayer:not(.pt2)');
+  if(!el) return;
+  var toks=el.textContent.split(/(\s+)/), html='';
+  for(var i=0;i<toks.length;i++){ var t=toks[i];
+    if(!t) continue;
+    if(/^\s+$/.test(t)) html+=t;
+    else html+='<span class="kw" data-w="'+kEsc(t)+'" style="--kwp:0%">'+kEsc(t)+'</span>';
+  }
+  el.innerHTML=html; el.classList.add('kara');
+  kWords=[].slice.call(el.querySelectorAll('.kw'));
+  if(!kWords.length) return;
+  kDur=delayFor(); kStart=performance.now(); kIdx=0;      /* mesma base de tempo do autoTimer */
+  kRAF=requestAnimationFrame(karaokeTick);
+}
+function karaokeTick(now){
+  if(S.view!=='pray'||S.say||!S.auto||!kWords.length){ karaokeStop(); return; }
+  var N=kWords.length, f=(now-kStart)/kDur;
+  if(f<0)f=0; if(f>1)f=1;
+  var pos=f*N, ci=Math.floor(pos);
+  while(kIdx<ci && kIdx<N){ kWords[kIdx].style.setProperty('--kwp','100%'); kIdx++; }   /* já lidas: cheias */
+  if(ci<N) kWords[ci].style.setProperty('--kwp',((pos-ci)*100).toFixed(1)+'%');          /* atual: preenche */
+  if(f<1) kRAF=requestAnimationFrame(karaokeTick); else kRAF=0;
+}
 var speakTok=0;
 var ORDPT=['Primeiro','Segundo','Terceiro','Quarto','Quinto'];
 function stepSpeech(){
@@ -1307,6 +1347,7 @@ function schedule(){
       autoTimer=setTimeout(next, ok?gap:delayFor());
     });
   } else if(S.auto){
+    karaokeStart();
     autoTimer=setTimeout(next, delayFor());
   }
 }
@@ -1322,6 +1363,7 @@ var RVIEW=null;
 function render(){
   var _sc0=app.querySelector('.scroll'), _top=_sc0?_sc0.scrollTop:0, _fromHome=(RVIEW==='home');
   clearTimeout(autoTimer);
+  karaokeStop();
   speakTok++;
   if('speechSynthesis' in window) speechSynthesis.cancel();
   if(AUD){ try{ AUD.pause(); }catch(e){} }
