@@ -150,27 +150,15 @@ test('missas: abre calendário, marca missa de hoje, calcula dia litúrgico e st
   expect(salvo.missas).toContain(hoje);
 });
 
-test('latim: seletor de voz (Padrão/Italiana/Clara) muda a fonte do áudio e persiste', async ({ page }) => {
+test('latim: voz única (italiana) serve de audio/la/ sem seletor de voz', async ({ page }) => {
   await page.goto(url);
   await page.getByRole('button', { name: 'Ajustes' }).click();
   await page.getByRole('group', { name: 'Idioma' }).getByRole('button', { name: 'Latim' }).click();
-  const voz = page.getByRole('group', { name: 'Voz do latim' });
-  await expect(voz.getByRole('button', { name: 'Padrão' })).toBeVisible();
-  await expect(voz.getByRole('button', { name: 'Italiana' })).toBeVisible();
-  // padrão: terco (raiz)
+  // não há mais seletor de voz do latim
+  await expect(page.getByRole('group', { name: 'Voz do latim' })).toHaveCount(0);
+  // todos os clipes de latim vêm de audio/la/<id>.mp3
   expect(await page.evaluate(() => window.clipUrl('ave'))).toBe('audio/la/ave.mp3');
-  await voz.getByRole('button', { name: 'Italiana' }).click();
-  expect(await page.evaluate(() => window.S.lavoice)).toBe('ita');
-  // italiana: usa subpasta quando existe; cai na terco para oferecimento/gracas
-  expect(await page.evaluate(() => window.clipUrl('ave'))).toBe('audio/la/ita/ave.mp3');
-  expect(await page.evaluate(() => window.clipUrl('myst-gozosos-0'))).toBe('audio/la/ita/myst-gozosos-0.mp3');
-  expect(await page.evaluate(() => window.clipUrl('oferecimento'))).toBe('audio/la/oferecimento.mp3');
-  const salvo = await page.evaluate(() => JSON.parse(localStorage.getItem('terco-do-dia-v1')));
-  expect(salvo.lavoice).toBe('ita');
-  await expect(page.locator('[data-lavoice="ita"]')).toHaveAttribute('aria-pressed', 'true');
-  // 3ª voz: clara
-  await voz.getByRole('button', { name: 'Clara' }).click();
-  expect(await page.evaluate(() => window.S.lavoice)).toBe('clara');
-  expect(await page.evaluate(() => window.clipUrl('ave'))).toBe('audio/la/clara/ave.mp3');
-  expect(await page.evaluate(() => window.clipUrl('oferecimento'))).toBe('audio/la/oferecimento.mp3');
+  expect(await page.evaluate(() => window.clipUrl('credo'))).toBe('audio/la/credo.mp3');
+  expect(await page.evaluate(() => window.clipUrl('myst-gozosos-0'))).toBe('audio/la/myst-gozosos-0.mp3');
+  expect(await page.evaluate(() => window.clipUrl('vint-0'))).toBe('audio/la/vint-0.mp3');
 });
