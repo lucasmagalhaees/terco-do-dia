@@ -102,6 +102,9 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .beads b{width:22px;height:22px;border-radius:50%;border:2px solid var(--accent);background:transparent;transition:background .18s}
 .beads b.on{background:var(--accent)}
 .count{font-family:var(--display);text-align:center;color:var(--muted);letter-spacing:.12em;font-size:.8rem;margin-bottom:6px}
+.count .decbar{display:block;width:min(260px,70%);height:4px;margin:8px auto 0;border-radius:999px;background:color-mix(in srgb,var(--line) 70%,transparent);position:relative;overflow:hidden}
+.count .decbar::before{content:'';position:absolute;inset:0;width:var(--p,0%);background:var(--accent);border-radius:999px;transition:width .35s ease}
+@media (prefers-reduced-motion: reduce){ .count .decbar::before{transition:none} }
 .done-screen{flex:1;display:flex;flex-direction:column;justify-content:center;gap:6px}
 .amen{font-family:var(--display);font-size:clamp(3rem,16vw,4.6rem);color:var(--accent);margin:0;line-height:1}
 /* terço virtual */
@@ -508,7 +511,7 @@ function modeSeg(){
    (S.pace, multiplicador das pausas: maior = mais lento). Valores antigos fora
    dos presets continuam valendo; o botão mais próximo aparece marcado. */
 var VRATES=[[0.8,'0,8×','Voz devagar'],[1,'1×','Voz normal'],[1.2,'1,2×','Voz rápida'],[1.5,'1,5×','Voz bem rápida']];
-var PACES=[[2.1,'Lento'],[1.6,'Calmo'],[1.2,'Normal'],[0.9,'Ligeiro']];
+var PACES=[[2.1,'Lento'],[1.6,'Calmo'],[1.2,'Normal'],[0.9,'Ligeiro'],[0.6,'Expresso']];
 function nearest(list, v){
   var b=0;
   for(var j=1;j<list.length;j++){ if(Math.abs(list[j][0]-v)<Math.abs(list[b][0]-v)) b=j; }
@@ -1050,8 +1053,7 @@ var IC={
 var PAUSED=false;
 function playModeSeg(){
   var cur = S.say ? 'listen' : (S.auto ? 'auto' : 'manual');
-  var o = (S.lang==='pt'||S.lang==='la') ? [['manual','Manual'],['auto','Automático'],['listen','Ouvir']]
-                          : [['manual','Manual'],['auto','Automático']];
+  var o = [['manual','Manual'],['auto','Automático'],['listen','Ouvir']];
   return '<div class="seg modeseg" role="group" aria-label="Modo de reza" style="flex:1">'+o.map(function(x){
     var label=x[1];
     if(x[0]==='listen' && S.say){ label = PAUSED ? '▶ Retomar' : '❚❚ Pausar'; }
@@ -1094,7 +1096,7 @@ function pray(){
   if(st.phase==='Início' && st.k==='ave' && st.count===3){ note='<p class="note">'+(S.lang==='la'?VINT_LA:VINT)[S.c]+'…</p>'; }
   var count='', btn;
   if(st.count){
-    count='<div class="count">'+S.c+' / '+st.count+'</div>';
+    count='<div class="count">'+S.c+' / '+st.count+'<span class="decbar" aria-hidden="true" style="--p:'+Math.round(S.c/st.count*100)+'%"></span></div>';
     btn = 'Ave Maria rezada';
   } else {
     btn = (S.i===STEPS.length-1) ? 'Amém' : 'Próxima oração';
@@ -1111,7 +1113,8 @@ function pray(){
       '<button class="pbtn tune" data-act="tune" aria-label="Ajustar velocidades" aria-expanded="'+TUNE+'" aria-controls="tunebox">'+IC.tune+'</button>'+
     '</div>'+
     '<div class="tunebox" id="tunebox"'+(TUNE?'':' hidden')+'>'+
-      (pt?'<div class="setl"><p class="eyebrow">Velocidade da voz</p><small>fala da narração</small></div>'+vrateSeg():'')+
+      '<div class="setl"><p class="eyebrow">Idioma</p><small>texto e narração</small></div>'+langSeg()+
+      '<div class="setl"><p class="eyebrow">Velocidade da voz</p><small>fala da narração</small></div>'+vrateSeg()+
       '<div class="setl"><p class="eyebrow">Ritmo do automático</p><small>pausa entre as orações</small></div>'+paceSeg()+
     '</div>'+
     '<div class="scroll prayscroll">'+
@@ -1257,7 +1260,7 @@ function karaokeTick(now){
 var speakTok=0;
 var ORDPT=['Primeiro','Segundo','Terceiro','Quarto','Quinto'];
 function stepSpeech(){
-  var st=STEPS[S.i], p=PRAYERS[st.k], pt=(S.lang==='pt'), txt='';
+  var st=STEPS[S.i], p=PRAYERS[st.k], pt=(S.lang!=='la'), txt='';
   if(st.firstOfSet && S.mode==='rosario'){ txt+= (pt?SETS[st.setKey].name.pt:SETS[st.setKey].name.la)+'. '; }
   if(st.announce){ txt+= pt ? ORDPT[st.dec]+' mistério. '+st.myst.pt+'. ' : st.myst.la+'. '; var _m=(S.lang==='la'&&st.myst.medLa)?st.myst.medLa:st.myst.med; if(_m) txt+= _m+' '; }
   txt+= pt ? p.pt : p.la;
@@ -1281,7 +1284,7 @@ function voiceList(pt){
 function narrate(text, tok, done){
   var ss=window.speechSynthesis;
   if(!ss){ done(false); return; }
-  var _ss=ss, pt=(S.lang==='pt'), list=voiceList(pt), v=pickVoice(list,S.voice),
+  var _ss=ss, pt=(S.lang!=='la'), list=voiceList(pt), v=pickVoice(list,S.voice),
       parts=chunks(text), i=0, started=false;
   function one(){
     if(tok!==speakTok) return;
