@@ -169,3 +169,32 @@ test('latim: texto em latim sem acentos de tonicidade e respelling com et aberto
     });
   }
 });
+
+test('retroativo: toggleTerco e toggleMissa marcam e desmarcam qualquer dia', () => {
+  const w = freshWindow();
+  w.S.log = []; w.S.missas = [];
+  w.toggleTerco('2024-01-15');
+  assert.ok(w.S.log.includes('2024-01-15'));
+  w.toggleTerco('2024-01-15');
+  assert.ok(!w.S.log.includes('2024-01-15'), 'segundo toque desmarca');
+  w.toggleMissa('2024-02-20');
+  assert.ok(w.S.missas.includes('2024-02-20'));
+  w.toggleMissa('2024-02-20');
+  assert.ok(!w.S.missas.includes('2024-02-20'));
+});
+
+test('álbum: botão Tenho filtra só os santos colecionados; santo de hoje em destaque', () => {
+  const w = freshWindow();
+  const hoje = w.santoKey();
+  assert.ok(w.SANTOS[hoje], 'todo dia tem santo');
+  const umTenho = Object.keys(w.SANTOS)[10];
+  w.S.santos = {}; w.S.santos[umTenho] = true;
+  w.ALBF = 'tenho';
+  w.albumView();
+  const cards = w.document.querySelectorAll('.agrid .scard');
+  assert.strictEqual(cards.length, 1, 'modo Tenho mostra só os colecionados');
+  assert.ok(w.document.querySelector('.santofeat'), 'tem card de destaque do santo de hoje');
+  w.ALBF = 'todos';
+  w.albumView();
+  assert.ok(w.document.querySelectorAll('.agrid .scard').length > 50, 'modo Todos mostra o álbum inteiro');
+});
