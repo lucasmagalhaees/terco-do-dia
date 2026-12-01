@@ -181,6 +181,22 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .sthumb .sym{opacity:.7}
 .scard.got{border-color:var(--m);border-color:color-mix(in srgb,var(--m) 55%,var(--line));background:color-mix(in srgb,var(--m) 8%,var(--card))}
 .albprog{height:9px;border-radius:5px;background:var(--line);overflow:hidden;margin:0 0 16px;box-shadow:inset 0 1px 2px rgba(40,30,15,.08)}
+.santofeat{border:1px solid var(--line);border-radius:18px;padding:18px 14px 16px;text-align:center;background:var(--card);margin:0 0 14px}
+.santofeat.got{border-color:color-mix(in srgb,var(--m) 55%,var(--line));background:color-mix(in srgb,var(--m) 10%,var(--card))}
+.santofeat .eyebrow{margin:0 0 8px}
+.santofeat .sthumbwrap{margin:0 auto 6px;transform:scale(1.35);transform-origin:center}
+.santofeat .snm.big{font-family:var(--display);font-size:1.3rem;line-height:1.15;margin:12px 0 4px}
+.santofeat .sfsub{color:var(--muted);font-size:.82rem}
+.albtoggle{display:flex;gap:6px;background:var(--line);border-radius:12px;padding:4px;margin:0 0 14px}
+.albt{flex:1;border:0;background:none;border-radius:9px;padding:9px 0;font-family:var(--display);font-size:.9rem;color:var(--muted);letter-spacing:.03em}
+.albt.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(40,30,15,.12)}
+.calmark{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.calmark .cmklbl{color:var(--muted);font-size:.85rem}
+.cmk{border:1px solid var(--line);background:none;border-radius:999px;padding:7px 16px;font-family:var(--display);font-size:.88rem;color:var(--muted);min-height:40px}
+.cmk.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card));color:var(--ink)}
+.calhoje{display:flex;gap:8px;margin-top:12px}
+.calhoje .btn{margin-top:0}
+.cd.hast .cn{text-decoration:none}
 .albprog i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 80%,#fff),var(--accent))}
 .scard.got .sthumbwrap{color:#fff;background:var(--m);background:radial-gradient(circle at 34% 26%,color-mix(in srgb,var(--m) 78%,#fff),var(--m) 62%);border:2px solid var(--card);box-shadow:0 0 0 2px var(--m),0 0 0 3.5px color-mix(in srgb,var(--m) 35%,var(--card)),0 3px 9px rgba(0,0,0,.24)}
 .scard.got .sthumb .rim{opacity:.6;stroke-dasharray:1.2 2.4;stroke-width:1.2}
@@ -275,10 +291,10 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .done-seal{animation:risein .5s .42s ease both}
 @media (prefers-reduced-motion: reduce){ #app.vin{animation:none} .btn:not(.ghost),.navbtn,.chip,.pbtn,.mini,.cnav,.seg button,.btn.ghost,.exit{transition:none} .ros .lit .bd,.done-emblem,.done-screen .eyebrow,.amen,.done-screen .rule,.done-screen .prayer,.done-seal{animation:none} .eq i{animation:none;transform:scaleY(.6)} }
 /* Barra de navegação inferior (tab bar) — some durante a reza */
-.navbar{display:flex;gap:4px;flex:0 0 auto;border-top:1px solid var(--line);margin:8px -4px 0;padding:7px 0 2px;background:var(--bg)}
-.navitem{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:50px;border:0;background:none;border-radius:13px;padding:6px 2px;color:var(--muted);transition:color .18s ease,background .18s ease,transform .12s ease}
-.navitem svg{width:23px;height:23px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.navitem .nlbl{font-family:var(--display);font-size:.6rem;letter-spacing:.07em;text-transform:uppercase;line-height:1}
+.navbar{display:flex;gap:4px;flex:0 0 auto;border-top:1px solid var(--line);margin:8px -4px 0;padding:9px 0 3px;background:var(--bg)}
+.navitem{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;border:0;background:none;border-radius:15px;padding:9px 2px;color:var(--muted);transition:color .18s ease,background .18s ease,transform .12s ease}
+.navitem svg{width:27px;height:27px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.navitem .nlbl{font-family:var(--display);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;line-height:1}
 .navitem[aria-current="page"]{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .navitem[aria-current="page"] .nlbl{font-weight:600}
 .navitem:active{transform:scale(.93)}
@@ -695,16 +711,21 @@ function saintThumb(k){
 function albumView(){
   var got=S.santos||{}, keys=Object.keys(SANTOS), n=Object.keys(got).length;
   keys.sort(function(a,b){ var ua=got[a]?0:1, ub=got[b]?0:1; return ua!==ub ? ua-ub : (a<b?-1:1); });
-  var cards=keys.map(function(k){
+  var shown=(ALBF==='tenho')?keys.filter(function(k){return !!got[k];}):keys;
+  var cards=shown.map(function(k){
     var un=!!got[k];
     return '<div class="scard'+(un?' got':'')+'"'+(un?' style="--m:'+saintColor(k,saintKind(k))+'"':'')+'>'+saintThumb(k)+
       '<p class="sdate">'+k.slice(3,5)+'/'+k.slice(0,2)+'</p><p class="snm">'+SANTOS[k]+'</p></div>';
   }).join('');
   var pct=Math.round(n/keys.length*100);
+  var tk=santoKey(), tnome=SANTOS[tk], tgot=!!got[tk];
+  var feat = tnome ? '<div class="santofeat'+(tgot?' got':'')+'"'+(tgot?' style="--m:'+saintColor(tk,saintKind(tk))+'"':'')+'><p class="eyebrow">Santo de hoje</p>'+saintThumb(tk)+'<p class="snm big">'+tnome+'</p><p class="sfsub">'+tk.slice(3,5)+'/'+tk.slice(0,2)+(tgot?' · você já tem':' · reze o terço hoje para colecionar')+'</p></div>' : '';
+  var toggle='<div class="albtoggle"><button class="albt'+(ALBF==='todos'?' on':'')+'" data-act="albf-todos">Todos</button><button class="albt'+(ALBF==='tenho'?' on':'')+'" data-act="albf-tenho">Tenho ('+n+')</button></div>';
+  var grid = shown.length ? ('<div class="agrid">'+cards+'</div>') : '<p class="note" style="text-align:center;margin:24px 0">Você ainda não tem nenhum santo. Reze o terço no dia do santo para começar o álbum.</p>';
   app.innerHTML='<div class="top"><button class="exit" data-act="home" aria-label="Voltar ao início">✕</button><p class="eyebrow" style="flex:1;align-self:center">Álbum de santos · '+n+'/'+keys.length+'</p></div>'+
-    '<div class="scroll"><p class="note" style="margin:0 0 10px">Os que você já tem vêm primeiro. Reze o terço no dia do santo para colecioná-lo.</p>'+
+    '<div class="scroll">'+feat+toggle+
     '<div class="albprog" aria-hidden="true"><i style="width:'+Math.max(pct,2)+'%"></i></div>'+
-    '<div class="agrid">'+cards+'</div></div>';
+    grid+'</div>';
 }
 function exportData(){
   try{
@@ -882,6 +903,7 @@ function learnView(){
 function missaSet(){ var s={}; (S.missas||[]).forEach(function(x){ s[x]=true; }); return s; }
 function tercoSet(){ var s={}; (S.log||[]).forEach(function(x){ s[x]=true; }); return s; }
 function toggleMissa(iso){ if(!S.missas) S.missas=[]; var i=S.missas.indexOf(iso); if(i<0) S.missas.push(iso); else S.missas.splice(i,1); }
+function toggleTerco(iso){ if(!S.log) S.log=[]; var i=S.log.indexOf(iso); if(i<0) S.log.push(iso); else S.log.splice(i,1); }
 function daysSince(arr){ if(!arr||!arr.length) return null; var last=arr.slice().sort().pop(); var d=new Date(last+'T00:00:00'); var t=new Date(dayISO(new Date())+'T00:00:00'); return Math.round((t-d)/86400000); }
 function missaStreakWeeks(){ var set=missaSet(); function wkKey(d){ var x=new Date(d); x.setHours(0,0,0,0); x.setDate(x.getDate()-x.getDay()); return dayISO(x); } var weeks={}; Object.keys(set).forEach(function(iso){ weeks[wkKey(new Date(iso+'T00:00:00'))]=true; }); var cur=0, w=new Date(); w.setHours(0,0,0,0); w.setDate(w.getDate()-w.getDay()); if(!weeks[dayISO(w)]){ w.setDate(w.getDate()-7); } while(weeks[dayISO(w)]){ cur++; w.setDate(w.getDate()-7); } return cur; }
 /* Fibonacci de dias para os chamados do terço */
@@ -952,7 +974,7 @@ function calGrid(){
   for(var i=0;i<start;i++) cells+='<div class="cd empty"></div>';
   for(var day=1;day<=dim;day++){ var iso=y+'-'+pad2(m+1)+'-'+pad2(day);
     var dots=''; if(ts[iso]) dots+='<span class="cdot t" title="Terço"></span>'; if(ms[iso]) dots+='<span class="cdot mi" title="Missa"></span>';
-    cells+='<button class="cd'+(iso===todayI?' today':'')+(ms[iso]?' hasm':'')+'" data-missa="'+iso+'"><span class="cn">'+day+'</span><span class="cdots">'+dots+'</span></button>';
+    cells+='<button class="cd'+(iso===todayI?' today':'')+(ts[iso]?' hast':'')+(ms[iso]?' hasm':'')+'" data-day="'+iso+'"><span class="cn">'+day+'</span><span class="cdots">'+dots+'</span></button>';
   }
   var MES=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
   var lit=litInfo(new Date(y,m,Math.min(new Date().getDate(),dim)));
@@ -969,8 +991,9 @@ function calendarView(){
     '<div class="statcard"><span class="sic">'+IC_MISSA+'</span><div><p class="snum">'+st+'</p><p class="slbl">semanas de missa seguidas</p></div></div></div>'+
     '<div class="calhead"><button class="cnav" data-cal="-1" aria-label="Mês anterior">‹</button><span class="caltitle">'+g.title+'</span><button class="cnav" data-cal="1" aria-label="Próximo mês">›</button></div>'+
     '<div class="calgrid">'+g.cells+'</div>'+
-    '<div class="callegend"><span><span class="cdot t"></span> Terço</span><span><span class="cdot mi"></span> Missa</span><span class="chint">toque num dia para marcar missa</span></div>'+
-    '<button class="btn" data-act="missa-hoje" style="margin-top:14px">Marcar missa de hoje</button>'+
+    '<div class="callegend"><span><span class="cdot t"></span> Terço</span><span><span class="cdot mi"></span> Missa</span></div>'+
+    '<div class="calmark"><span class="cmklbl">Tocar num dia marca:</span><button class="cmk'+(CALMARK==='terco'?' on':'')+'" data-act="cmk-terco">Terço</button><button class="cmk'+(CALMARK==='missa'?' on':'')+'" data-act="cmk-missa">Missa</button></div>'+
+    '<div class="calhoje"><button class="btn ghost" data-act="terco-hoje">Marcar terço de hoje</button><button class="btn ghost" data-act="missa-hoje">Marcar missa de hoje</button></div>'+
   '</div>';
 }
 function home(){
@@ -1020,11 +1043,9 @@ function settingsView(){
   app.innerHTML =
     '<div class="top"><button class="exit" data-act="home" aria-label="Voltar ao início">✕</button><p class="eyebrow" style="flex:1;align-self:center">Ajustes</p></div>'+
     '<div class="scroll">'+
-    ((S.lang==='pt'||S.lang==='la')?'<p class="eyebrow label">Velocidade da voz</p>'+vrateSeg():'')+
-    '<p class="eyebrow label">Ritmo do automático</p>'+paceSeg()+
-    '<p class="note" style="margin:8px 0 0;font-size:.85rem">'+((S.lang==='pt'||S.lang==='la')?'A voz muda a fala da narração (Ouvir). ':'')+'O ritmo muda só a pausa entre as orações.</p>'+
-    '<p class="eyebrow label">Tema</p>'+themeSeg()+
     '<p class="eyebrow label">Idioma</p>'+langSeg()+
+    '<p class="eyebrow label">Tema</p>'+themeSeg()+
+    '<p class="note" style="margin:8px 0 0;font-size:.85rem">Velocidade da voz e ritmo do automático ficam no botão "Ajustar velocidades", durante a reza.</p>'+
     '<p class="eyebrow label">Lembrete diário</p>'+
     '<p class="note" style="margin:0 0 8px">Horário: ajuste no relógio do topo da tela.</p>'+
     '<div class="stack"><button class="btn ghost" data-act="ics">Adicionar ao calendário</button>'+
@@ -1042,6 +1063,7 @@ function settingsView(){
 }
 
 var TUNE=false;
+var ALBF='todos', CALMARK='terco';
 var IC={
   play:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>',
   pause:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>',
@@ -1347,18 +1369,21 @@ function setMedia(){
 function playClips(ids, tok, done){
   var la=(S.lang==='la');
   if(!ids.length){ done(la?false:true); return; }
-  for(var j=0;j<ids.length;j++){ if(clipFail[ids[j]]){ if(la){ done(false); } else { narrate(stepSpeech(), tok, done); } return; } }
+  for(var j=0;j<ids.length;j++){ if(clipFail[clipUrl(ids[j])]){ if(la){ done(false); } else { narrate(stepSpeech(), tok, done); } return; } }
   var a=audioEl(), i=0, fell=false;
   function fail(){ if(fell||tok!==speakTok) return; fell=true; if(la){ done(false); } else { narrate(stepSpeech(), tok, done); } }
   function one(){
     if(tok!==speakTok) return;
     if(i>=ids.length){ done(true); return; }
-    var id=ids[i++];
+    var id=ids[i++], url=clipUrl(id);
     a.onended=function(){ one(); };
-    a.onerror=function(){ clipFail[id]=true; fail(); };
-    a.src=clipUrl(id); a.playbackRate=S.vrate||1; setMedia();
+    a.onplaying=function(){ delete clipFail[url]; };
+    a.onerror=function(){ clipFail[url]=true; fail(); };
+    a.src=url; a.playbackRate=S.vrate||1; setMedia();
     var pr=a.play();
-    if(pr&&pr.catch) pr.catch(function(){ clipFail[id]=true; fail(); });
+    /* rejeição do play() costuma ser interrupção (troca de src/pause), não arquivo faltando:
+       falha de forma suave sem envenenar o cache — só onerror (erro real de mídia) marca o clipe */
+    if(pr&&pr.catch) pr.catch(function(){ if(tok===speakTok) fail(); });
   }
   one();
 }
@@ -1454,12 +1479,17 @@ app.addEventListener('click', function(e){
     if(S.started && t.dataset.set!==S.set){ S.started=false; S.i=0; S.c=0; }
     S.set=t.dataset.set; STEPS=build(); save(); render(); return;
   }
-  if(t.dataset.missa){ toggleMissa(t.dataset.missa); save(); calendarView(); return; }
+  if(t.dataset.day){ (CALMARK==='missa'?toggleMissa:toggleTerco)(t.dataset.day); save(); calendarView(); return; }
   if(t.dataset.cal){ var b=S.calYM?new Date(S.calYM+'-01T00:00:00'):new Date(); b.setDate(1); b.setMonth(b.getMonth()+(+t.dataset.cal)); S.calYM=b.getFullYear()+'-'+pad2(b.getMonth()+1); calendarView(); return; }
   var a=t.dataset.act;
   if(a==='go-calendar'){ S.calYM=null; S.view='calendar'; render(); return; }
   if(a==='go-settings'){ S.view='settings'; render(); return; }
   else if(a==='missa-hoje'){ toggleMissa(dayISO(new Date())); save(); calendarView(); return; }
+  else if(a==='terco-hoje'){ toggleTerco(dayISO(new Date())); save(); calendarView(); return; }
+  else if(a==='cmk-terco'){ CALMARK='terco'; calendarView(); return; }
+  else if(a==='cmk-missa'){ CALMARK='missa'; calendarView(); return; }
+  else if(a==='albf-todos'){ ALBF='todos'; albumView(); return; }
+  else if(a==='albf-tenho'){ ALBF='tenho'; albumView(); return; }
   else if(a==='nudgehide'){ S.nudgeHid=dayISO(new Date()); save(); render(); return; }
   else if(a==='start'||a==='restart') start();
   else if(a==='resume'){ STEPS=build(S.set); S.view='pray'; render(); }
