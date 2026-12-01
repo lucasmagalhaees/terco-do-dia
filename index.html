@@ -291,10 +291,10 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .done-seal{animation:risein .5s .42s ease both}
 @media (prefers-reduced-motion: reduce){ #app.vin{animation:none} .btn:not(.ghost),.navbtn,.chip,.pbtn,.mini,.cnav,.seg button,.btn.ghost,.exit{transition:none} .ros .lit .bd,.done-emblem,.done-screen .eyebrow,.amen,.done-screen .rule,.done-screen .prayer,.done-seal{animation:none} .eq i{animation:none;transform:scaleY(.6)} }
 /* Barra de navegação inferior (tab bar) — some durante a reza */
-.navbar{display:flex;gap:4px;flex:0 0 auto;border-top:1px solid var(--line);margin:8px -4px 0;padding:7px 0 2px;background:var(--bg)}
-.navitem{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:50px;border:0;background:none;border-radius:13px;padding:6px 2px;color:var(--muted);transition:color .18s ease,background .18s ease,transform .12s ease}
-.navitem svg{width:23px;height:23px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.navitem .nlbl{font-family:var(--display);font-size:.6rem;letter-spacing:.07em;text-transform:uppercase;line-height:1}
+.navbar{display:flex;gap:4px;flex:0 0 auto;border-top:1px solid var(--line);margin:8px -4px 0;padding:9px 0 3px;background:var(--bg)}
+.navitem{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;border:0;background:none;border-radius:15px;padding:9px 2px;color:var(--muted);transition:color .18s ease,background .18s ease,transform .12s ease}
+.navitem svg{width:27px;height:27px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.navitem .nlbl{font-family:var(--display);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;line-height:1}
 .navitem[aria-current="page"]{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .navitem[aria-current="page"] .nlbl{font-weight:600}
 .navitem:active{transform:scale(.93)}
@@ -1043,11 +1043,9 @@ function settingsView(){
   app.innerHTML =
     '<div class="top"><button class="exit" data-act="home" aria-label="Voltar ao início">✕</button><p class="eyebrow" style="flex:1;align-self:center">Ajustes</p></div>'+
     '<div class="scroll">'+
-    ((S.lang==='pt'||S.lang==='la')?'<p class="eyebrow label">Velocidade da voz</p>'+vrateSeg():'')+
-    '<p class="eyebrow label">Ritmo do automático</p>'+paceSeg()+
-    '<p class="note" style="margin:8px 0 0;font-size:.85rem">'+((S.lang==='pt'||S.lang==='la')?'A voz muda a fala da narração (Ouvir). ':'')+'O ritmo muda só a pausa entre as orações.</p>'+
-    '<p class="eyebrow label">Tema</p>'+themeSeg()+
     '<p class="eyebrow label">Idioma</p>'+langSeg()+
+    '<p class="eyebrow label">Tema</p>'+themeSeg()+
+    '<p class="note" style="margin:8px 0 0;font-size:.85rem">Velocidade da voz e ritmo do automático ficam no botão "Ajustar velocidades", durante a reza.</p>'+
     '<p class="eyebrow label">Lembrete diário</p>'+
     '<p class="note" style="margin:0 0 8px">Horário: ajuste no relógio do topo da tela.</p>'+
     '<div class="stack"><button class="btn ghost" data-act="ics">Adicionar ao calendário</button>'+
@@ -1371,18 +1369,21 @@ function setMedia(){
 function playClips(ids, tok, done){
   var la=(S.lang==='la');
   if(!ids.length){ done(la?false:true); return; }
-  for(var j=0;j<ids.length;j++){ if(clipFail[ids[j]]){ if(la){ done(false); } else { narrate(stepSpeech(), tok, done); } return; } }
+  for(var j=0;j<ids.length;j++){ if(clipFail[clipUrl(ids[j])]){ if(la){ done(false); } else { narrate(stepSpeech(), tok, done); } return; } }
   var a=audioEl(), i=0, fell=false;
   function fail(){ if(fell||tok!==speakTok) return; fell=true; if(la){ done(false); } else { narrate(stepSpeech(), tok, done); } }
   function one(){
     if(tok!==speakTok) return;
     if(i>=ids.length){ done(true); return; }
-    var id=ids[i++];
+    var id=ids[i++], url=clipUrl(id);
     a.onended=function(){ one(); };
-    a.onerror=function(){ clipFail[id]=true; fail(); };
-    a.src=clipUrl(id); a.playbackRate=S.vrate||1; setMedia();
+    a.onplaying=function(){ delete clipFail[url]; };
+    a.onerror=function(){ clipFail[url]=true; fail(); };
+    a.src=url; a.playbackRate=S.vrate||1; setMedia();
     var pr=a.play();
-    if(pr&&pr.catch) pr.catch(function(){ clipFail[id]=true; fail(); });
+    /* rejeição do play() costuma ser interrupção (troca de src/pause), não arquivo faltando:
+       falha de forma suave sem envenenar o cache — só onerror (erro real de mídia) marca o clipe */
+    if(pr&&pr.catch) pr.catch(function(){ if(tok===speakTok) fail(); });
   }
   one();
 }

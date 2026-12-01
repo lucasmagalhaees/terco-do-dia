@@ -75,16 +75,25 @@ test('modo Ouvir avança sozinho ao terminar a prece', async ({ page }) => {
   expect(falou).toBeGreaterThan(0);
 });
 
-test('ajustes: escolhe velocidade da voz e ritmo do automático', async ({ page }) => {
+test('reza: escolhe velocidade da voz e ritmo do automático no tunebox', async ({ page }) => {
   await page.goto(url);
-  await page.getByRole('button', { name: 'Ajustes' }).click();
-  await page.getByRole('group', { name: 'Velocidade da voz' }).getByRole('button', { name: '1,2×' }).click();
-  await page.getByRole('group', { name: 'Ritmo do automático' }).getByRole('button', { name: 'Calmo' }).click();
+  await page.getByRole('button', { name: 'Começar o terço' }).click();
+  await page.getByRole('button', { name: 'Ajustar velocidades' }).click();
+  await page.locator('#tunebox [data-vrate="1.2"]').click();
+  await page.locator('#tunebox [data-pace="1.6"]').click();
   expect(await page.evaluate(() => [window.S.vrate, window.S.pace])).toEqual([1.2, 1.6]);
   const salvo = await page.evaluate(() => JSON.parse(localStorage.getItem('terco-do-dia-v1')));
   expect([salvo.vrate, salvo.pace]).toEqual([1.2, 1.6]);
-  await expect(page.locator('[data-vrate="1.2"]')).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('[data-pace="1.6"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#tunebox [data-vrate="1.2"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#tunebox [data-pace="1.6"]')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('ajustes: velocidade e ritmo não aparecem mais aqui (sem redundância com o tunebox)', async ({ page }) => {
+  await page.goto(url);
+  await page.getByRole('button', { name: 'Ajustes' }).click();
+  await expect(page.getByRole('group', { name: 'Velocidade da voz' })).toHaveCount(0);
+  await expect(page.getByRole('group', { name: 'Ritmo do automático' })).toHaveCount(0);
+  await expect(page.getByRole('group', { name: 'Idioma' })).toHaveCount(1);
 });
 
 test('reza: player enxuto, ajustes recolhidos e separados (voz × ritmo)', async ({ page }) => {
@@ -121,9 +130,10 @@ test('valores antigos de velocidade continuam válidos e marcam o preset mais pr
   await page.evaluate(() => localStorage.setItem('terco-do-dia-v1', JSON.stringify({ vrate: 1.1, pace: 1.8 })));
   await page.evaluate(() => { window.load(); window.render(); });
   expect(await page.evaluate(() => [window.S.vrate, window.S.pace])).toEqual([1.1, 1.8]);
-  await page.getByRole('button', { name: 'Ajustes' }).click();
-  await expect(page.locator('[data-vrate][aria-pressed="true"]')).toHaveCount(1);
-  await expect(page.locator('[data-pace][aria-pressed="true"]')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Começar o terço' }).click();
+  await page.getByRole('button', { name: 'Ajustar velocidades' }).click();
+  await expect(page.locator('#tunebox [data-vrate][aria-pressed="true"]')).toHaveCount(1);
+  await expect(page.locator('#tunebox [data-pace][aria-pressed="true"]')).toHaveCount(1);
 });
 
 test('missas: abre calendário, marca missa de hoje, calcula dia litúrgico e streak', async ({ page }) => {
