@@ -1087,7 +1087,7 @@ function pray(){
     var emb=(st.announce && st.myst.motif && MOTIFS[st.myst.motif]) ? '<div class="emblem">'+MOTIFS[st.myst.motif]+'</div>' : '';
     head = emb+'<h2 class="myst">'+nm(st.myst)+'</h2>';
     if(st.announce && st.myst.med){
-      var _lam=(S.lang==='la'), _med=(_lam&&st.myst.medLa)?st.myst.medLa:st.myst.med, _fr=(_lam&&st.myst.frutoLa)?st.myst.frutoLa:st.myst.fruto;
+      var _lam=(S.lang==='la'), _med=medText(st,_lam), _fr=(_lam&&st.myst.frutoLa)?st.myst.frutoLa:st.myst.fruto;
       head += '<p class="med"><span class="ref">'+st.myst.ref+'</span> '+_med+'</p><p class="fruit">'+(_lam?'Fructus mystérii: ':'Fruto do mistério: ')+_fr+'</p>';
     }
   }
@@ -1259,10 +1259,14 @@ function karaokeTick(now){
 }
 var speakTok=0;
 var ORDPT=['Primeiro','Segundo','Terceiro','Quarto','Quinto'];
+var ORDPT_L=['primeiro','segundo','terceiro','quarto','quinto'], ORD_LA_M=['primo','secundo','tertio','quarto','quinto'];
+var TIPO_PT_M={gozosos:'gozoso',luminosos:'luminoso',dolorosos:'doloroso',gloriosos:'glorioso'};
+var TIPO_LA_M={gozosos:'gaudii',luminosos:'lucis',dolorosos:'doloris',gloriosos:'gloriæ'};
+function medText(st,la){ if(la){ return (st.myst.medLa||'').replace(/^In hoc mysterio contemplamur/, 'In '+(ORD_LA_M[st.dec]||'')+' mysterio '+(TIPO_LA_M[st.setKey]||'')+' contemplamur'); } return (st.myst.med||'').replace(/^Neste mistério contemplamos/, 'No '+(ORDPT_L[st.dec]||'')+' mistério '+(TIPO_PT_M[st.setKey]||'')+' contemplamos'); }
 function stepSpeech(){
   var st=STEPS[S.i], p=PRAYERS[st.k], pt=(S.lang!=='la'), txt='';
   if(st.firstOfSet && S.mode==='rosario'){ txt+= (pt?SETS[st.setKey].name.pt:SETS[st.setKey].name.la)+'. '; }
-  if(st.announce){ txt+= pt ? ORDPT[st.dec]+' mistério. '+st.myst.pt+'. ' : st.myst.la+'. '; var _m=(S.lang==='la'&&st.myst.medLa)?st.myst.medLa:st.myst.med; if(_m) txt+= _m+' '; }
+  if(st.announce){ txt+= pt ? ORDPT[st.dec]+' mistério. '+st.myst.pt+'. ' : st.myst.la+'. '; var _m=medText(st,S.lang==='la'); if(_m) txt+= _m+' '; }
   txt+= pt ? p.pt : p.la;
   return pt ? txt : latinForSpeech(txt);
 }
