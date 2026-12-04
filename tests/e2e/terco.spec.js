@@ -172,3 +172,17 @@ test('latim: voz única (italiana) serve de audio/la/ sem seletor de voz', async
   expect(await page.evaluate(() => window.clipUrl('myst-gozosos-0'))).toBe('audio/la/myst-gozosos-0.mp3');
   expect(await page.evaluate(() => window.clipUrl('vint-0'))).toBe('audio/la/vint-0.mp3');
 });
+
+test('mistério: troca o sugerido e reza o escolhido', async ({ page }) => {
+  await page.goto(url);
+  const hoje = await page.evaluate(() => window.todaySet);
+  const outro = await page.evaluate((h) => ['gozosos','luminosos','dolorosos','gloriosos'].find(k => k !== h), hoje);
+  // o seletor aparece logo após a lista de mistérios
+  await expect(page.locator('.chips .chip')).toHaveCount(4);
+  await page.locator('.chips .chip[data-set="' + outro + '"]').click();
+  expect(await page.evaluate(() => window.S.set)).toBe(outro);
+  // começa o terço no mistério escolhido
+  await page.getByRole('button', { name: 'Começar o terço' }).click();
+  expect(await page.evaluate(() => window.S.set)).toBe(outro);
+  await expect(page.locator('.player')).toBeVisible();
+});

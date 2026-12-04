@@ -198,3 +198,20 @@ test('álbum: botão Tenho filtra só os santos colecionados; santo de hoje em d
   w.albumView();
   assert.ok(w.document.querySelectorAll('.agrid .scard').length > 50, 'modo Todos mostra o álbum inteiro');
 });
+
+test('mistério: home sugere o do dia e permite trocar (chip marcado + hint)', () => {
+  const w = freshWindow();
+  // seletor presente com os 4 mistérios
+  w.S.view = 'home'; w.render();
+  const chips = [...w.document.querySelectorAll('.chips .chip')].map(c => c.dataset.set);
+  assert.deepStrictEqual(new Set(chips), new Set(['gozosos', 'luminosos', 'dolorosos', 'gloriosos']));
+  // o do dia vem marcado e com selo "hoje"
+  const hojeChip = w.document.querySelector('.chips .chip[data-set="' + w.todaySet + '"]');
+  assert.strictEqual(hojeChip.getAttribute('aria-pressed'), 'true');
+  assert.ok(/hoje/.test(hojeChip.textContent));
+  // trocar para outro mistério: marca o novo e muda o hint
+  const outro = ['gozosos', 'luminosos', 'dolorosos', 'gloriosos'].find(k => k !== w.todaySet);
+  w.S.set = outro; w.render();
+  assert.strictEqual(w.document.querySelector('.chips .chip[data-set="' + outro + '"]').getAttribute('aria-pressed'), 'true');
+  assert.ok(/voltar ao do dia/i.test(w.document.querySelector('.scroll').innerHTML));
+});

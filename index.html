@@ -1014,7 +1014,9 @@ function home(){
     var chips = Object.keys(SETS).map(function(k){
       return '<button class="chip" data-set="'+k+'" aria-pressed="'+(S.set===k)+'">'+SETS[k].short+(k===todaySet?' <small>· hoje</small>':'')+'</button>';
     }).join('');
-    chipsBlock = '<p class="eyebrow label">Mistérios de</p><div class="chips">'+chips+'</div>';
+    var hint = (S.set===todaySet) ? 'Sugerido pelo dia de hoje. Toque para rezar outro.' : 'Você escolheu este. Toque em <b>· hoje</b> para voltar ao do dia.';
+    chipsBlock = '<p class="eyebrow label">Mistério</p><div class="chips">'+chips+'</div>'+
+      '<p class="note" style="margin:6px 0 0;font-size:.82rem">'+hint+'</p>';
   }
   var cont = '';
   if(S.started){
@@ -1031,10 +1033,10 @@ function home(){
     '<div class="rule"></div>'+
     litBar()+
     '<ol class="list" style="margin-top:0">'+list+'</ol>'+
+    chipsBlock+
     santoHome()+
     streakHome()+
     '<p class="eyebrow label">Rezar</p>'+modeSeg()+
-    chipsBlock+
     '</div>'+
     '<div class="stack">'+cont+'</div>';
 }
