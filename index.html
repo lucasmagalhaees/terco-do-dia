@@ -33,7 +33,8 @@
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
-body{height:100vh;height:100svh;background:var(--bg);background-image:linear-gradient(180deg,color-mix(in srgb,var(--liturgy) 9%,transparent),transparent 260px);color:var(--ink);font-family:var(--body);font-size:20px;line-height:1.5;-webkit-text-size-adjust:100%}
+html{font-size:calc(100% * var(--fs,1))}
+body{height:100vh;height:100svh;background:var(--bg);background-image:linear-gradient(180deg,color-mix(in srgb,var(--liturgy) 9%,transparent),transparent 260px);color:var(--ink);font-family:var(--body);font-size:calc(20px * var(--fs,1));line-height:1.5;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 #app{height:100vh;height:100svh;display:flex;flex-direction:column;max-width:640px;margin:0 auto;
@@ -170,7 +171,7 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .dayemblem svg{width:100%;height:100%}
 .prayscroll{display:flex;flex-direction:column;justify-content:safe center}
 .agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.scard{border:1px solid var(--line);border-radius:14px;padding:12px 6px 10px;text-align:center;background:var(--card)}
+.scard{display:block;width:100%;border:1px solid var(--line);border-radius:14px;padding:12px 6px 10px;text-align:center;background:var(--card)}
 .scard:not(.got){opacity:.66}
 .sthumbwrap{--m:var(--accent);width:66px;height:66px;margin:0 auto 7px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);background:var(--bg);border:1.5px dashed var(--line)}
 .sthumbwrap{background:color-mix(in srgb,var(--m) 9%,var(--bg));border-color:color-mix(in srgb,var(--m) 45%,var(--line))}
@@ -181,7 +182,7 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .sthumb .sym{opacity:.7}
 .scard.got{border-color:var(--m);border-color:color-mix(in srgb,var(--m) 55%,var(--line));background:color-mix(in srgb,var(--m) 8%,var(--card))}
 .albprog{height:9px;border-radius:5px;background:var(--line);overflow:hidden;margin:0 0 16px;box-shadow:inset 0 1px 2px rgba(40,30,15,.08)}
-.santofeat{border:1px solid var(--line);border-radius:18px;padding:18px 14px 16px;text-align:center;background:var(--card);margin:0 0 14px}
+.santofeat{display:block;width:100%;border:1px solid var(--line);border-radius:18px;padding:18px 14px 16px;text-align:center;background:var(--card);margin:0 0 14px}
 .santofeat.got{border-color:color-mix(in srgb,var(--m) 55%,var(--line));background:color-mix(in srgb,var(--m) 10%,var(--card))}
 .santofeat .eyebrow{margin:0 0 8px}
 .santofeat .sthumbwrap{margin:0 auto 6px;transform:scale(1.35);transform-origin:center}
@@ -197,6 +198,52 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .calhoje{display:flex;gap:8px;margin-top:12px}
 .calhoje .btn{margin-top:0}
 .cd.hast .cn{text-decoration:none}
+/* Controle de tamanho de fonte */
+.fontseg{display:flex;gap:6px}
+.fontseg button{flex:1;border:1px solid var(--line);background:none;border-radius:12px;min-height:48px;font-family:var(--display);color:var(--muted)}
+.fontseg button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--card));color:var(--ink)}
+.fontseg button.s1{font-size:.95rem}.fontseg button.s2{font-size:1.15rem}.fontseg button.s3{font-size:1.4rem}
+/* Intenção do dia */
+.intbox{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--card);margin:0 0 4px}
+.intbox .eyebrow{margin:0 0 6px}
+.intbox textarea{width:100%;box-sizing:border-box;border:0;background:none;resize:none;font:inherit;color:var(--ink);line-height:1.4;min-height:2.6em}
+.intbox textarea::placeholder{color:var(--muted)}
+.intchip{display:flex;align-items:flex-start;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--liturgy) 7%,var(--card));margin:0 0 12px}
+.intchip .ib{font-family:var(--display);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--liturgy);flex:0 0 auto;margin-top:2px}
+.intchip p{margin:0;font-size:.95rem}
+/* Heatmap anual */
+.hmwrap{overflow-x:auto;padding-bottom:6px;margin:4px -4px 0}
+.hmgrid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:3px;padding:0 4px}
+.hmcell{width:12px;height:12px;border-radius:3px;background:var(--line)}
+.hmcell.t{background:var(--accent)}
+.hmcell.mi{background:var(--liturgy)}
+.hmcell.tm{background:linear-gradient(135deg,var(--accent) 50%,var(--liturgy) 50%)}
+.hmlegend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:.82rem;color:var(--muted)}
+.hmlegend span{display:inline-flex;align-items:center;gap:6px}
+.hmkey{width:12px;height:12px;border-radius:3px;display:inline-block}
+.hmmonths{display:flex;gap:3px;padding:0 4px 4px;font-size:.6rem;color:var(--muted);font-family:var(--display);letter-spacing:.06em}
+/* Modo em família: resposta destacada */
+.prayer .resp{color:var(--accent);font-weight:600}
+.famnote{font-size:.8rem;color:var(--muted);margin:2px 0 0}
+/* Detalhe do santo (modal) */
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:rgba(30,22,12,.45)}
+.sheet .card{background:var(--card);border-radius:20px 20px 0 0;max-width:560px;width:100%;max-height:82vh;overflow:auto;padding:22px 20px 32px;box-shadow:0 -8px 30px rgba(40,30,15,.25)}
+.sheet .sclose{float:right;border:0;background:none;font-size:1.3rem;color:var(--muted);min-height:40px;min-width:40px}
+.sheet .sfeat{text-align:center;margin-bottom:10px}
+.sheet h2{margin:.2em 0}
+.sheet .sdt{color:var(--muted);font-size:.85rem;text-align:center;margin:0 0 14px}
+.sheet .sbio{line-height:1.5}
+@media(min-width:560px){.sheet{align-items:center}.sheet .card{border-radius:20px}}
+/* Devoções */
+.devgrid{display:flex;flex-direction:column;gap:10px}
+.devcard{display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px 16px;min-height:64px}
+.devcard .dvt{font-family:var(--display);font-size:1.05rem;color:var(--ink)}
+.devcard .dvs{font-size:.84rem;color:var(--muted);margin-top:2px}
+.novbar{height:9px;border-radius:5px;background:var(--line);overflow:hidden;margin:10px 0}
+.novbar i{display:block;height:100%;background:var(--liturgy)}
+.btn.ghost.on{border-color:var(--accent);color:var(--ink);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(10px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:.9rem;opacity:0;transition:opacity .2s ease,transform .2s ease;z-index:60;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .albprog i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 80%,#fff),var(--accent))}
 .scard.got .sthumbwrap{color:#fff;background:var(--m);background:radial-gradient(circle at 34% 26%,color-mix(in srgb,var(--m) 78%,#fff),var(--m) 62%);border:2px solid var(--card);box-shadow:0 0 0 2px var(--m),0 0 0 3.5px color-mix(in srgb,var(--m) 35%,var(--card)),0 3px 9px rgba(0,0,0,.24)}
 .scard.got .sthumb .rim{opacity:.6;stroke-dasharray:1.2 2.4;stroke-width:1.2}
@@ -347,6 +394,100 @@ var PRAYERS = {
     la:'Salve, Regina, Mater misericordiæ, vita, dulcedo, et spes nostra, salve. Ad te clamamus, exsules filii Hevæ. Ad te suspiramus, gementes et flentes in hac lacrimarum valle. Eia ergo, Advocata nostra, illos tuos misericordes oculos ad nos converte. Et Iesum, benedictum fructum ventris tui, nobis post hoc exsilium ostende. O clemens, O pia, O dulcis Virgo Maria. Ora pro nobis, sancta Dei Genetrix. Ut digni efficiamur promissionibus Christi. Amen.' }
 };
 
+/* ---------- Orações extras (devoções e finais) ---------- */
+Object.assign(PRAYERS, {
+  saomiguel:{ name:{pt:'Oração a São Miguel Arcanjo',la:'Oratio ad Sanctum Michaelem'},
+    pt:'São Miguel Arcanjo, defendei-nos no combate, sede o nosso refúgio contra as maldades e ciladas do demônio. Ordene-lhe Deus, instantemente o pedimos. E vós, príncipe da milícia celeste, pela virtude divina, precipitai no inferno a satanás e aos outros espíritos malignos que andam pelo mundo para perder as almas. Amém.',
+    la:'Sancte Michael Archangele, defende nos in proelio; contra nequitiam et insidias diaboli esto praesidium. Imperet illi Deus, supplices deprecamur: tuque, Princeps militiae caelestis, Satanam aliosque spiritus malignos, qui ad perditionem animarum pervagantur in mundo, divina virtute in infernum detrude. Amen.' },
+  dmEternal:{ name:{pt:'Eterno Pai',la:'Pater aeterne'},
+    pt:'Eterno Pai, eu vos ofereço o Corpo e o Sangue, a Alma e a Divindade de vosso diletíssimo Filho, Nosso Senhor Jesus Cristo, em expiação dos nossos pecados e dos do mundo inteiro.',
+    la:'Pater aeterne, offero tibi Corpus et Sanguinem, animam et divinitatem dilectissimi Filii tui, Domini nostri Iesu Christi, in propitiatione pro peccatis nostris et totius mundi.' },
+  dmPassion:{ name:{pt:'Pela Sua dolorosa Paixão',la:'Per dolorosam passionem'},
+    pt:'Pela Sua dolorosa Paixão, tende misericórdia de nós e do mundo inteiro.',
+    la:'Pro dolorosa eius passione, miserere nobis et totius mundi.' },
+  dmHoly:{ name:{pt:'Deus Santo',la:'Sanctus Deus'},
+    pt:'Deus Santo, Deus Forte, Deus Imortal, tende piedade de nós e do mundo inteiro.',
+    la:'Sanctus Deus, Sanctus Fortis, Sanctus Immortalis, miserere nobis et totius mundi.' },
+  dmClose:{ name:{pt:'Oração final (Divina Misericórdia)',la:'Oratio'},
+    pt:'Ó Sangue e Água que jorrastes do Coração de Jesus como fonte de misericórdia para nós, eu confio em Vós. Jesus, eu confio em Vós.',
+    la:'O Sanguis et Aqua, qui ex Corde Iesu tamquam fons misericordiae pro nobis effluxisti, in te confido.' },
+  smOpening:{ name:{pt:'Início',la:'Initium'},
+    pt:'Ó Deus, vinde em meu auxílio. Senhor, socorrei-me e salvai-me. Glória ao Pai, e ao Filho, e ao Espírito Santo, como era no princípio, agora e sempre. Amém.',
+    la:'Deus, in adiutorium meum intende. Domine, ad adiuvandum me festina. Gloria Patri, et Filio, et Spiritui Sancto. Amen.' },
+  smClose:{ name:{pt:'Oração final a São Miguel',la:'Oratio'},
+    pt:'Soberano príncipe São Miguel Arcanjo, honra e esplendor da Igreja militante, defendei-nos de todos os nossos inimigos visíveis e invisíveis, e não permitais que caiamos sob a tirania deles. Amém.',
+    la:'Princeps gloriosissime, sancte Michael Archangele, esto memor nostri; hic et ubique semper deprecare pro nobis Filium Dei. Amen.' }
+});
+
+/* Ladainha de Nossa Senhora (de Loreto). resp: "P" = tende piedade de nós, "O" = ouvi-nos,
+   "R" = rogai por nós, texto livre = resposta própria. */
+var LADAINHA = {
+  name:{pt:'Ladainha de Nossa Senhora',la:'Litaniae Lauretanae'},
+  lines:[
+    ['Senhor, tende piedade de nós.',''],['Cristo, tende piedade de nós.',''],['Senhor, tende piedade de nós.',''],
+    ['Jesus Cristo, ouvi-nos.','Jesus Cristo, ouvi-nos.'],['Jesus Cristo, atendei-nos.','Jesus Cristo, atendei-nos.'],
+    ['Deus Pai do Céu,','tende piedade de nós.'],['Deus Filho, Redentor do mundo,','tende piedade de nós.'],
+    ['Deus Espírito Santo,','tende piedade de nós.'],['Santíssima Trindade, que sois um só Deus,','tende piedade de nós.'],
+    ['Santa Maria,','R'],['Santa Mãe de Deus,','R'],['Santa Virgem das virgens,','R'],
+    ['Mãe de Cristo,','R'],['Mãe da Igreja,','R'],['Mãe da divina graça,','R'],['Mãe da misericórdia,','R'],
+    ['Mãe puríssima,','R'],['Mãe castíssima,','R'],['Mãe imaculada,','R'],['Mãe intacta,','R'],
+    ['Mãe amável,','R'],['Mãe admirável,','R'],['Mãe do bom conselho,','R'],['Mãe do Criador,','R'],['Mãe do Salvador,','R'],
+    ['Virgem prudentíssima,','R'],['Virgem venerável,','R'],['Virgem louvável,','R'],['Virgem poderosa,','R'],
+    ['Virgem clemente,','R'],['Virgem fiel,','R'],
+    ['Espelho de justiça,','R'],['Sede da sabedoria,','R'],['Causa da nossa alegria,','R'],
+    ['Vaso espiritual,','R'],['Vaso honorífico,','R'],['Vaso insigne de devoção,','R'],
+    ['Rosa mística,','R'],['Torre de Davi,','R'],['Torre de marfim,','R'],['Casa de ouro,','R'],
+    ['Arca da aliança,','R'],['Porta do céu,','R'],['Estrela da manhã,','R'],
+    ['Saúde dos enfermos,','R'],['Refúgio dos pecadores,','R'],['Consoladora dos aflitos,','R'],['Auxílio dos cristãos,','R'],
+    ['Rainha dos Anjos,','R'],['Rainha dos Patriarcas,','R'],['Rainha dos Profetas,','R'],['Rainha dos Apóstolos,','R'],
+    ['Rainha dos Mártires,','R'],['Rainha dos Confessores,','R'],['Rainha das Virgens,','R'],['Rainha de todos os Santos,','R'],
+    ['Rainha concebida sem pecado original,','R'],['Rainha assunta ao Céu,','R'],['Rainha do santíssimo Rosário,','R'],
+    ['Rainha da família,','R'],['Rainha da paz,','R'],
+    ['Cordeiro de Deus, que tirais o pecado do mundo,','perdoai-nos, Senhor.'],
+    ['Cordeiro de Deus, que tirais o pecado do mundo,','ouvi-nos, Senhor.'],
+    ['Cordeiro de Deus, que tirais o pecado do mundo,','tende piedade de nós.']
+  ]
+};
+
+/* Coros angélicos da Coroa de São Miguel (9 saudações). */
+var SM_CHOIRS = [
+  ['Serafins','Pela intercessão de São Miguel e do celeste coro dos Serafins, digne-se o Senhor fazer-nos dignos de receber em nossos corações o fogo da sua perfeita caridade. Amém.'],
+  ['Querubins','Pela intercessão de São Miguel e do celeste coro dos Querubins, digne-se o Senhor conceder-nos a graça de abandonar o caminho do pecado e seguir a perfeição cristã. Amém.'],
+  ['Tronos','Pela intercessão de São Miguel e do celeste coro dos Tronos, digne-se o Senhor infundir em nossos corações o espírito de verdadeira e sincera humildade. Amém.'],
+  ['Dominações','Pela intercessão de São Miguel e do celeste coro das Dominações, digne-se o Senhor dar-nos graça para dominar os sentidos e corrigir as paixões desordenadas. Amém.'],
+  ['Potestades','Pela intercessão de São Miguel e do celeste coro das Potestades, digne-se o Senhor proteger as nossas almas contra as ciladas e tentações do demônio. Amém.'],
+  ['Virtudes','Pela intercessão de São Miguel e do celeste coro das admiráveis Virtudes, digne-se o Senhor preservar-nos do mal e não permitir que caiamos em tentação. Amém.'],
+  ['Principados','Pela intercessão de São Miguel e do celeste coro dos Principados, digne-se o Senhor encher as nossas almas de espírito de verdadeira e sincera obediência. Amém.'],
+  ['Arcanjos','Pela intercessão de São Miguel e do celeste coro dos Arcanjos, digne-se o Senhor dar-nos a perseverança na fé e nas boas obras, para alcançarmos a glória do Paraíso. Amém.'],
+  ['Anjos','Pela intercessão de São Miguel e do celeste coro dos Anjos, digne-se o Senhor conceder-nos a sua proteção nesta vida e nos conduzir depois à vida eterna. Amém.']
+];
+var SM_PATERS = ['São Miguel','São Gabriel','São Rafael','Anjo da Guarda'];
+
+/* Bios curtas e factuais de santos conhecidos (chave MM-DD). O que não estiver aqui
+   cai num texto honesto e genérico. */
+var SAINT_BIOS = {
+  '01-01':'Solenidade de Santa Maria, Mãe de Deus — o mais antigo título mariano, que celebra a maternidade divina de Maria.',
+  '03-19':'São José, esposo de Maria e pai adotivo de Jesus. Padroeiro da Igreja universal, dos trabalhadores e da boa morte.',
+  '06-13':'Santo António de Lisboa/Pádua (1195–1231), frade franciscano e doutor da Igreja, célebre pregador e invocado pelos objetos perdidos.',
+  '06-24':'Natividade de São João Batista, precursor de Cristo, que o batizou no rio Jordão.',
+  '06-29':'São Pedro e São Paulo, apóstolos e colunas da Igreja de Roma, ambos mártires na cidade.',
+  '07-16':'Nossa Senhora do Carmo, padroeira da Ordem do Carmo, associada ao escapulário.',
+  '07-22':'Santa Maria Madalena, discípula de Jesus e primeira testemunha da Ressurreição, chamada "apóstola dos apóstolos".',
+  '07-25':'São Tiago Maior, apóstolo, cujo túmulo em Compostela é meta de peregrinação há séculos.',
+  '07-26':'São Joaquim e Santa Ana, pais de Maria e avós de Jesus.',
+  '08-15':'Assunção de Nossa Senhora — Maria elevada em corpo e alma à glória celeste.',
+  '09-29':'São Miguel, São Gabriel e São Rafael, arcanjos; Miguel defensor, Gabriel mensageiro, Rafael curador.',
+  '10-01':'Santa Teresinha do Menino Jesus (1873–1897), carmelita e doutora da Igreja, do "caminho da infância espiritual".',
+  '10-04':'São Francisco de Assis (1181–1226), fundador dos franciscanos, amante da pobreza e da criação.',
+  '10-07':'Nossa Senhora do Rosário, cuja festa recorda a vitória de Lepanto atribuída à reza do terço.',
+  '10-15':'Santa Teresa de Ávila (1515–1582), carmelita, mística e doutora da Igreja, reformadora do Carmelo.',
+  '11-01':'Solenidade de Todos os Santos, que celebra todos os que já estão na glória de Deus.',
+  '11-02':'Comemoração de todos os Fiéis Defuntos (Finados), dia de oração pelas almas.',
+  '12-08':'Imaculada Conceição de Maria, concebida sem pecado original; padroeira do Brasil e de Portugal.',
+  '12-12':'Nossa Senhora de Guadalupe, padroeira das Américas, aparecida a São Juan Diego em 1531.',
+  '12-25':'Natividade do Senhor — o Natal, nascimento de Jesus Cristo em Belém.'
+};
+var SANTOS_DETAIL=null;
 var SETS = {
   gozosos:{ short:'Gozosos', name:{pt:'Mistérios Gozosos',la:'Mysteria Gaudii'}, days:'segunda e sábado', acc:'#d3a437', on:'#2b2117', items:[
     {pt:'A Anunciação do Anjo a Maria',la:'Annuntiatio Angeli ad Mariam',ref:'Lc 1,26-38',fruto:'Humildade',med:'Neste mistério contemplamos o Anjo Gabriel anunciar a Maria que ela será a Mãe de Deus, e o seu sim: "Faça-se em mim segundo a vossa palavra."',medLa:'In hoc mysterio contemplamur Angelum Gabrielem Mariæ annuntiare eam Matrem Dei futuram esse, et eius assensum: «Fiat mihi secundum verbum tuum.»',frutoLa:'Humilitas'},
@@ -431,7 +572,7 @@ var KEY = 'terco-do-dia-v1';
 var now = new Date();
 var todayKey = now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
 var todaySet = BY_DAY[now.getDay()];
-var S = { lang:'pt', set:todaySet, view:'home', i:0, c:0, day:todayKey, started:false, auto:false, notif:false, voice:'m', say:false, vrate:1, theme:'auto', remTime:'20:10', timeLock:true, pace:1.2, log:[], setsDone:{}, rosDone:false, santos:{}, mode:'terco', learnSet:'ave', li:0, missas:[], calYM:null, nudgeHid:null };
+var S = { lang:'pt', set:todaySet, view:'home', i:0, c:0, day:todayKey, started:false, auto:false, notif:false, voice:'m', say:false, vrate:1, theme:'auto', remTime:'20:10', timeLock:true, pace:1.2, log:[], setsDone:{}, rosDone:false, santos:{}, mode:'terco', learnSet:'ave', li:0, missas:[], calYM:null, nudgeHid:null, fontScale:1, intentions:{}, finals:{ladainha:false, miguel:false}, family:false, devo:null, novena:null };
 
 function load(){
   try{
@@ -454,18 +595,24 @@ function load(){
     if(o.rosDone) S.rosDone = o.rosDone;
     if(o.santos) S.santos = o.santos;
     if(o.mode) S.mode = o.mode;
+    if(o.fontScale) S.fontScale = o.fontScale;
+    if(o.intentions) S.intentions = o.intentions;
+    if(o.finals){ S.finals.ladainha=!!o.finals.ladainha; S.finals.miguel=!!o.finals.miguel; }
+    if(typeof o.family==='boolean') S.family = o.family;
+    if(o.novena) S.novena = o.novena;
     if(o.day === todayKey && o.started && SETS[o.set]){
       S.set=o.set; S.i=o.i||0; S.c=o.c||0; S.started=true;
     }
   }catch(e){}
 }
 function save(){
-  try{ localStorage.setItem(KEY, JSON.stringify({lang:S.lang,theme:S.theme,notif:S.notif,voice:S.voice,say:S.say,vrate:S.vrate,remTime:S.remTime,timeLock:S.timeLock,pace:S.pace,log:S.log,missas:S.missas,nudgeHid:S.nudgeHid,setsDone:S.setsDone,rosDone:S.rosDone,santos:S.santos,mode:S.mode,set:S.set,i:S.i,c:S.c,day:S.day,started:S.started})); }catch(e){}
+  try{ localStorage.setItem(KEY, JSON.stringify({lang:S.lang,theme:S.theme,notif:S.notif,voice:S.voice,say:S.say,vrate:S.vrate,remTime:S.remTime,timeLock:S.timeLock,pace:S.pace,log:S.log,missas:S.missas,nudgeHid:S.nudgeHid,setsDone:S.setsDone,rosDone:S.rosDone,santos:S.santos,mode:S.mode,set:S.set,i:S.i,c:S.c,day:S.day,started:S.started,fontScale:S.fontScale,intentions:S.intentions,finals:S.finals,family:S.family,novena:S.novena})); }catch(e){}
 }
 
 var ROSARIO=['gozosos','luminosos','dolorosos','gloriosos'];
 function setsForRun(){ return S.mode==='rosario' ? ROSARIO : [S.set]; }
 function build(){
+  if(S.devo) return buildDevo(S.devo);
   var sets=setsForRun(), st=[];
   st.push({k:'pelosinal',phase:'Início'});
   st.push({k:'oferecimento',phase:'Início'});
@@ -486,8 +633,134 @@ function build(){
   st.push({k:'salve',phase:'Final'});
   st.push({k:'anjo',phase:'Final'});
   st.push({k:'defuntos',phase:'Final'});
+  if(S.finals && S.finals.ladainha) st.push({k:'ladainha',phase:'Final'});
+  if(S.finals && S.finals.miguel) st.push({k:'saomiguel',phase:'Final'});
   st.push({k:'sinal',phase:'Final',end:true});
   return st;
+}
+function buildMisericordia(){
+  var st=[];
+  st.push({k:'pelosinal',phase:'Início'});
+  st.push({k:'pai',phase:'Início',where:'Início'});
+  st.push({k:'ave',count:1,phase:'Início',where:'Início'});
+  st.push({k:'credo',phase:'Início',where:'Início'});
+  for(var d=0;d<5;d++){
+    st.push({k:'dmEternal',dec:d,where:'Dezena '+(d+1)});
+    st.push({k:'dmPassion',count:10,dec:d,where:'Dezena '+(d+1)});
+  }
+  st.push({k:'dmHoly',count:3,phase:'Final',where:'Conclusão'});
+  st.push({k:'dmClose',phase:'Final',where:'Conclusão'});
+  st.push({k:'sinal',phase:'Final',end:true,where:'Conclusão'});
+  return st;
+}
+function buildSaoMiguel(){
+  var st=[];
+  st.push({k:'pelosinal',phase:'Início'});
+  st.push({k:'smOpening',phase:'Início',where:'Início'});
+  SM_CHOIRS.forEach(function(c,idx){
+    st.push({k:'smSalut',dec:idx,salut:c[1],where:(idx+1)+'ª saudação · '+c[0]});
+    st.push({k:'pai',dec:idx,where:c[0]});
+    st.push({k:'ave',count:3,dec:idx,where:c[0]});
+  });
+  SM_PATERS.forEach(function(nome){ st.push({k:'pai',where:'Pai Nosso · '+nome}); });
+  st.push({k:'smClose',phase:'Final',where:'Conclusão'});
+  st.push({k:'sinal',phase:'Final',end:true,where:'Conclusão'});
+  return st;
+}
+function startDevo(d){ S.devo=d; STEPS=buildDevo(d); S.i=0; S.c=0; S.started=true; S.view='pray'; save(); render(); }
+function buildDevo(d){ return d==='saomiguel'?buildSaoMiguel():buildMisericordia(); }
+function ladainhaHTML(){
+  return LADAINHA.lines.map(function(l){
+    var r = l[1]==='R' ? 'rogai por nós' : l[1];
+    return '<p class="prayer" style="margin:.28em 0">'+l[0]+(r?' <span class="resp">'+r+'</span>':'')+'</p>';
+  }).join('');
+}
+function devocoesView(){
+  var nov;
+  if(S.novena){
+    var d=S.novena.day||0, pct=Math.round(d/9*100), today=dayISO(new Date()), marcou=S.novena.last===today;
+    nov='<div class="devcard" style="flex-direction:column;align-items:stretch">'+
+      '<div class="dvt">Novena em andamento — dia '+d+' de 9</div>'+
+      (S.novena.label?'<div class="dvs">Intenção: '+esc(S.novena.label)+'</div>':'')+
+      '<div class="novbar"><i style="width:'+pct+'%"></i></div>'+
+      (d>=9?'<p class="dvs" style="margin:0">Novena concluída. Deo gratias.</p>':
+        '<button class="btn'+(marcou?' ghost':'')+'" data-act="nov-mark"'+(marcou?' disabled':'')+'>'+(marcou?'Já marquei hoje':'Marcar que rezei hoje')+'</button>')+
+      '<button class="btn ghost" data-act="nov-clear" style="margin-top:8px">Encerrar novena</button>'+
+    '</div>';
+  } else {
+    nov='<button class="devcard" data-act="nov-start"><div><div class="dvt">Começar uma novena (9 dias)</div><div class="dvs">Acompanha 9 dias de oração por uma intenção. Usa a intenção de hoje, se houver.</div></div></button>';
+  }
+  app.innerHTML='<div class="top"><button class="exit" data-act="go-settings" aria-label="Voltar aos ajustes">✕</button><p class="eyebrow" style="flex:1;align-self:center">Outras devoções</p></div>'+
+    '<div class="scroll"><div class="devgrid">'+
+      '<button class="devcard" data-act="devo-start" data-devo="misericordia"><div><div class="dvt">Terço da Divina Misericórdia</div><div class="dvs">"Eterno Pai…" e "Pela Sua dolorosa Paixão…", 5 dezenas, nas contas do terço.</div></div></button>'+
+      '<button class="devcard" data-act="devo-start" data-devo="saomiguel"><div><div class="dvt">Coroa de São Miguel</div><div class="dvs">Nove saudações aos coros dos anjos + quatro Pai Nossos finais.</div></div></button>'+
+      nov+
+    '</div></div>';
+}
+function novenaMark(){
+  if(!S.novena) return;
+  var today=dayISO(new Date());
+  if(S.novena.last===today) return;
+  S.novena.day=Math.min(9,(S.novena.day||0)+1);
+  S.novena.last=today;
+  save(); devocoesView();
+}
+function historicoView(){
+  var ts=tercoSet(), ms=missaSet(), y=new Date().getFullYear();
+  var start=new Date(y,0,1), end=new Date(y,11,31), d=new Date(start), lead=start.getDay();
+  var cells='', tC=0, mC=0;
+  for(var i=0;i<lead;i++) cells+='<div class="hmcell" style="visibility:hidden"></div>';
+  while(d<=end){
+    var iso=dayISO(d), t=ts[iso], m=ms[iso];
+    if(t)tC++; if(m)mC++;
+    var cls=(t&&m)?'tm':(t?'t':(m?'mi':''));
+    cells+='<div class="hmcell '+cls+'" title="'+iso+'"></div>';
+    d.setDate(d.getDate()+1);
+  }
+  app.innerHTML='<div class="top"><button class="exit" data-act="go-settings" aria-label="Voltar aos ajustes">✕</button><p class="eyebrow" style="flex:1;align-self:center">O ano em um relance</p></div>'+
+   '<div class="scroll">'+
+   '<h1 style="margin:4px 0 2px">'+y+'</h1>'+
+   '<p class="note" style="margin:0 0 12px">'+tC+' terços · '+mC+' missas neste ano.</p>'+
+   '<div class="hmwrap"><div class="hmgrid">'+cells+'</div></div>'+
+   '<div class="hmlegend"><span><span class="hmkey t" style="background:var(--accent)"></span> Terço</span>'+
+   '<span><span class="hmkey mi" style="background:var(--liturgy)"></span> Missa</span>'+
+   '<span><span class="hmkey" style="background:var(--line)"></span> Sem registro</span></div>'+
+   '</div>';
+}
+var SHEET=null;
+function saintBio(k){ return SAINT_BIOS[k] || ('Santo celebrado em '+k.slice(3,5)+'/'+k.slice(0,2)+'. Reze o terço neste dia para guardá-lo no seu álbum.'); }
+function renderSheet(){
+  var ex=document.getElementById('saintSheet'); if(ex) ex.remove();
+  if(!SHEET) return;
+  var k=SHEET, nome=SANTOS[k]; if(!nome){ SHEET=null; return; }
+  var got=(S.santos||{})[k];
+  app.insertAdjacentHTML('beforeend',
+    '<div class="sheet" id="saintSheet"><div class="card" role="dialog" aria-label="'+esc(nome)+'">'+
+    '<button class="sclose" data-act="sheet-close" aria-label="Fechar">✕</button>'+
+    '<div class="sfeat">'+saintThumb(k)+'</div>'+
+    '<h2>'+esc(nome)+'</h2>'+
+    '<p class="sdt">'+k.slice(3,5)+'/'+k.slice(0,2)+(got?' · você já tem':'')+'</p>'+
+    '<p class="sbio">'+esc(saintBio(k))+'</p>'+
+    '</div></div>');
+}
+function toast(msg){
+  var d=document.createElement('div'); d.className='toast'; d.textContent=msg; document.body.appendChild(d);
+  requestAnimationFrame(function(){ d.classList.add('show'); });
+  setTimeout(function(){ d.classList.remove('show'); setTimeout(function(){ d.remove(); },250); }, 1700);
+}
+function doShare(title, text){
+  if(navigator.share){ navigator.share({title:title,text:text}).catch(function(){}); }
+  else if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){ toast('Copiado!'); }).catch(function(){ toast('Não consegui compartilhar'); }); }
+  else { toast('Compartilhamento indisponível'); }
+}
+function shareProgress(){
+  var dias=streakInfo().cur;
+  var txt='Rezei o terço hoje 🙏'+(dias>1?(' — '+dias+' dias seguidos!'):'')+'\nTerço do Dia';
+  doShare('Terço do Dia', txt);
+}
+function shareSanto(){
+  var k=santoKey(), nome=SANTOS[k]||'Santos do dia';
+  doShare('Santo do dia', 'Santo de hoje: '+nome+' ('+k.slice(3,5)+'/'+k.slice(0,2)+') 🙏\nTerço do Dia');
 }
 function currentSetKey(){
   var st=STEPS&&STEPS[S.i];
@@ -506,6 +779,20 @@ function pair(obj, cls){
   if(S.lang==='la') return '<p class="prayer '+(cls||'')+'">'+la+'</p>';
   return '<p class="prayer">'+la+'</p>'+(la!==obj.pt?'<p class="prayer pt2">'+obj.pt+'</p>':'');
 }
+/* Modo em família: destaca a resposta (2ª metade da Ave Maria). */
+function famAve(text, marker, cls){
+  var i=text.indexOf(marker);
+  if(i<0) return '<p class="prayer '+(cls||'')+'">'+text+'</p>';
+  return '<p class="prayer '+(cls||'')+'">'+text.slice(0,i)+'<span class="resp">'+text.slice(i)+'</span></p>';
+}
+function prayerBlock(st,p){
+  if(S.family && st.k==='ave'){
+    if(S.lang==='pt') return famAve(p.pt,'Santa Maria,');
+    if(S.lang==='la') return famAve(p.la,'Sancta Maria,');
+    return famAve(p.la,'Sancta Maria,')+famAve(p.pt,'Santa Maria,','pt2');
+  }
+  return pair(p);
+}
 function nm(obj){
   if(S.lang==='pt') return obj.pt;
   if(S.lang==='la') return obj.la;
@@ -521,6 +808,12 @@ function modeSeg(){
   var o=[['terco','Terço do dia'],['rosario','Rosário completo']];
   return '<div class="seg" role="group" aria-label="Modo">'+o.map(function(x){
     return '<button data-mode="'+x[0]+'" aria-pressed="'+(S.mode===x[0])+'">'+x[1]+'</button>';
+  }).join('')+'</div>';
+}
+function fontSeg(){
+  var o=[[1,'A','s1'],[1.15,'A','s2'],[1.3,'A','s3']];
+  return '<div class="fontseg" role="group" aria-label="Tamanho do texto">'+o.map(function(x){
+    return '<button class="'+x[2]+(Math.abs((S.fontScale||1)-x[0])<0.01?' on':'')+'" data-font="'+x[0]+'" aria-pressed="'+(Math.abs((S.fontScale||1)-x[0])<0.01)+'">'+x[1]+'</button>';
   }).join('')+'</div>';
 }
 /* Velocidade da voz (S.vrate, multiplicador da fala) e ritmo do automático
@@ -573,11 +866,15 @@ function applyAccent(){
 function litBar(){ var l=litInfo(now); return '<div class="litbar"><span class="litdot" style="background:'+l.color+'"></span>'+l.label+'</div>'; }
 
 function dayISO(d){ return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
+function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function intToday(){ return (S.intentions||{})[todayKey]||''; }
+function setIntToday(v){ if(!S.intentions) S.intentions={}; v=(v||'').trim(); if(v) S.intentions[todayKey]=v; else delete S.intentions[todayKey]; }
 function recordCompletion(){
   if(!S.log) S.log=[]; var k=dayISO(new Date());
   if(S.log.indexOf(k)<0) S.log.push(k);
   if(!S.setsDone) S.setsDone={};
-  if(S.mode==='rosario'){ S.rosDone=true; ROSARIO.forEach(function(sk){ S.setsDone[sk]=true; }); }
+  if(S.devo){ /* devoção conta como oração do dia, mas não marca mistério */ }
+  else if(S.mode==='rosario'){ S.rosDone=true; ROSARIO.forEach(function(sk){ S.setsDone[sk]=true; }); }
   else { S.setsDone[S.set]=true; }
   if(!S.santos) S.santos={}; var sdk=santoKey(); if(SANTOS[sdk]) S.santos[sdk]=SANTOS[sdk];
 }
@@ -714,12 +1011,13 @@ function albumView(){
   var shown=(ALBF==='tenho')?keys.filter(function(k){return !!got[k];}):keys;
   var cards=shown.map(function(k){
     var un=!!got[k];
-    return '<div class="scard'+(un?' got':'')+'"'+(un?' style="--m:'+saintColor(k,saintKind(k))+'"':'')+'>'+saintThumb(k)+
-      '<p class="sdate">'+k.slice(3,5)+'/'+k.slice(0,2)+'</p><p class="snm">'+SANTOS[k]+'</p></div>';
+    return '<button class="scard'+(un?' got':'')+'"'+(un?' style="--m:'+saintColor(k,saintKind(k))+'"':'')+' data-act="saint" data-k="'+k+'">'+saintThumb(k)+
+      '<p class="sdate">'+k.slice(3,5)+'/'+k.slice(0,2)+'</p><p class="snm">'+SANTOS[k]+'</p></button>';
   }).join('');
   var pct=Math.round(n/keys.length*100);
   var tk=santoKey(), tnome=SANTOS[tk], tgot=!!got[tk];
-  var feat = tnome ? '<div class="santofeat'+(tgot?' got':'')+'"'+(tgot?' style="--m:'+saintColor(tk,saintKind(tk))+'"':'')+'><p class="eyebrow">Santo de hoje</p>'+saintThumb(tk)+'<p class="snm big">'+tnome+'</p><p class="sfsub">'+tk.slice(3,5)+'/'+tk.slice(0,2)+(tgot?' · você já tem':' · reze o terço hoje para colecionar')+'</p></div>' : '';
+  var feat = tnome ? '<button class="santofeat'+(tgot?' got':'')+'"'+(tgot?' style="--m:'+saintColor(tk,saintKind(tk))+'"':'')+' data-act="saint" data-k="'+tk+'"><p class="eyebrow">Santo de hoje</p>'+saintThumb(tk)+'<p class="snm big">'+tnome+'</p><p class="sfsub">'+tk.slice(3,5)+'/'+tk.slice(0,2)+(tgot?' · você já tem':' · reze o terço hoje para colecionar')+'</p></button>'+
+    '<button class="btn ghost" data-act="share-santo" style="margin:0 0 14px">Compartilhar o santo do dia</button>' : '';
   var toggle='<div class="albtoggle"><button class="albt'+(ALBF==='todos'?' on':'')+'" data-act="albf-todos">Todos</button><button class="albt'+(ALBF==='tenho'?' on':'')+'" data-act="albf-tenho">Tenho ('+n+')</button></div>';
   var grid = shown.length ? ('<div class="agrid">'+cards+'</div>') : '<p class="note" style="text-align:center;margin:24px 0">Você ainda não tem nenhum santo. Reze o terço no dia do santo para começar o álbum.</p>';
   app.innerHTML='<div class="top"><button class="exit" data-act="home" aria-label="Voltar ao início">✕</button><p class="eyebrow" style="flex:1;align-self:center">Álbum de santos · '+n+'/'+keys.length+'</p></div>'+
@@ -1034,6 +1332,7 @@ function home(){
     litBar()+
     '<ol class="list" style="margin-top:0">'+list+'</ol>'+
     chipsBlock+
+    '<div class="intbox" style="margin-top:14px"><p class="eyebrow">Intenção de hoje</p><textarea id="intInput" rows="2" placeholder="Por quem ou pelo quê você reza hoje? (opcional)">'+esc(intToday())+'</textarea></div>'+
     santoHome()+
     streakHome()+
     '<p class="eyebrow label">Rezar</p>'+modeSeg()+
@@ -1046,16 +1345,28 @@ function settingsView(){
     '<div class="top"><button class="exit" data-act="home" aria-label="Voltar ao início">✕</button><p class="eyebrow" style="flex:1;align-self:center">Ajustes</p></div>'+
     '<div class="scroll">'+
     '<p class="eyebrow label">Idioma</p>'+langSeg()+
+    '<p class="eyebrow label">Tamanho do texto</p>'+fontSeg()+
     '<p class="eyebrow label">Tema</p>'+themeSeg()+
     '<p class="note" style="margin:8px 0 0;font-size:.85rem">Velocidade da voz e ritmo do automático ficam no botão "Ajustar velocidades", durante a reza.</p>'+
+    '<p class="eyebrow label">Orações finais (depois do terço)</p>'+
+    '<div class="stack">'+
+      '<button class="btn ghost'+(S.finals.ladainha?' on':'')+'" data-act="tg-ladainha">Ladainha de N. Senhora: '+(S.finals.ladainha?'sim':'não')+'</button>'+
+      '<button class="btn ghost'+(S.finals.miguel?' on':'')+'" data-act="tg-miguel">Oração a São Miguel: '+(S.finals.miguel?'sim':'não')+'</button>'+
+    '</div>'+
+    '<p class="eyebrow label">Reza em família</p>'+
+    '<div class="stack"><button class="btn ghost'+(S.family?' on':'')+'" data-act="tg-family">Modo puxar/responder: '+(S.family?'sim':'não')+'</button></div>'+
+    '<p class="note" style="margin:6px 0 0;font-size:.85rem">Destaca a segunda metade da Ave Maria (quem responde), pra rezar em grupo.</p>'+
     '<p class="eyebrow label">Lembrete diário</p>'+
     '<p class="note" style="margin:0 0 8px">Horário: ajuste no relógio do topo da tela.</p>'+
     '<div class="stack"><button class="btn ghost" data-act="ics">Adicionar ao calendário</button>'+
     '<button class="btn ghost" data-act="notif">'+notifLabel()+'</button></div>'+
     '<p class="note" style="margin-top:10px">O calendário avisa todo dia, mesmo com o app fechado. O aviso do app só toca com ele aberto.</p>'+
-    '<p class="eyebrow label">Outras orações</p>'+
-    '<div class="stack"><button class="btn ghost" data-act="angelus">Rezar o Angelus</button>'+
+    '<p class="eyebrow label">Outras orações e devoções</p>'+
+    '<div class="stack"><button class="btn ghost" data-act="go-devocoes">Outras devoções (Misericórdia, São Miguel, novena)</button>'+
+    '<button class="btn ghost" data-act="angelus">Rezar o Angelus</button>'+
     '<button class="btn ghost" data-act="learn">Aprender a rezar em latim</button></div>'+
+    '<p class="eyebrow label">Histórico</p>'+
+    '<div class="stack"><button class="btn ghost" data-act="go-historico">Ver o ano em um relance</button></div>'+
     '<p class="eyebrow label">Backup</p>'+
     '<div class="stack"><button class="btn ghost" data-act="export">Exportar progresso</button>'+
     '<button class="btn ghost" data-act="import">Importar progresso</button></div>'+
@@ -1086,7 +1397,9 @@ function playModeSeg(){
   }).join('')+'</div>';
 }
 function pray(){
-  var st=STEPS[S.i], p=PRAYERS[st.k];
+  var st=STEPS[S.i];
+  var p = st.salut ? {name:{pt:'Saudação ao coro angélico',la:'Salutatio'}, pt:st.salut, la:st.salut}
+        : (st.k==='ladainha' ? {name:LADAINHA.name, pt:'', la:''} : PRAYERS[st.k]);
   var decDone = typeof st.dec==='number' ? st.dec : (st.phase==='Final'?5:-1);
   var seg='';
   for(var d=0; d<5; d++){
@@ -1105,6 +1418,7 @@ function pray(){
     where = (S.lang==='la'?'Mysterium '+ORD.la[st.dec]:ORD.pt[st.dec]+' mistério');
   } else { where = st.phase==='Final' ? (S.lang==='la'?'Finis':'Final') : (S.lang==='la'?'Initium':'Início'); }
   if(S.mode==='rosario' && st.setKey){ where = SETS[st.setKey].short+' · '+where; }
+  if(st.where) where = st.where;
 
   var head='';
   if(typeof st.dec==='number'){
@@ -1121,7 +1435,7 @@ function pray(){
   var count='', btn;
   if(st.count){
     count='<div class="count">'+S.c+' / '+st.count+'<span class="decbar" aria-hidden="true" style="--p:'+Math.round(S.c/st.count*100)+'%"></span></div>';
-    btn = 'Ave Maria rezada';
+    btn = (st.k==='ave') ? 'Ave Maria rezada' : 'Rezei';
   } else {
     btn = (S.i===STEPS.length-1) ? 'Amém' : 'Próxima oração';
   }
@@ -1142,7 +1456,9 @@ function pray(){
       '<div class="setl"><p class="eyebrow">Ritmo do automático</p><small>pausa entre as orações</small></div>'+paceSeg()+
     '</div>'+
     '<div class="scroll prayscroll">'+
-      head+title+note+pair(p)+
+      (intToday()?'<div class="intchip"><span class="ib">Intenção</span><p>'+esc(intToday())+'</p></div>':'')+
+      head+title+note+(st.k==='ladainha'?ladainhaHTML():prayerBlock(st,p))+
+      ((S.family&&st.k==='ave')?'<p class="famnote">Quem puxa reza até "…Jesus"; o grupo responde o trecho destacado.</p>':'')+
     '</div>'+
     count+
     '<div class="row"><button class="btn ghost" data-act="back" aria-label="Voltar">←</button><button class="btn" data-act="next">'+nextLabel+'</button></div>';
@@ -1226,19 +1542,20 @@ function mountRosary(){
 }
 window.addEventListener('resize', function(){ if(ROS&&ROS.isConnected) wake(); });
 
+var DEVO_NAME={misericordia:'Terço da Divina Misericórdia', saomiguel:'Coroa de São Miguel'};
 function done(){
-  var isRos=(S.mode==='rosario');
-  var label=isRos?(S.lang==='la'?'Rosarium':'Rosário completo'):nm(SETS[S.set].name).replace(/<[^>]+>/g,' ');
-  var emb=MOTIFS[isRos?'cross':(SETMOTIF[S.set]||'cross')]||'';
+  var isRos=(S.mode==='rosario'), isDevo=!!S.devo;
+  var label=isDevo?DEVO_NAME[S.devo]:(isRos?(S.lang==='la'?'Rosarium':'Rosário completo'):nm(SETS[S.set].name).replace(/<[^>]+>/g,' '));
+  var emb=MOTIFS[isDevo?'cross':(isRos?'cross':(SETMOTIF[S.set]||'cross'))]||'';
   var cur=streakInfo().cur;
   app.innerHTML =
     '<div class="done-screen"><div class="done-emblem">'+emb+'</div><p class="eyebrow" style="text-align:center">'+label+'</p>'+
     '<p class="amen" style="text-align:center">Amém.</p>'+
     '<div class="rule" style="margin-left:auto;margin-right:auto"></div>'+
-    '<p class="prayer" style="text-align:center;max-width:28rem;margin-left:auto;margin-right:auto">'+(isRos?'Rosário concluído.':'Terço concluído.')+' Laudetur Iesus Christus.</p>'+
+    '<p class="prayer" style="text-align:center;max-width:28rem;margin-left:auto;margin-right:auto">'+(isDevo?'Devoção concluída.':(isRos?'Rosário concluído.':'Terço concluído.'))+' Laudetur Iesus Christus.</p>'+
     (SANTOS[santoKey()]?'<p class="ssub" style="text-align:center;margin-top:8px">Santo desbloqueado: '+SANTOS[santoKey()]+'</p>':'')+
     '<span class="done-seal"><b>'+cur+'</b> '+(cur===1?'dia seguido':'dias seguidos')+'</span></div>'+
-    '<div class="stack"><button class="btn" data-act="finish">Voltar ao início</button></div>';
+    '<div class="stack"><button class="btn ghost" data-act="share-hoje">Compartilhar</button><button class="btn" data-act="finish">Voltar ao início</button></div>';
 }
 
 var autoTimer=0;
@@ -1288,7 +1605,10 @@ var TIPO_PT_M={gozosos:'gozoso',luminosos:'luminoso',dolorosos:'doloroso',glorio
 var TIPO_LA_M={gozosos:'gaudii',luminosos:'lucis',dolorosos:'doloris',gloriosos:'gloriæ'};
 function medText(st,la){ if(la){ return (st.myst.medLa||'').replace(/^In hoc mysterio contemplamur/, 'In '+(ORD_LA_M[st.dec]||'')+' mysterio '+(TIPO_LA_M[st.setKey]||'')+' contemplamur'); } return (st.myst.med||'').replace(/^Neste mistério contemplamos/, 'No '+(ORDPT_L[st.dec]||'')+' mistério '+(TIPO_PT_M[st.setKey]||'')+' contemplamos'); }
 function stepSpeech(){
-  var st=STEPS[S.i], p=PRAYERS[st.k], pt=(S.lang!=='la'), txt='';
+  var st=STEPS[S.i];
+  if(st.salut){ return S.lang==='la' ? latinForSpeech(st.salut) : st.salut; }
+  if(st.k==='ladainha'){ return LADAINHA.lines.map(function(l){ var r=l[1]==='R'?'rogai por nós':l[1]; return l[0]+(r?' '+r:''); }).join(' '); }
+  var p=PRAYERS[st.k], pt=(S.lang!=='la'), txt='';
   if(st.firstOfSet && S.mode==='rosario'){ txt+= (pt?SETS[st.setKey].name.pt:SETS[st.setKey].name.la)+'. '; }
   if(st.announce){ txt+= pt ? ORDPT[st.dec]+' mistério. '+st.myst.pt+'. ' : st.myst.la+'. '; var _m=medText(st,S.lang==='la'); if(_m) txt+= _m+' '; }
   txt+= pt ? p.pt : p.la;
@@ -1426,9 +1746,11 @@ function render(){
   lstopRec();
   applyTheme();
   applyAccent();
-  if(S.view==='home') home(); else if(S.view==='pray'){ pray(); schedule(); } else if(S.view==='angelus') angelusView(); else if(S.view==='album') albumView(); else if(S.view==='learn') learnView(); else if(S.view==='calendar') calendarView(); else if(S.view==='settings') settingsView(); else done();
+  document.documentElement.style.setProperty('--fs', S.fontScale||1);
+  if(S.view==='home') home(); else if(S.view==='pray'){ pray(); schedule(); } else if(S.view==='angelus') angelusView(); else if(S.view==='album') albumView(); else if(S.view==='learn') learnView(); else if(S.view==='calendar') calendarView(); else if(S.view==='settings') settingsView(); else if(S.view==='devocoes') devocoesView(); else if(S.view==='historico') historicoView(); else done();
   app.insertAdjacentHTML('afterbegin', clockBar());
   if(NAVVIEWS[S.view]) app.insertAdjacentHTML('beforeend', navBar());
+  if(SHEET) renderSheet();
   if(S.view!==RVIEW){ app.classList.remove('vin'); void app.offsetWidth; app.classList.add('vin'); }
   RVIEW=S.view;
   if(_fromHome && S.view==='home' && _top){ var _sc=app.querySelector('.scroll'); if(_sc) _sc.scrollTop=_top; }
@@ -1455,7 +1777,7 @@ function back(){
   }
   save(); render();
 }
-function start(){ STEPS=build(S.set); S.i=0; S.c=0; S.started=true; S.view='pray'; save(); render(); }
+function start(){ S.devo=null; STEPS=build(S.set); S.i=0; S.c=0; S.started=true; S.view='pray'; save(); render(); }
 
 app.addEventListener('click', function(e){
   var t=e.target.closest('button'); if(!t) return;
@@ -1466,6 +1788,7 @@ app.addEventListener('click', function(e){
     if(S.view==='pray') syncTune(); else render();
     return;
   }
+  if(t.dataset.font){ S.fontScale=+t.dataset.font; save(); render(); return; }
   if(t.dataset.lset){ S.learnSet=t.dataset.lset; S.li=0; lstopRec(); learnView(); return; }
   if(t.dataset.pmode){ var m=t.dataset.pmode;
     if(m==='listen'){ if(S.say){ PAUSED=!PAUSED; } else { S.say=true; S.auto=true; PAUSED=false; } }
@@ -1486,6 +1809,19 @@ app.addEventListener('click', function(e){
   var a=t.dataset.act;
   if(a==='go-calendar'){ S.calYM=null; S.view='calendar'; render(); return; }
   if(a==='go-settings'){ S.view='settings'; render(); return; }
+  if(a==='go-devocoes'){ S.view='devocoes'; render(); return; }
+  if(a==='go-historico'){ S.view='historico'; render(); return; }
+  if(a==='tg-ladainha'){ S.finals.ladainha=!S.finals.ladainha; save(); settingsView(); return; }
+  if(a==='tg-miguel'){ S.finals.miguel=!S.finals.miguel; save(); settingsView(); return; }
+  if(a==='tg-family'){ S.family=!S.family; save(); settingsView(); return; }
+  if(a==='share-hoje'){ shareProgress(); return; }
+  if(a==='share-santo'){ shareSanto(); return; }
+  if(a==='saint'){ SHEET=t.dataset.k; renderSheet(); return; }
+  if(a==='sheet-close'){ SHEET=null; renderSheet(); return; }
+  if(a==='devo-start'){ startDevo(t.dataset.devo); return; }
+  if(a==='nov-start'){ S.novena={label:(S.intentions&&S.intentions[todayKey])||'',day:1,last:dayISO(new Date())}; save(); devocoesView(); return; }
+  if(a==='nov-mark'){ novenaMark(); return; }
+  if(a==='nov-clear'){ S.novena=null; save(); devocoesView(); return; }
   else if(a==='missa-hoje'){ toggleMissa(dayISO(new Date())); save(); calendarView(); return; }
   else if(a==='terco-hoje'){ toggleTerco(dayISO(new Date())); save(); calendarView(); return; }
   else if(a==='cmk-terco'){ CALMARK='terco'; calendarView(); return; }
@@ -1517,13 +1853,16 @@ app.addEventListener('click', function(e){
   else if(a==='clocklock'){ S.timeLock=!S.timeLock; save(); render(); }
   else if(a==='export') exportData();
   else if(a==='import'){ var f=document.getElementById('impFile'); if(f) f.click(); }
-  else if(a==='home'){ S.view='home'; render(); }
-  else if(a==='finish'){ S.view='home'; S.set=todaySet; STEPS=build(S.set); render(); }
+  else if(a==='home'){ S.devo=null; S.view='home'; render(); }
+  else if(a==='finish'){ S.devo=null; S.view='home'; S.set=todaySet; STEPS=build(S.set); render(); }
 });
 app.addEventListener('change', function(e){
   var t=e.target;
   if(t && (t.id==='remH' || t.id==='remM')){ var H=document.getElementById('remH'), M=document.getElementById('remM'); if(H&&M){ S.remTime=pad2(+H.value)+':'+pad2(+M.value); save(); } return; }
   if(t && t.id==='impFile' && t.files && t.files[0]){ importData(t.files[0]); }
+});
+app.addEventListener('input', function(e){
+  if(e.target && e.target.id==='intInput'){ setIntToday(e.target.value); save(); }
 });
 document.addEventListener('keydown', function(e){
   if(S.view!=='pray') return;

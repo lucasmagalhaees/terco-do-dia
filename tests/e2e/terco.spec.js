@@ -186,3 +186,44 @@ test('mistério: troca o sugerido e reza o escolhido', async ({ page }) => {
   expect(await page.evaluate(() => window.S.set)).toBe(outro);
   await expect(page.locator('.player')).toBeVisible();
 });
+
+test('ajustes: tamanho do texto maior aplica escala', async ({ page }) => {
+  await page.goto(url);
+  await page.getByRole('button', { name: 'Ajustes' }).click();
+  await page.locator('.fontseg button.s3').click();
+  expect(await page.evaluate(() => document.documentElement.style.getPropertyValue('--fs'))).toBe('1.3');
+  // persiste no armazenamento
+  const salvo = await page.evaluate(() => JSON.parse(localStorage.getItem('terco-do-dia-v1')));
+  expect(salvo.fontScale).toBe(1.3);
+});
+
+test('devoções: começa o Terço da Divina Misericórdia', async ({ page }) => {
+  await page.goto(url);
+  await page.getByRole('button', { name: 'Ajustes' }).click();
+  await page.getByRole('button', { name: /Outras devoções/ }).click();
+  await page.getByRole('button', { name: /Divina Misericórdia/ }).click();
+  expect(await page.evaluate(() => window.S.devo)).toBe('misericordia');
+  await expect(page.locator('.player')).toBeVisible();
+  // avança até ver "Pela Sua dolorosa Paixão" (dmPassion)
+  const hasPassion = await page.evaluate(() => window.STEPS.some(s => s.k === 'dmPassion'));
+  expect(hasPassion).toBe(true);
+});
+
+test('santo: toca num santo e abre o detalhe', async ({ page }) => {
+  await page.goto(url);
+  await page.locator('.navitem[aria-label="Álbum de santos"]').click();
+  await page.locator('.santofeat').click();
+  await expect(page.locator('#saintSheet')).toBeVisible();
+  await page.locator('#saintSheet [data-act="sheet-close"]').click();
+  await expect(page.locator('#saintSheet')).toHaveCount(0);
+});
+
+test('orações finais: ligar Ladainha e São Miguel adiciona ao terço', async ({ page }) => {
+  await page.goto(url);
+  await page.getByRole('button', { name: 'Ajustes' }).click();
+  await page.getByRole('button', { name: /Ladainha de N\. Senhora/ }).click();
+  await page.getByRole('button', { name: /Oração a São Miguel/ }).click();
+  const ks = await page.evaluate(() => { window.STEPS = window.build(); return window.STEPS.map(s => s.k); });
+  expect(ks).toContain('ladainha');
+  expect(ks).toContain('saomiguel');
+});
