@@ -230,7 +230,7 @@ test('orações finais: ligar Ladainha e São Miguel adiciona ao terço', async 
 
 test('missal: é aba própria e abre o Ordinário com o bloco de leituras', async ({ page }) => {
   await page.goto(url);
-  await expect(page.locator('.navitem')).toHaveCount(6);
+  await expect(page.locator('.navitem')).toHaveCount(5);
   await page.locator('.navitem[aria-label="Ordinário da Missa"]').click();
   await expect(page.locator('.ordo')).toBeVisible();
   await expect(page.locator('.litbox')).toBeVisible();

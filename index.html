@@ -162,7 +162,9 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .sbig{margin:0;font-weight:600}
 .ssub{margin:2px 0 0;font-size:.82rem;color:var(--muted)}
 .sicon{font-size:2.1rem;line-height:1;align-self:center}
-.clock{display:flex;align-items:center;justify-content:center;gap:10px;padding:0 0 8px}
+.clock{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 0 8px}
+.clkgear{position:absolute;right:0;top:50%;transform:translateY(-60%);border:1px solid var(--line);background:var(--card);border-radius:10px;width:38px;height:34px;display:flex;align-items:center;justify-content:center;color:var(--muted);padding:0}
+.clkgear svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #clocktime{font-family:var(--display);font-size:1.05rem;letter-spacing:.1em;color:var(--muted);font-variant-numeric:tabular-nums}
 .clklock{border:1px solid var(--line);background:var(--card);border-radius:8px;min-width:34px;min-height:30px;font-size:.85rem;line-height:1}
 .clklock.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
@@ -231,6 +233,8 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .sheet .card{background:var(--card);border-radius:20px 20px 0 0;max-width:560px;width:100%;max-height:82vh;overflow:auto;padding:22px 20px 32px;box-shadow:0 -8px 30px rgba(40,30,15,.25)}
 .sheet .sclose{float:right;border:0;background:none;font-size:1.3rem;color:var(--muted);min-height:40px;min-width:40px}
 .sheet .sfeat{text-align:center;margin-bottom:10px}
+.sheet .sphoto{text-align:center;margin-bottom:12px}
+.sheet .sphoto img{max-width:170px;max-height:210px;border-radius:12px;object-fit:cover;box-shadow:0 2px 12px rgba(40,30,15,.28)}
 .sheet h2{margin:.2em 0}
 .sheet .sdt{color:var(--muted);font-size:.85rem;text-align:center;margin:0 0 14px}
 .sheet .sbio{line-height:1.5}
@@ -394,6 +398,23 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .tintsw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
 .tintsw .tck{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;text-shadow:0 1px 2px rgba(0,0,0,.4)}
 </style>
+<script>
+/* Anti-flash: aplica tema e cor salvos antes do primeiro paint (pro splash já nascer certo).
+   Mantém em sincronia com TINTS, BY_DAY e as cores .acc dos SETS no script principal. */
+(function(){try{
+  var o=JSON.parse(localStorage.getItem('terco-do-dia-v1')||'{}'), r=document.documentElement;
+  if(o.theme==='light'||o.theme==='dark') r.setAttribute('data-theme',o.theme);
+  var T={bordo:'#8c2a3a',dourado:'#a9791a',esmeralda:'#1f7a52',azul:'#2f5d9e',violeta:'#6b3fa0',ardosia:'#3f5366'}, acc;
+  if(o.tint&&o.tint!=='auto'&&T[o.tint]) acc=T[o.tint];
+  else{
+    var BY=['gloriosos','gozosos','dolorosos','gloriosos','luminosos','dolorosos','gozosos'],
+        A={gozosos:'#d3a437',luminosos:'#3f73b0',dolorosos:'#8c2a3a',gloriosos:'#c7b06a'},
+        set=(o.started&&o.set)?o.set:BY[new Date().getDay()];
+    acc=A[set]||'#8c2a3a';
+  }
+  if(acc) r.style.setProperty('--accent',acc);
+}catch(e){}})();
+</script>
 </head>
 <body>
 <div id="splash" aria-hidden="true">
@@ -817,8 +838,7 @@ var NAVITEMS=[
   {v:'album',   act:'album',       lbl:'Santos',   aria:'Álbum de santos',             ic:IC_SANTOS},
   {v:'calendar',act:'go-calendar', lbl:'Calendário',aria:'Calendário de terços e missas', ic:IC_MISSA},
   {v:'ordo',    act:'go-ordo',     lbl:'Missal',   aria:'Ordinário da Missa',          ic:IC_MISSAL},
-  {v:'learn',   act:'learn',       lbl:'Aprender', aria:'Aprender a rezar em latim',   ic:IC_LEARN},
-  {v:'settings',act:'go-settings', lbl:'Ajustes',  aria:'Ajustes',                     ic:IC_GEAR}
+  {v:'learn',   act:'learn',       lbl:'Aprender', aria:'Aprender a rezar em latim',   ic:IC_LEARN}
 ];
 var NAVVIEWS={home:1,album:1,calendar:1,ordo:1,learn:1,settings:1};
 function navBar(){
@@ -1013,18 +1033,62 @@ function historicoView(){
 }
 var SHEET=null;
 function saintBio(k){ return SAINT_BIOS[k] || ('Santo celebrado em '+k.slice(3,5)+'/'+k.slice(0,2)+'. Reze o terço neste dia para guardá-lo no seu álbum.'); }
+/* Foto + história do santo via Wikipédia, com cache (localStorage) e circuit breaker.
+   Mesma estratégia da liturgia: 3 falhas abrem o breaker por 10 min; timeout 6s;
+   offline/erro/CORS cai no texto curado (saintBio). */
+/* Busca pelo nome (acha o melhor artigo mesmo com "São/Santa" no nome), uma chamada, com CORS. */
+var SAINT_API='https://pt.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&generator=search&gsrlimit=1&prop=extracts%7Cpageimages&exintro=1&explaintext=1&exsentences=5&piprop=thumbnail&pithumbsize=400&gsrsearch=';
+var SAINT_CACHE_KEY='terco-saint', SAINT_CVER=2, SAINT_THRESHOLD=3, SAINT_COOLDOWN=600000, SAINT_TIMEOUT=6000;
+var saintCB={fails:0,openUntil:0}, saintData={};
+function saintBreakerOpen(){ return Date.now() < (saintCB.openUntil||0); }
+function saintCacheGet(k){ try{ var o=JSON.parse(localStorage.getItem(SAINT_CACHE_KEY)||'{}'); return (o.ver===SAINT_CVER && o.m && o.m[k])?o.m[k]:null; }catch(e){ return null; } }
+function saintCacheSet(k,v){ try{ var o=JSON.parse(localStorage.getItem(SAINT_CACHE_KEY)||'{}'); if(o.ver!==SAINT_CVER||!o.m){ o={ver:SAINT_CVER,m:{},q:[]}; } o.m[k]=v; o.q=(o.q||[]).filter(function(x){return x!==k;}); o.q.push(k); while(o.q.length>40){ delete o.m[o.q.shift()]; } localStorage.setItem(SAINT_CACHE_KEY, JSON.stringify(o)); }catch(e){} }
+function ensureSaint(k){
+  var c=saintCacheGet(k); if(c){ saintData[k]=c; return; }
+  if(saintData[k]==='loading') return;
+  if(typeof fetch!=='function'){ saintData[k]='fail'; return; }
+  if(saintBreakerOpen() || (typeof navigator!=='undefined' && navigator.onLine===false)){ saintData[k]='fail'; return; }
+  var nome=SANTOS[k]; if(!nome){ saintData[k]='fail'; return; }
+  saintData[k]='loading';
+  var url=SAINT_API+encodeURIComponent(nome);
+  var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
+  var to=setTimeout(function(){ if(ctrl) ctrl.abort(); }, SAINT_TIMEOUT);
+  fetch(url, ctrl?{signal:ctrl.signal}:{})
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(j){
+      var pages=j && j.query && j.query.pages;
+      if(!pages) throw 0;
+      var ids=Object.keys(pages); if(!ids.length) throw 0;
+      var p=pages[ids[0]];
+      if(!p || !p.extract) throw 0;
+      var v={ extract:p.extract, img:(p.thumbnail&&p.thumbnail.source)||'', url:'https://pt.wikipedia.org/?curid='+p.pageid };
+      saintCacheSet(k,v); saintCB.fails=0; saintCB.openUntil=0; saintData[k]=v;
+      if(SHEET===k) renderSheet();
+    })
+    .catch(function(){ saintCB.fails++; if(saintCB.fails>=SAINT_THRESHOLD) saintCB.openUntil=Date.now()+SAINT_COOLDOWN; saintData[k]='fail'; if(SHEET===k) renderSheet(); })
+    .finally(function(){ clearTimeout(to); });
+}
 function renderSheet(){
   var ex=document.getElementById('saintSheet'); if(ex) ex.remove();
   if(!SHEET) return;
   var k=SHEET, nome=SANTOS[k]; if(!nome){ SHEET=null; return; }
-  var got=(S.santos||{})[k];
+  if(saintData[k]===undefined) ensureSaint(k);
+  var got=(S.santos||{})[k], d=saintData[k], head, bio, extra='';
+  if(d && typeof d==='object'){
+    head = d.img ? '<div class="sphoto"><img src="'+esc(d.img)+'" alt="'+esc(nome)+'" loading="lazy" onerror="this.parentNode.style.display=\'none\'"></div>' : '<div class="sfeat">'+saintThumb(k)+'</div>';
+    bio = '<p class="sbio">'+esc(d.extract)+'</p>';
+    extra = '<p class="note" style="font-size:.78rem;margin-top:10px">Fonte: Wikipédia'+(d.url?' · <a class="litlink" href="'+esc(d.url)+'" target="_blank" rel="noopener">ler mais ↗</a>':'')+'</p>';
+  } else {
+    head = '<div class="sfeat">'+saintThumb(k)+'</div>';
+    bio = '<p class="sbio">'+esc(saintBio(k))+'</p>'+(d==='loading'?'<p class="note" style="font-size:.78rem;margin-top:8px">Buscando foto e história…</p>':'');
+  }
   app.insertAdjacentHTML('beforeend',
     '<div class="sheet" id="saintSheet"><div class="card" role="dialog" aria-label="'+esc(nome)+'">'+
     '<button class="sclose" data-act="sheet-close" aria-label="Fechar">✕</button>'+
-    '<div class="sfeat">'+saintThumb(k)+'</div>'+
+    head+
     '<h2>'+esc(nome)+'</h2>'+
     '<p class="sdt">'+k.slice(3,5)+'/'+k.slice(0,2)+(got?' · você já tem':'')+'</p>'+
-    '<p class="sbio">'+esc(saintBio(k))+'</p>'+
+    bio+extra+
     '</div></div>');
 }
 function toast(msg){
@@ -2046,12 +2110,13 @@ function schedule(){
   }
 }
 function clockBar(){
+  var gear='<button class="clkgear" data-act="go-settings" aria-label="Ajustes">'+IC_GEAR+'</button>';
   if(S.timeLock){
     return '<div class="clock"><span class="ctlabel">Terço às</span><span class="ctime">'+S.remTime+'</span>'+
-      '<button class="clklock on" data-act="clocklock" aria-label="Alterar horário do terço">🔒</button></div>';
+      '<button class="clklock on" data-act="clocklock" aria-label="Alterar horário do terço">🔒</button>'+gear+'</div>';
   }
   return '<div class="clock"><span class="ctlabel">Terço às</span>'+timeSelect()+
-    '<button class="clklock" data-act="clocklock" aria-label="Travar horário do terço">🔓</button></div>';
+    '<button class="clklock" data-act="clocklock" aria-label="Travar horário do terço">🔓</button>'+gear+'</div>';
 }
 var RVIEW=null, RSCROLL=null;
 function render(){
