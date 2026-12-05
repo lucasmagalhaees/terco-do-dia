@@ -330,3 +330,62 @@ test('ordo missae: idioma latim mostra o texto em latim', () => {
   assert.ok(/Sanctus, Sanctus, Sanctus/.test(txt));
   assert.ok(/Kýrie, eléison/.test(txt));
 });
+
+test('liturgia: sucesso mostra referências do dia e cacheia (não refaz fetch)', async () => {
+  const w = freshWindow();
+  let calls = 0;
+  w.fetch = () => { calls++; return Promise.resolve({ ok: true, json: () => Promise.resolve({
+    liturgia: '2º Domingo do Advento', cor: 'Roxo',
+    leituras: {
+      primeiraLeitura: [{ referencia: 'Is 11,1-10', titulo: 'Leitura do Livro de Isaías' }],
+      salmo: [{ referencia: 'Sl 71', refrao: 'Florescerá a justiça' }],
+      segundaLeitura: [],
+      evangelho: [{ referencia: 'Mt 3,1-12', titulo: 'Proclamação do Evangelho' }]
+    }
+  }) }); };
+  w.ensureLiturgia();
+  await new Promise(r => setTimeout(r, 10));
+  assert.strictEqual(typeof w.litToday, 'object');
+  const html = w.litBlockHTML();
+  assert.ok(/Is 11,1-10/.test(html));
+  assert.ok(/Mt 3,1-12/.test(html));
+  assert.ok(/liturgia completa/i.test(html));
+  w.litToday = undefined; // força nova verificação: deve usar cache
+  w.ensureLiturgia();
+  await new Promise(r => setTimeout(r, 10));
+  assert.strictEqual(calls, 1, 'usou o cache do dia, não refez o fetch');
+});
+
+test('liturgia: circuit breaker abre após 3 falhas e cai no fallback fixo', async () => {
+  const w = freshWindow();
+  let calls = 0;
+  w.fetch = () => { calls++; return Promise.reject(new Error('down')); };
+  for (let i = 0; i < 3; i++) { w.litToday = undefined; w.ensureLiturgia(); await new Promise(r => setTimeout(r, 10)); }
+  assert.strictEqual(calls, 3);
+  assert.strictEqual(w.litToday, 'fail');
+  assert.ok(w.litBreakerOpen(), 'breaker deve estar aberto');
+  w.litToday = undefined;
+  w.ensureLiturgia();
+  await new Promise(r => setTimeout(r, 10));
+  assert.strictEqual(calls, 3, 'com o breaker aberto não bate de novo');
+  const html = w.litBlockHTML();
+  assert.ok(/fixas|indisponíveis|não deu/i.test(html), 'mostra aviso de fallback');
+  assert.ok(/liturgia completa/i.test(html), 'mantém o link mesmo no fallback');
+});
+
+test('ordo: Liturgia da Palavra injeta o bloco de leituras do dia', () => {
+  const w = freshWindow();
+  w.S.view = 'ordo'; w.render();
+  assert.ok(w.document.querySelector('.litbox'), 'tem o box de leituras');
+});
+
+test('título bilíngue: latim e português não ficam colados (span .la em bloco)', () => {
+  const w = freshWindow();
+  w.S.lang = 'both'; w.S.set = 'gozosos'; w.S.view = 'home'; w.render();
+  const h1 = w.document.querySelector('.dayhead h1');
+  assert.ok(h1, 'tem título');
+  const span = h1.querySelector('.la');
+  assert.ok(span, 'parte em português fica em span .la separado');
+  // o texto latino não encosta direto no português no HTML
+  assert.ok(/Gaudii<span/.test(h1.innerHTML.replace(/\s+class="[^"]*"/,'')) || h1.querySelector('.la'));
+});

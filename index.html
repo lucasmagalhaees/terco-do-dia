@@ -167,6 +167,7 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .clklock{border:1px solid var(--line);background:var(--card);border-radius:8px;min-width:34px;min-height:30px;font-size:.85rem;line-height:1}
 .clklock.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .dayhead{display:flex;align-items:center;gap:14px;margin-top:2px}
+.dayhead h1 .la{display:block;font-family:var(--body);font-style:italic;font-weight:400;font-size:.52em;letter-spacing:0;line-height:1.2;color:var(--muted);margin-top:6px}
 .dayemblem{width:52px;height:52px;flex:0 0 auto}
 .dayemblem svg{width:100%;height:100%}
 .prayscroll{display:flex;flex-direction:column;justify-content:safe center}
@@ -248,6 +249,12 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .ordo .vr{margin:.45em 0;line-height:1.5}
 .ordo .vr b{display:inline-block;min-width:1.3em;color:var(--liturgy);font-family:var(--display);font-size:.8em;margin-right:.35em}
 .ordo .ordopt{color:var(--muted)}
+.litbox{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:color-mix(in srgb,var(--liturgy) 6%,var(--card));margin:8px 0 6px}
+.litday{font-family:var(--display);color:var(--liturgy);margin:0 0 6px;font-size:.98rem}
+.litrow{margin:.32em 0;line-height:1.45}
+.litrow b{color:var(--liturgy);font-family:var(--display);font-size:.82em;margin-right:.35em}
+.littit{color:var(--muted);font-size:.92em}
+.litlink{color:var(--accent);text-decoration:underline;white-space:nowrap}
 .toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(10px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:.9rem;opacity:0;transition:opacity .2s ease,transform .2s ease;z-index:60;pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .albprog i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 80%,#fff),var(--accent))}
@@ -495,7 +502,6 @@ var ORDO = [
    { note:'Varia a cada missa. O sacerdote reza a oração própria do dia; todos respondem "Amém".' }
  ]},
  { t:'Liturgia da Palavra', items:[
-   { note:'As leituras, o salmo e o Evangelho mudam a cada dia (próprio do dia).' },
    { h:'Primeira leitura' },
    { r:'L', pt:'Palavra do Senhor.', la:'Verbum Dómini.' },
    { r:'T', pt:'Graças a Deus.', la:'Deo grátias.' },
@@ -571,15 +577,67 @@ var ORDO = [
    { r:'T', pt:'Graças a Deus.', la:'Deo grátias.' }
  ]}
 ];
+/* ---- Liturgia da Palavra do dia: fetch com circuit breaker + fallback ----
+   A API roda no navegador do usuário. Se falhar (offline, host fora, CORS, timeout),
+   o breaker abre e a tela mostra só a parte fixa + link. Cacheia o dia no localStorage. */
+var LIT_API='https://liturgia.up.railway.app/v2/';
+var LIT_LINK='https://liturgia.cancaonova.com/pb/';
+var LIT_CACHE_KEY='terco-lit-dia';
+var litCB={ fails:0, openUntil:0 };          // breaker em memória
+var LIT_THRESHOLD=3, LIT_COOLDOWN=600000, LIT_TIMEOUT=6000;
+var litToday;                                 // undefined | 'loading' | 'fail' | objeto
+function litBreakerOpen(){ return Date.now() < (litCB.openUntil||0); }
+function litCacheGet(iso){ try{ var o=JSON.parse(localStorage.getItem(LIT_CACHE_KEY)||'{}'); return o.iso===iso?o.v:null; }catch(e){ return null; } }
+function litCacheSet(iso,v){ try{ localStorage.setItem(LIT_CACHE_KEY, JSON.stringify({iso:iso,v:v})); }catch(e){} }
+function litSlim(j){
+  function first(a){ return (a&&a.length)?a[0]:null; }
+  function slim(r){ return r?{ref:r.referencia||'', tit:r.titulo||'', refrao:r.refrao||''}:null; }
+  var L=j.leituras||{};
+  return { liturgia:j.liturgia||'', cor:j.cor||'',
+    primeira:slim(first(L.primeiraLeitura)), salmo:slim(first(L.salmo)),
+    segunda:slim(first(L.segundaLeitura)), evangelho:slim(first(L.evangelho)) };
+}
+function ensureLiturgia(){
+  var iso=dayISO(new Date());
+  var cached=litCacheGet(iso);
+  if(cached){ litToday=cached; return; }            // já temos o dia (serve offline)
+  if(litToday==='loading') return;
+  if(typeof fetch!=='function'){ litToday='fail'; return; }
+  if(litBreakerOpen() || (typeof navigator!=='undefined' && navigator.onLine===false)){ litToday='fail'; return; }
+  litToday='loading';
+  var now=new Date(), url=LIT_API+'?dia='+now.getDate()+'&mes='+pad2(now.getMonth()+1)+'&ano='+now.getFullYear();
+  var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
+  var to=setTimeout(function(){ if(ctrl) ctrl.abort(); }, LIT_TIMEOUT);
+  fetch(url, ctrl?{signal:ctrl.signal}:{})
+    .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(j){ var v=litSlim(j); litCacheSet(iso,v); litCB.fails=0; litCB.openUntil=0; litToday=v; if(S.view==='ordo') render(); })
+    .catch(function(){ litCB.fails++; if(litCB.fails>=LIT_THRESHOLD) litCB.openUntil=Date.now()+LIT_COOLDOWN; litToday='fail'; if(S.view==='ordo') render(); })
+    .finally(function(){ clearTimeout(to); });
+}
+function litBlockHTML(){
+  var link='<a class="litlink" href="'+LIT_LINK+'" target="_blank" rel="noopener">Ler a liturgia completa ↗</a>';
+  if(litToday && typeof litToday==='object'){
+    var r=litToday;
+    function row(lbl,o,sub){ if(!o||!o.ref) return ''; return '<p class="litrow"><b>'+lbl+'</b> '+esc(o.ref)+(sub&&o[sub]?' <span class="littit">'+esc(o[sub])+'</span>':'')+'</p>'; }
+    var rows=row('1ª leitura',r.primeira,'tit')+row('Salmo',r.salmo,'refrao')+row('2ª leitura',r.segunda,'tit')+row('Evangelho',r.evangelho,'tit');
+    if(!rows) return '<div class="litbox"><p class="note" style="margin:0;font-style:italic">Leituras indisponíveis para hoje. '+link+'</p></div>';
+    var head=r.liturgia?'<p class="litday">'+esc(r.liturgia)+(r.cor?' · '+esc(r.cor):'')+'</p>':'';
+    return '<div class="litbox">'+head+rows+'<p class="note" style="margin:8px 0 0;font-size:.8rem">Referências de hoje. '+link+'</p></div>';
+  }
+  if(litToday==='loading') return '<div class="litbox"><p class="note" style="margin:0">Buscando as leituras de hoje…</p></div>';
+  return '<div class="litbox"><p class="note" style="margin:0;font-style:italic">Não deu para buscar as leituras agora — as partes abaixo são fixas. '+link+'</p></div>';
+}
 function ordoTxt(it){
   if(S.lang==='la') return it.la||it.pt;
   if(S.lang==='pt') return it.pt;
   return (it.la && it.la!==it.pt) ? it.la+'<br><span class="ordopt">'+it.pt+'</span>' : it.pt;
 }
 function ordoView(){
+  if(litToday===undefined) ensureLiturgia();
   var body='';
   ORDO.forEach(function(sec){
     body+='<p class="ordosec">'+sec.t+'</p>';
+    if(sec.t==='Liturgia da Palavra') body+=litBlockHTML();
     sec.items.forEach(function(it){
       if(it.h){ body+='<p class="eyebrow label" style="margin:16px 0 4px">'+it.h+'</p>'; return; }
       if(it.note){ body+='<p class="note" style="font-style:italic;margin:6px 0">'+it.note+'</p>'; return; }
@@ -587,7 +645,7 @@ function ordoView(){
       body+='<p class="vr">'+(it.r?'<b>'+it.r+'</b> ':'')+ordoTxt(it)+'</p>';
     });
   });
-  app.innerHTML='<div class="top"><button class="exit" data-act="go-settings" aria-label="Voltar aos ajustes">✕</button><p class="eyebrow" style="flex:1;align-self:center">Ordinário da Missa</p></div>'+
+  app.innerHTML='<div class="top"><button class="exit" data-act="home" aria-label="Voltar ao início">✕</button><p class="eyebrow" style="flex:1;align-self:center">Ordinário da Missa</p></div>'+
     '<div class="scroll ordo">'+
     '<p class="note" style="margin:0 0 4px">Ordo Missae — as partes fixas da Missa, para acompanhar. As leituras e orações próprias mudam a cada dia.</p>'+
     '<p class="note" style="margin:0 0 12px;font-size:.82rem"><b>P</b> presidente · <b>T</b> todos · <b>D</b> diácono · <b>L</b> leitor</p>'+
@@ -665,14 +723,16 @@ var IC_MISSA='<svg viewBox="0 0 24 24"><path d="M7 4.2h10c0 4.3-2.2 6.8-5 6.8S7 
 var IC_SANTOS='<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.1"/><path d="M6 20c0-3.4 2.7-5.8 6-5.8s6 2.4 6 5.8"/><path d="M7.9 5.5a5.6 5.6 0 0 1 8.2 0"/></svg>';
 var IC_LEARN='<svg viewBox="0 0 24 24"><path d="M12 7.2C10.3 5.7 7.7 5.2 4.6 5.7v12c3.1-.5 5.7 0 7.4 1.5 1.7-1.5 4.3-2 7.4-1.5v-12C16.3 5.2 13.7 5.7 12 7.2Z"/><path d="M12 7.2V19"/></svg>';
 var IC_GEAR='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.4v2.3M12 18.3v2.3M4.4 7.6l2 1.15M17.6 15.25l2 1.15M4.4 16.4l2-1.15M17.6 8.75l2-1.15"/></svg>';
+var IC_MISSAL='<svg viewBox="0 0 24 24"><path d="M12 6.4C10.3 5.2 7.9 4.8 5 5.2v13c2.9-.4 5.3 0 7 1.2 1.7-1.2 4.1-1.6 7-1.2v-13c-2.9-.4-5.3 0-7 1.2Z"/><path d="M12 6.4V19.4M12 9.3v3M10.5 10.8h3"/></svg>';
 var NAVITEMS=[
   {v:'home',    act:'home',        lbl:'Terço',    aria:'Terço — início',              ic:IC_TERCO},
   {v:'album',   act:'album',       lbl:'Santos',   aria:'Álbum de santos',             ic:IC_SANTOS},
   {v:'calendar',act:'go-calendar', lbl:'Missas',   aria:'Missas e calendário',         ic:IC_MISSA},
+  {v:'ordo',    act:'go-ordo',     lbl:'Missal',   aria:'Ordinário da Missa',          ic:IC_MISSAL},
   {v:'learn',   act:'learn',       lbl:'Aprender', aria:'Aprender a rezar em latim',   ic:IC_LEARN},
   {v:'settings',act:'go-settings', lbl:'Ajustes',  aria:'Ajustes',                     ic:IC_GEAR}
 ];
-var NAVVIEWS={home:1,album:1,calendar:1,learn:1,settings:1};
+var NAVVIEWS={home:1,album:1,calendar:1,ordo:1,learn:1,settings:1};
 function navBar(){
   return '<nav class="navbar" aria-label="Navegação principal">'+NAVITEMS.map(function(it){
     var on=(S.view===it.v);
@@ -1495,8 +1555,7 @@ function settingsView(){
     '<button class="btn ghost" data-act="notif">'+notifLabel()+'</button></div>'+
     '<p class="note" style="margin-top:10px">O calendário avisa todo dia, mesmo com o app fechado. O aviso do app só toca com ele aberto.</p>'+
     '<p class="eyebrow label">Outras orações e devoções</p>'+
-    '<div class="stack"><button class="btn ghost" data-act="go-ordo">Ordinário da Missa (Ordo Missae)</button>'+
-    '<button class="btn ghost" data-act="go-devocoes">Outras devoções (Misericórdia, São Miguel, novena)</button>'+
+    '<div class="stack"><button class="btn ghost" data-act="go-devocoes">Outras devoções (Misericórdia, São Miguel, novena)</button>'+
     '<button class="btn ghost" data-act="angelus">Rezar o Angelus</button>'+
     '<button class="btn ghost" data-act="learn">Aprender a rezar em latim</button></div>'+
     '<p class="eyebrow label">Histórico</p>'+
@@ -1943,7 +2002,7 @@ app.addEventListener('click', function(e){
   var a=t.dataset.act;
   if(a==='go-calendar'){ S.calYM=null; S.view='calendar'; render(); return; }
   if(a==='go-settings'){ S.view='settings'; render(); return; }
-  if(a==='go-ordo'){ S.view='ordo'; render(); return; }
+  if(a==='go-ordo'){ S.view='ordo'; ensureLiturgia(); render(); return; }
   if(a==='go-devocoes'){ S.view='devocoes'; render(); return; }
   if(a==='go-historico'){ S.view='historico'; render(); return; }
   if(a==='tg-ladainha'){ S.finals.ladainha=!S.finals.ladainha; save(); settingsView(); return; }
