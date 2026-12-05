@@ -428,3 +428,50 @@ test('mistério: trocar o set pede scroll ao topo (RSCROLL)', () => {
   w.RSCROLL = 0; w.render();
   assert.strictEqual(w.RSCROLL, null, 'RSCROLL é consumido no render');
 });
+
+test('conquistas: semana completa dos 4 mistérios em 7 dias', () => {
+  const w = freshWindow();
+  const iso = d => w.dayISO(d);
+  const t = new Date();
+  const days = [0,1,2,3].map(n => { const d = new Date(t); d.setDate(t.getDate()-n); return iso(d); });
+  w.S.setDays = {}; w.S.setDays[days[0]]='gozosos'; w.S.setDays[days[1]]='luminosos'; w.S.setDays[days[2]]='dolorosos'; w.S.setDays[days[3]]='gloriosos';
+  assert.strictEqual(w.weekSets(), 4);
+  const ach = w.achievements().find(a => a.nome === 'Semana completa');
+  assert.ok(ach && ach.on, 'conquista semana completa destravada');
+});
+
+test('conquistas: rosário completo conta como semana completa (all)', () => {
+  const w = freshWindow();
+  w.S.setDays = {}; w.S.setDays[w.dayISO(new Date())] = 'all';
+  assert.strictEqual(w.weekSets(), 4);
+});
+
+test('conquistas: metas de missa (primeira, quatro, fiel por semanas)', () => {
+  const w = freshWindow();
+  w.S.missas = ['2026-11-01','2026-11-08','2026-11-15','2026-11-22'];
+  const ach = w.achievements();
+  assert.ok(ach.find(a => a.nome==='Primeira missa').on);
+  assert.ok(ach.find(a => a.nome==='Quatro missas').on);
+  assert.ok(ach.find(a => a.nome==='Fiel à missa').on, '4 semanas distintas');
+});
+
+test('recordCompletion registra o mistério do dia em setDays', () => {
+  const w = freshWindow();
+  w.S.mode='terco'; w.S.set='luminosos'; w.S.devo=null;
+  w.recordCompletion();
+  assert.strictEqual(w.S.setDays[w.dayISO(new Date())], 'luminosos');
+});
+
+test('ouvir leitura: litSpeakSection envia o texto do evangelho pra fala', () => {
+  const w = freshWindow();
+  w.litToday = { evangelho:{ ref:'Mt 1', tit:'t', texto:'No princípio era o Verbo 3 e o Verbo estava' } };
+  w.litSheet = true;
+  w.litSpeakSection('evangelho');
+  assert.ok(w.__spoken.some(t => /No princípio era o Verbo/.test(t)), 'falou o texto do evangelho');
+  assert.ok(!w.__spoken.some(t => /\d/.test(t)), 'tirou os números de versículo');
+  // sem texto, não fala
+  const n = w.__spoken.length;
+  w.litToday = { evangelho:{ ref:'Mt 1', tit:'t', texto:'' } };
+  w.litSpeakSection('evangelho');
+  assert.strictEqual(w.__spoken.length, n, 'não fala sem texto');
+});
