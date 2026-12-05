@@ -242,6 +242,12 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .novbar{height:9px;border-radius:5px;background:var(--line);overflow:hidden;margin:10px 0}
 .novbar i{display:block;height:100%;background:var(--liturgy)}
 .btn.ghost.on{border-color:var(--accent);color:var(--ink);background:color-mix(in srgb,var(--accent) 8%,transparent)}
+/* Ordinário da Missa */
+.ordosec{font-family:var(--display);font-size:1.18rem;color:var(--liturgy);margin:26px 0 2px;padding-top:16px;border-top:1px solid var(--line)}
+.ordosec:first-of-type{border-top:0;padding-top:4px;margin-top:2px}
+.ordo .vr{margin:.45em 0;line-height:1.5}
+.ordo .vr b{display:inline-block;min-width:1.3em;color:var(--liturgy);font-family:var(--display);font-size:.8em;margin-right:.35em}
+.ordo .ordopt{color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(10px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:.9rem;opacity:0;transition:opacity .2s ease,transform .2s ease;z-index:60;pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .albprog i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 80%,#fff),var(--accent))}
@@ -462,6 +468,133 @@ var SM_CHOIRS = [
   ['Anjos','Pela intercessão de São Miguel e do celeste coro dos Anjos, digne-se o Senhor conceder-nos a sua proteção nesta vida e nos conduzir depois à vida eterna. Amém.']
 ];
 var SM_PATERS = ['São Miguel','São Gabriel','São Rafael','Anjo da Guarda'];
+
+/* ---------- Ordinário da Missa (Ordo Missae) ----------
+   Partes fixas. r = quem fala (P presidente, T todos, D diácono, L leitor).
+   h = subtítulo, note = parte variável (muda a cada missa), prayer = oração do povo. */
+var ORDO = [
+ { t:'Ritos Iniciais', items:[
+   { h:'Sinal da Cruz' },
+   { r:'P', pt:'Em nome do Pai, e do Filho, e do Espírito Santo.', la:'In nómine Patris, et Fílii, et Spíritus Sancti.' },
+   { r:'T', pt:'Amém.', la:'Amen.' },
+   { h:'Saudação' },
+   { r:'P', pt:'A graça de Nosso Senhor Jesus Cristo, o amor do Pai e a comunhão do Espírito Santo estejam convosco.', la:'Grátia Dómini nostri Iesu Christi, et cáritas Dei, et communicátio Sancti Spíritus sit cum ómnibus vobis.' },
+   { r:'T', pt:'Bendito seja Deus que nos reuniu no amor de Cristo.', la:'Et cum spíritu tuo.' },
+   { h:'Ato Penitencial' },
+   { r:'P', pt:'Irmãos e irmãs, reconheçamos as nossas culpas para celebrarmos dignamente os santos mistérios.', la:'Fratres, agnoscámus peccáta nostra, ut apti simus ad sacra mystéria celebránda.' },
+   { r:'T', pt:'Confesso a Deus todo-poderoso e a vós, irmãos e irmãs, que pequei muitas vezes por pensamentos e palavras, atos e omissões, por minha culpa, minha tão grande culpa. E peço à Virgem Maria, aos anjos e santos, e a vós, irmãos e irmãs, que rogueis por mim a Deus, nosso Senhor.', la:'Confíteor Deo omnipoténti et vobis, fratres, quia peccávi nimis cogitatióne, verbo, ópere et omissióne: mea culpa, mea culpa, mea máxima culpa. Ideo precor beátam Maríam semper Vírginem, omnes Angelos et Sanctos, et vos, fratres, oráre pro me ad Dóminum Deum nostrum.' },
+   { r:'P', pt:'Deus todo-poderoso tenha compaixão de nós, perdoe os nossos pecados e nos conduza à vida eterna.', la:'Misereátur nostri omnípotens Deus et, dimíssis peccátis nostris, perdúcat nos ad vitam aetérnam.' },
+   { r:'T', pt:'Amém.', la:'Amen.' },
+   { h:'Senhor, tende piedade' },
+   { r:'', pt:'Senhor, tende piedade de nós.', la:'Kýrie, eléison.' },
+   { r:'', pt:'Cristo, tende piedade de nós.', la:'Christe, eléison.' },
+   { r:'', pt:'Senhor, tende piedade de nós.', la:'Kýrie, eléison.' },
+   { h:'Glória' },
+   { prayer:true, pt:'Glória a Deus nas alturas, e paz na terra aos homens por Ele amados. Senhor Deus, rei dos céus, Deus Pai todo-poderoso: nós vos louvamos, nós vos bendizemos, nós vos adoramos, nós vos glorificamos, nós vos damos graças por vossa imensa glória. Senhor Jesus Cristo, Filho Unigênito, Senhor Deus, Cordeiro de Deus, Filho de Deus Pai. Vós que tirais o pecado do mundo, tende piedade de nós. Vós que tirais o pecado do mundo, acolhei a nossa súplica. Vós que estais à direita do Pai, tende piedade de nós. Só vós sois o Santo, só vós, o Senhor, só vós, o Altíssimo, Jesus Cristo, com o Espírito Santo, na glória de Deus Pai. Amém.', la:'Glória in excélsis Deo et in terra pax homínibus bonae voluntátis. Laudámus te, benedícimus te, adorámus te, glorificámus te, grátias ágimus tibi propter magnam glóriam tuam, Dómine Deus, Rex caeléstis, Deus Pater omnípotens. Dómine Fili unigénite, Iesu Christe, Dómine Deus, Agnus Dei, Fílius Patris, qui tollis peccáta mundi, miserére nobis; qui tollis peccáta mundi, súscipe deprecatiónem nostram. Qui sedes ad déxteram Patris, miserére nobis. Quóniam tu solus Sanctus, tu solus Dóminus, tu solus Altíssimus, Iesu Christe, cum Sancto Spíritu: in glória Dei Patris. Amen.' },
+   { h:'Oração do dia (Coleta)' },
+   { note:'Varia a cada missa. O sacerdote reza a oração própria do dia; todos respondem "Amém".' }
+ ]},
+ { t:'Liturgia da Palavra', items:[
+   { note:'As leituras, o salmo e o Evangelho mudam a cada dia (próprio do dia).' },
+   { h:'Primeira leitura' },
+   { r:'L', pt:'Palavra do Senhor.', la:'Verbum Dómini.' },
+   { r:'T', pt:'Graças a Deus.', la:'Deo grátias.' },
+   { h:'Salmo responsorial' },
+   { note:'Todos repetem o refrão próprio do dia.' },
+   { h:'Segunda leitura (domingos e solenidades)' },
+   { r:'L', pt:'Palavra do Senhor.', la:'Verbum Dómini.' },
+   { r:'T', pt:'Graças a Deus.', la:'Deo grátias.' },
+   { h:'Aclamação ao Evangelho' },
+   { r:'T', pt:'Aleluia, aleluia, aleluia.', la:'Allelúia, allelúia, allelúia.' },
+   { h:'Evangelho' },
+   { r:'D', pt:'O Senhor esteja convosco.', la:'Dóminus vobíscum.' },
+   { r:'T', pt:'Ele está no meio de nós.', la:'Et cum spíritu tuo.' },
+   { r:'D', pt:'Proclamação do Evangelho de Jesus Cristo segundo N.', la:'Léctio sancti Evangélii secúndum N.' },
+   { r:'T', pt:'Glória a vós, Senhor.', la:'Glória tibi, Dómine.' },
+   { r:'D', pt:'Palavra da Salvação.', la:'Verbum Dómini.' },
+   { r:'T', pt:'Glória a vós, Senhor.', la:'Laus tibi, Christe.' },
+   { h:'Homilia' },
+   { note:'O sacerdote comenta a Palavra. (Em silêncio, todos escutam.)' },
+   { h:'Profissão de fé (Credo)' },
+   { prayer:true, pt:'Creio em um só Deus, Pai todo-poderoso, criador do céu e da terra, de todas as coisas visíveis e invisíveis. Creio em um só Senhor, Jesus Cristo, Filho Unigênito de Deus, nascido do Pai antes de todos os séculos: Deus de Deus, luz da luz, Deus verdadeiro de Deus verdadeiro; gerado, não criado, consubstancial ao Pai. Por ele todas as coisas foram feitas. E por nós, homens, e para nossa salvação, desceu dos céus. E se encarnou pelo Espírito Santo, no seio da Virgem Maria, e se fez homem. Também por nós foi crucificado sob Pôncio Pilatos; padeceu e foi sepultado. Ressuscitou ao terceiro dia, conforme as Escrituras; e subiu aos céus, onde está sentado à direita do Pai. E de novo há de vir, em sua glória, para julgar os vivos e os mortos; e o seu reino não terá fim. Creio no Espírito Santo, Senhor que dá a vida, e procede do Pai e do Filho; e com o Pai e o Filho é adorado e glorificado: ele que falou pelos profetas. Creio na Igreja, una, santa, católica e apostólica. Professo um só batismo para a remissão dos pecados. E espero a ressurreição dos mortos e a vida do mundo que há de vir. Amém.', la:'Credo in unum Deum, Patrem omnipoténtem, factórem caeli et terrae, visibílium ómnium et invisibílium. Et in unum Dóminum Iesum Christum, Fílium Dei unigénitum, et ex Patre natum ante ómnia saécula. Deum de Deo, lumen de lúmine, Deum verum de Deo vero, génitum, non factum, consubstantiálem Patri: per quem ómnia facta sunt. Qui propter nos hómines et propter nostram salútem descéndit de caelis. Et incarnátus est de Spíritu Sancto ex María Vírgine, et homo factus est. Crucifíxus étiam pro nobis sub Póntio Piláto; passus et sepúltus est, et resurréxit tértia die, secúndum Scriptúras, et ascéndit in caelum, sedet ad déxteram Patris. Et íterum ventúrus est cum glória, iudicáre vivos et mórtuos, cuius regni non erit finis. Et in Spíritum Sanctum, Dóminum et vivificántem, qui ex Patre Filióque procédit. Qui cum Patre et Fílio simul adorátur et conglorificátur: qui locútus est per prophétas. Et unam, sanctam, cathólicam et apostólicam Ecclésiam. Confíteor unum baptísma in remissiónem peccatórum. Et exspécto resurrectiónem mortuórum, et vitam ventúri saéculi. Amen.' },
+   { h:'Oração dos fiéis' },
+   { note:'Preces do dia. A cada intenção, todos respondem (ex.: "Senhor, escutai a nossa prece").' }
+ ]},
+ { t:'Liturgia Eucarística', items:[
+   { h:'Apresentação das oferendas' },
+   { r:'P', pt:'Bendito sejais, Senhor, Deus do universo, pelo pão que recebemos de vossa bondade, fruto da terra e do trabalho humano, que agora vos apresentamos e para nós se vai tornar pão da vida.', la:'Benedíctus es, Dómine, Deus univérsi, quia de tua largitáte accépimus panem, quem tibi offérimus, fructum terrae et óperis mánuum hóminum: ex quo nobis fiet panis vitae.' },
+   { r:'T', pt:'Bendito seja Deus para sempre.', la:'Benedíctus Deus in saécula.' },
+   { h:'Orai, irmãos' },
+   { r:'P', pt:'Orai, irmãos e irmãs, para que o nosso sacrifício seja aceito por Deus Pai todo-poderoso.', la:'Oráte, fratres, ut meum ac vestrum sacrifícium acceptábile fiat apud Deum Patrem omnipoténtem.' },
+   { r:'T', pt:'Receba o Senhor por tuas mãos este sacrifício, para glória do seu nome, para nosso bem e de toda a santa Igreja.', la:'Suscípiat Dóminus sacrifícium de mánibus tuis ad laudem et glóriam nóminis sui, ad utilitátem quoque nostram totiúsque Ecclésiae suae sanctae.' },
+   { h:'Prefácio' },
+   { r:'P', pt:'O Senhor esteja convosco.', la:'Dóminus vobíscum.' },
+   { r:'T', pt:'Ele está no meio de nós.', la:'Et cum spíritu tuo.' },
+   { r:'P', pt:'Corações ao alto.', la:'Sursum corda.' },
+   { r:'T', pt:'O nosso coração está em Deus.', la:'Habémus ad Dóminum.' },
+   { r:'P', pt:'Demos graças ao Senhor, nosso Deus.', la:'Grátias agámus Dómino Deo nostro.' },
+   { r:'T', pt:'É nosso dever e nossa salvação.', la:'Dignum et iustum est.' },
+   { note:'Segue o prefácio próprio do dia.' },
+   { h:'Santo' },
+   { prayer:true, pt:'Santo, Santo, Santo, Senhor, Deus do universo! O céu e a terra proclamam a vossa glória. Hosana nas alturas! Bendito o que vem em nome do Senhor! Hosana nas alturas!', la:'Sanctus, Sanctus, Sanctus Dóminus Deus Sábaoth. Pleni sunt caeli et terra glória tua. Hosánna in excélsis. Benedíctus qui venit in nómine Dómini. Hosánna in excélsis.' },
+   { h:'Oração Eucarística' },
+   { note:'O sacerdote reza a Oração Eucarística (II, III, IV, etc.).' },
+   { h:'Mistério da fé' },
+   { r:'P', pt:'Eis o mistério da fé!', la:'Mystérium fídei.' },
+   { r:'T', pt:'Anunciamos, Senhor, a vossa morte e proclamamos a vossa ressurreição. Vinde, Senhor Jesus!', la:'Mortem tuam annuntiámus, Dómine, et tuam resurrectiónem confitémur, donec vénias.' },
+   { h:'Doxologia final' },
+   { r:'P', pt:'Por Cristo, com Cristo, em Cristo, a vós, Deus Pai todo-poderoso, na unidade do Espírito Santo, toda a honra e toda a glória, agora e para sempre.', la:'Per ipsum, et cum ipso, et in ipso, est tibi Deo Patri omnipoténti, in unitáte Spíritus Sancti, omnis honor et glória per ómnia saécula saeculórum.' },
+   { r:'T', pt:'Amém.', la:'Amen.' }
+ ]},
+ { t:'Rito da Comunhão', items:[
+   { h:'Pai Nosso' },
+   { prayer:true, pt:'Pai nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal.', la:'Pater noster, qui es in caelis: sanctificétur nomen tuum; advéniat regnum tuum; fiat volúntas tua, sicut in caelo, et in terra. Panem nostrum cotidiánum da nobis hódie; et dimítte nobis débita nostra, sicut et nos dimíttimus debitóribus nostris; et ne nos indúcas in tentatiónem; sed líbera nos a malo.' },
+   { r:'P', pt:'Livrai-nos de todos os males, ó Pai, e dai-nos hoje a vossa paz. Ajudados pela vossa misericórdia, sejamos sempre livres do pecado e protegidos de todos os perigos, enquanto, vivendo a esperança, aguardamos a vinda do Cristo Salvador.', la:'Líbera nos, quaésumus, Dómine, ab ómnibus malis, da propítius pacem in diébus nostris, ut, ope misericórdiae tuae adiúti, et a peccáto simus semper líberi et ab omni perturbatióne secúri: exspectántes beátam spem et advéntum Salvatóris nostri Iesu Christi.' },
+   { r:'T', pt:'Vosso é o reino, o poder e a glória para sempre!', la:'Quia tuum est regnum, et potéstas, et glória in saécula.' },
+   { h:'Rito da paz' },
+   { r:'P', pt:'A paz do Senhor esteja sempre convosco.', la:'Pax Dómini sit semper vobíscum.' },
+   { r:'T', pt:'Ele está no meio de nós.', la:'Et cum spíritu tuo.' },
+   { h:'Cordeiro de Deus' },
+   { prayer:true, pt:'Cordeiro de Deus, que tirais o pecado do mundo, tende piedade de nós. Cordeiro de Deus, que tirais o pecado do mundo, tende piedade de nós. Cordeiro de Deus, que tirais o pecado do mundo, dai-nos a paz.', la:'Agnus Dei, qui tollis peccáta mundi, miserére nobis. Agnus Dei, qui tollis peccáta mundi, miserére nobis. Agnus Dei, qui tollis peccáta mundi, dona nobis pacem.' },
+   { h:'Comunhão' },
+   { r:'P', pt:'Felizes os convidados para a Ceia do Senhor. Eis o Cordeiro de Deus, que tira o pecado do mundo.', la:'Ecce Agnus Dei, ecce qui tollit peccáta mundi. Beáti qui ad cenam Agni vocáti sunt.' },
+   { r:'T', pt:'Senhor, eu não sou digno de que entreis em minha morada, mas dizei uma palavra e serei salvo.', la:'Dómine, non sum dignus ut intres sub tectum meum, sed tantum dic verbo et sanábitur ánima mea.' }
+ ]},
+ { t:'Ritos Finais', items:[
+   { h:'Bênção' },
+   { r:'P', pt:'O Senhor esteja convosco.', la:'Dóminus vobíscum.' },
+   { r:'T', pt:'Ele está no meio de nós.', la:'Et cum spíritu tuo.' },
+   { r:'P', pt:'Abençoe-vos Deus todo-poderoso, Pai e Filho e Espírito Santo.', la:'Benedícat vos omnípotens Deus, Pater, et Fílius, et Spíritus Sanctus.' },
+   { r:'T', pt:'Amém.', la:'Amen.' },
+   { h:'Despedida' },
+   { r:'D', pt:'Ide em paz, e o Senhor vos acompanhe.', la:'Ite, missa est.' },
+   { r:'T', pt:'Graças a Deus.', la:'Deo grátias.' }
+ ]}
+];
+function ordoTxt(it){
+  if(S.lang==='la') return it.la||it.pt;
+  if(S.lang==='pt') return it.pt;
+  return (it.la && it.la!==it.pt) ? it.la+'<br><span class="ordopt">'+it.pt+'</span>' : it.pt;
+}
+function ordoView(){
+  var body='';
+  ORDO.forEach(function(sec){
+    body+='<p class="ordosec">'+sec.t+'</p>';
+    sec.items.forEach(function(it){
+      if(it.h){ body+='<p class="eyebrow label" style="margin:16px 0 4px">'+it.h+'</p>'; return; }
+      if(it.note){ body+='<p class="note" style="font-style:italic;margin:6px 0">'+it.note+'</p>'; return; }
+      if(it.prayer){ body+='<p class="prayer" style="font-size:1.04rem">'+ordoTxt(it)+'</p>'; return; }
+      body+='<p class="vr">'+(it.r?'<b>'+it.r+'</b> ':'')+ordoTxt(it)+'</p>';
+    });
+  });
+  app.innerHTML='<div class="top"><button class="exit" data-act="go-settings" aria-label="Voltar aos ajustes">✕</button><p class="eyebrow" style="flex:1;align-self:center">Ordinário da Missa</p></div>'+
+    '<div class="scroll ordo">'+
+    '<p class="note" style="margin:0 0 4px">Ordo Missae — as partes fixas da Missa, para acompanhar. As leituras e orações próprias mudam a cada dia.</p>'+
+    '<p class="note" style="margin:0 0 12px;font-size:.82rem"><b>P</b> presidente · <b>T</b> todos · <b>D</b> diácono · <b>L</b> leitor</p>'+
+    body+'</div>';
+}
+
+
 
 /* Bios curtas e factuais de santos conhecidos (chave MM-DD). O que não estiver aqui
    cai num texto honesto e genérico. */
@@ -1362,7 +1495,8 @@ function settingsView(){
     '<button class="btn ghost" data-act="notif">'+notifLabel()+'</button></div>'+
     '<p class="note" style="margin-top:10px">O calendário avisa todo dia, mesmo com o app fechado. O aviso do app só toca com ele aberto.</p>'+
     '<p class="eyebrow label">Outras orações e devoções</p>'+
-    '<div class="stack"><button class="btn ghost" data-act="go-devocoes">Outras devoções (Misericórdia, São Miguel, novena)</button>'+
+    '<div class="stack"><button class="btn ghost" data-act="go-ordo">Ordinário da Missa (Ordo Missae)</button>'+
+    '<button class="btn ghost" data-act="go-devocoes">Outras devoções (Misericórdia, São Miguel, novena)</button>'+
     '<button class="btn ghost" data-act="angelus">Rezar o Angelus</button>'+
     '<button class="btn ghost" data-act="learn">Aprender a rezar em latim</button></div>'+
     '<p class="eyebrow label">Histórico</p>'+
@@ -1747,7 +1881,7 @@ function render(){
   applyTheme();
   applyAccent();
   document.documentElement.style.setProperty('--fs', S.fontScale||1);
-  if(S.view==='home') home(); else if(S.view==='pray'){ pray(); schedule(); } else if(S.view==='angelus') angelusView(); else if(S.view==='album') albumView(); else if(S.view==='learn') learnView(); else if(S.view==='calendar') calendarView(); else if(S.view==='settings') settingsView(); else if(S.view==='devocoes') devocoesView(); else if(S.view==='historico') historicoView(); else done();
+  if(S.view==='home') home(); else if(S.view==='pray'){ pray(); schedule(); } else if(S.view==='angelus') angelusView(); else if(S.view==='album') albumView(); else if(S.view==='learn') learnView(); else if(S.view==='calendar') calendarView(); else if(S.view==='settings') settingsView(); else if(S.view==='devocoes') devocoesView(); else if(S.view==='historico') historicoView(); else if(S.view==='ordo') ordoView(); else done();
   app.insertAdjacentHTML('afterbegin', clockBar());
   if(NAVVIEWS[S.view]) app.insertAdjacentHTML('beforeend', navBar());
   if(SHEET) renderSheet();
@@ -1809,6 +1943,7 @@ app.addEventListener('click', function(e){
   var a=t.dataset.act;
   if(a==='go-calendar'){ S.calYM=null; S.view='calendar'; render(); return; }
   if(a==='go-settings'){ S.view='settings'; render(); return; }
+  if(a==='go-ordo'){ S.view='ordo'; render(); return; }
   if(a==='go-devocoes'){ S.view='devocoes'; render(); return; }
   if(a==='go-historico'){ S.view='historico'; render(); return; }
   if(a==='tg-ladainha'){ S.finals.ladainha=!S.finals.ladainha; save(); settingsView(); return; }
