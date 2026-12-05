@@ -227,3 +227,12 @@ test('orações finais: ligar Ladainha e São Miguel adiciona ao terço', async 
   expect(ks).toContain('ladainha');
   expect(ks).toContain('saomiguel');
 });
+
+test('ordo missae: abre o Ordinário da Missa pelos Ajustes', async ({ page }) => {
+  await page.goto(url);
+  await page.getByRole('button', { name: 'Ajustes' }).click();
+  await page.getByRole('button', { name: /Ordinário da Missa/ }).click();
+  await expect(page.locator('.ordo')).toBeVisible();
+  await expect(page.locator('.ordosec')).toHaveCount(5);
+  await expect(page.locator('.ordo')).toContainText('Pai nosso, que estais nos céus');
+});

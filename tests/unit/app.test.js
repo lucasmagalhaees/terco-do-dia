@@ -310,3 +310,23 @@ test('detalhe do santo: abre folha com bio e fecha', () => {
   w.SHEET = null; w.renderSheet();
   assert.ok(!w.document.getElementById('saintSheet'));
 });
+
+test('ordo missae: tela tem as 5 partes e as orações fixas', () => {
+  const w = freshWindow();
+  w.S.view = 'ordo'; w.render();
+  const txt = w.document.querySelector('.ordo').textContent;
+  ['Ritos Iniciais','Liturgia da Palavra','Liturgia Eucarística','Rito da Comunhão','Ritos Finais']
+    .forEach(s => assert.ok(txt.includes(s), 'falta seção ' + s));
+  assert.ok(/Glória a Deus nas alturas/.test(txt));
+  assert.ok(/Santo, Santo, Santo/.test(txt));
+  assert.ok(/Cordeiro de Deus/.test(txt));
+  assert.strictEqual(w.document.querySelectorAll('.ordosec').length, 5);
+});
+
+test('ordo missae: idioma latim mostra o texto em latim', () => {
+  const w = freshWindow();
+  w.S.lang = 'la'; w.S.view = 'ordo'; w.render();
+  const txt = w.document.querySelector('.ordo').textContent;
+  assert.ok(/Sanctus, Sanctus, Sanctus/.test(txt));
+  assert.ok(/Kýrie, eléison/.test(txt));
+});
