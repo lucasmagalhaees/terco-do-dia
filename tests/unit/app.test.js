@@ -475,3 +475,28 @@ test('ouvir leitura: litSpeakSection envia o texto do evangelho pra fala', () =>
   w.litSpeakSection('evangelho');
   assert.strictEqual(w.__spoken.length, n, 'não fala sem texto');
 });
+
+test('tema de cor: tint fixo sobrepõe a cor do mistério', () => {
+  const w = freshWindow();
+  w.S.view='home'; w.S.tint='azul'; w.render();
+  const acc = w.document.documentElement.style.getPropertyValue('--accent').trim();
+  assert.strictEqual(acc, w.TINTS.azul);
+  // auto volta a seguir o mistério (não é a cor fixa)
+  w.S.tint='auto'; w.render();
+  assert.notStrictEqual(w.document.documentElement.style.getPropertyValue('--accent').trim(), w.TINTS.azul);
+});
+
+test('tema de cor: persiste e tem swatch marcado', () => {
+  const w = freshWindow();
+  w.S.tint='esmeralda'; w.save();
+  assert.strictEqual(JSON.parse(w.localStorage.getItem('terco-do-dia-v1')).tint, 'esmeralda');
+  w.S.view='settings'; w.render();
+  const sw = w.document.querySelector('.tintsw[data-tint="esmeralda"]');
+  assert.ok(sw && sw.getAttribute('aria-pressed')==='true');
+});
+
+test('terço virtual: gradientes das contas são definidos no SVG', () => {
+  const w = freshWindow();
+  w.buildRosary();
+  ['bgNorm','bgDone','bgCur'].forEach(id => assert.ok(w.ROSVG.querySelector('#'+id), 'tem gradiente '+id));
+});

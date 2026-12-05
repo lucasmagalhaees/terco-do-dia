@@ -366,9 +366,43 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .navitem[aria-current="page"] .nlbl{font-weight:600}
 .navitem:active{transform:scale(.93)}
 @media (prefers-reduced-motion: reduce){ .navitem{transition:none} }
+/* Tela de abertura */
+#splash{position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--bg);background-image:linear-gradient(180deg,color-mix(in srgb,var(--liturgy) 10%,transparent),transparent 320px);transition:opacity .55s ease}
+#splash.gone{opacity:0;pointer-events:none}
+.sp-cross{width:72px;height:90px;color:var(--accent);animation:spIn .9s cubic-bezier(.2,1.2,.4,1) both}
+.sp-cross circle{animation:spRing 1.1s ease-out both}
+.sp-title{margin:0;font-family:var(--display);font-size:1.5rem;letter-spacing:.12em;color:var(--ink);opacity:0;animation:spFade .7s .35s ease both}
+@keyframes spIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+@keyframes spRing{from{opacity:0;transform:rotate(-30deg);transform-origin:center}to{opacity:1;transform:none}}
+@keyframes spFade{to{opacity:1}}
+@media (prefers-reduced-motion: reduce){ .sp-cross,.sp-cross circle,.sp-title{animation:none} .sp-title{opacity:1} }
+/* Contas do terço com profundidade (gradientes) */
+#bgNorm .s0{stop-color:color-mix(in srgb,#fff 42%,var(--card))}
+#bgNorm .s1{stop-color:color-mix(in srgb,var(--muted) 16%,var(--card))}
+#bgDone .s0{stop-color:color-mix(in srgb,var(--accent) 42%,#fff)}
+#bgDone .s1{stop-color:var(--accent)}
+#bgCur .s0{stop-color:color-mix(in srgb,var(--accent) 22%,#fff)}
+#bgCur .s1{stop-color:var(--accent)}
+.ros .bd{fill:url(#bgNorm)}
+.ros .done .bd{fill:url(#bgDone);stroke:var(--accent)}
+.ros .cur .bd{fill:url(#bgCur);stroke:var(--ink);filter:drop-shadow(0 0 3px color-mix(in srgb,var(--accent) 55%,transparent))}
+.ros .done .bd{filter:drop-shadow(0 0 1.5px color-mix(in srgb,var(--accent) 40%,transparent))}
+/* Temas de cor (swatches) */
+.tints{display:flex;flex-wrap:wrap;gap:10px}
+.tintsw{width:40px;height:40px;border-radius:50%;border:2px solid var(--line);position:relative;background:var(--sw,var(--accent));cursor:pointer}
+.tintsw.auto{background:conic-gradient(#8c2a3a,#a9791a,#1f7a52,#2f5d9e,#6b3fa0,#8c2a3a)}
+.tintsw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+.tintsw .tck{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;text-shadow:0 1px 2px rgba(0,0,0,.4)}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true">
+  <svg class="sp-cross" viewBox="0 0 64 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="32" cy="30" r="25" stroke-width="2" stroke-dasharray="2 4"/>
+    <path d="M32 14v42M20 28h24"/>
+  </svg>
+  <p class="sp-title">Terço do Dia</p>
+</div>
 <div id="app"></div>
 <script>
 /* ---------- Conteúdo ---------- */
@@ -819,7 +853,7 @@ var KEY = 'terco-do-dia-v1';
 var now = new Date();
 var todayKey = now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
 var todaySet = BY_DAY[now.getDay()];
-var S = { lang:'pt', set:todaySet, view:'home', i:0, c:0, day:todayKey, started:false, auto:false, notif:false, voice:'m', say:false, vrate:1, theme:'auto', remTime:'20:10', timeLock:true, pace:1.2, log:[], setsDone:{}, rosDone:false, santos:{}, mode:'terco', learnSet:'ave', li:0, missas:[], calYM:null, nudgeHid:null, fontScale:1, intentions:{}, finals:{ladainha:false, miguel:false}, family:false, devo:null, novena:null, setDays:{}, haptic:true };
+var S = { lang:'pt', set:todaySet, view:'home', i:0, c:0, day:todayKey, started:false, auto:false, notif:false, voice:'m', say:false, vrate:1, theme:'auto', remTime:'20:10', timeLock:true, pace:1.2, log:[], setsDone:{}, rosDone:false, santos:{}, mode:'terco', learnSet:'ave', li:0, missas:[], calYM:null, nudgeHid:null, fontScale:1, intentions:{}, finals:{ladainha:false, miguel:false}, family:false, devo:null, novena:null, setDays:{}, haptic:true, tint:'auto' };
 
 function load(){
   try{
@@ -841,6 +875,7 @@ function load(){
     if(o.setsDone) S.setsDone = o.setsDone;
     if(o.setDays) S.setDays = o.setDays;
     if(typeof o.haptic==='boolean') S.haptic = o.haptic;
+    if(o.tint) S.tint = o.tint;
     if(o.rosDone) S.rosDone = o.rosDone;
     if(o.santos) S.santos = o.santos;
     if(o.mode) S.mode = o.mode;
@@ -855,7 +890,7 @@ function load(){
   }catch(e){}
 }
 function save(){
-  try{ localStorage.setItem(KEY, JSON.stringify({lang:S.lang,theme:S.theme,notif:S.notif,voice:S.voice,say:S.say,vrate:S.vrate,remTime:S.remTime,timeLock:S.timeLock,pace:S.pace,log:S.log,missas:S.missas,nudgeHid:S.nudgeHid,setsDone:S.setsDone,rosDone:S.rosDone,santos:S.santos,mode:S.mode,set:S.set,i:S.i,c:S.c,day:S.day,started:S.started,fontScale:S.fontScale,intentions:S.intentions,finals:S.finals,family:S.family,novena:S.novena,setDays:S.setDays,haptic:S.haptic})); }catch(e){}
+  try{ localStorage.setItem(KEY, JSON.stringify({lang:S.lang,theme:S.theme,notif:S.notif,voice:S.voice,say:S.say,vrate:S.vrate,remTime:S.remTime,timeLock:S.timeLock,pace:S.pace,log:S.log,missas:S.missas,nudgeHid:S.nudgeHid,setsDone:S.setsDone,rosDone:S.rosDone,santos:S.santos,mode:S.mode,set:S.set,i:S.i,c:S.c,day:S.day,started:S.started,fontScale:S.fontScale,intentions:S.intentions,finals:S.finals,family:S.family,novena:S.novena,setDays:S.setDays,haptic:S.haptic,tint:S.tint})); }catch(e){}
 }
 
 var ROSARIO=['gozosos','luminosos','dolorosos','gloriosos'];
@@ -1107,10 +1142,22 @@ function themeSeg(){
     return '<button data-theme-opt="'+x[0]+'" aria-pressed="'+(S.theme===x[0])+'">'+x[1]+'</button>';
   }).join('')+'</div>';
 }
+var TINTS={ bordo:'#8c2a3a', dourado:'#a9791a', esmeralda:'#1f7a52', azul:'#2f5d9e', violeta:'#6b3fa0', ardosia:'#3f5366' };
+var TINT_NOMES={ auto:'Litúrgico', bordo:'Bordô', dourado:'Dourado', esmeralda:'Esmeralda', azul:'Azul real', violeta:'Violeta', ardosia:'Ardósia' };
 function applyAccent(){
-  var st=STEPS&&STEPS[S.i], c=(S.view==='pray'&&st&&st.myst&&st.myst.color)||SETS[currentSetKey()].acc, r=document.documentElement.style;
+  var st=STEPS&&STEPS[S.i];
+  var c=(S.tint && S.tint!=='auto' && TINTS[S.tint]) ? TINTS[S.tint]
+       : ((S.view==='pray'&&st&&st.myst&&st.myst.color)||SETS[currentSetKey()].acc);
+  var r=document.documentElement.style;
   r.setProperty('--accent', c); r.setProperty('--on-accent', onColor(c));
   r.setProperty('--liturgy', litInfo(now).color);
+}
+function tintSeg(){
+  var opts=['auto'].concat(Object.keys(TINTS));
+  return '<div class="tints" role="group" aria-label="Tema de cor">'+opts.map(function(k){
+    var on=(S.tint||'auto')===k, sw=k==='auto'?'':(' style="--sw:'+TINTS[k]+'"'), cls='tintsw'+(k==='auto'?' auto':'');
+    return '<button class="'+cls+'" data-tint="'+k+'"'+sw+' aria-pressed="'+on+'" aria-label="'+TINT_NOMES[k]+'" title="'+TINT_NOMES[k]+'">'+(on?'<span class="tck">✓</span>':'')+'</button>';
+  }).join('')+'</div>';
 }
 function litBar(){ var l=litInfo(now); return '<div class="litbar"><span class="litdot" style="background:'+l.color+'"></span>'+l.label+'</div>'; }
 
@@ -1609,6 +1656,8 @@ function settingsView(){
     '<p class="eyebrow label">Idioma</p>'+langSeg()+
     '<p class="eyebrow label">Tamanho do texto</p>'+fontSeg()+
     '<p class="eyebrow label">Tema</p>'+themeSeg()+
+    '<p class="eyebrow label">Cor do app</p>'+tintSeg()+
+    '<p class="note" style="margin:6px 0 0;font-size:.85rem">"Litúrgico" segue a cor de cada mistério/tempo. As outras fixam um tom.</p>'+
     '<p class="note" style="margin:8px 0 0;font-size:.85rem">Velocidade da voz e ritmo do automático ficam no botão "Ajustar velocidades", durante a reza.</p>'+
     '<p class="eyebrow label">Orações finais (depois do terço)</p>'+
     '<div class="stack">'+
@@ -1748,6 +1797,11 @@ function buildRosary(){
   ROS.className='ros'; ROS.dataset.act='ros';
   ROS.setAttribute('aria-label','Terço virtual. Toque para ver inteiro ou de perto.');
   ROSVG=svgEl('svg',{viewBox:'0 0 300 370','aria-hidden':'true'}); ROS.appendChild(ROSVG);
+  var defs=svgEl('defs',{},ROSVG);
+  ['bgNorm','bgDone','bgCur'].forEach(function(gid){
+    var rg=svgEl('radialGradient',{id:gid,cx:'0.35',cy:'0.3',r:'0.75'},defs);
+    svgEl('stop',{'class':'s0',offset:'0'},rg); svgEl('stop',{'class':'s1',offset:'1'},rg);
+  });
   svgEl('circle',{'class':'string',cx:CX,cy:CY,r:CR},ROSVG);
   svgEl('line',{'class':'string',x1:150,y1:225,x2:150,y2:326},ROSVG);
   var d,j,s,q;
@@ -2091,6 +2145,7 @@ app.addEventListener('click', function(e){
   if(a==='tg-miguel'){ S.finals.miguel=!S.finals.miguel; save(); settingsView(); return; }
   if(a==='tg-family'){ S.family=!S.family; save(); settingsView(); return; }
   if(a==='tg-haptic'){ S.haptic=!S.haptic; save(); if(S.haptic && navigator.vibrate){ try{ navigator.vibrate(12); }catch(e){} } settingsView(); return; }
+  if(t.dataset.tint){ S.tint=t.dataset.tint; save(); render(); return; }
   if(a==='share-hoje'){ shareProgress(); return; }
   if(a==='share-santo'){ shareSanto(); return; }
   if(a==='saint'){ SHEET=t.dataset.k; renderSheet(); return; }
@@ -2222,6 +2277,11 @@ load();
 STEPS=build(S.set);
 if(S.i>=STEPS.length) S.i=0;
 render();
+(function(){
+  var sp=document.getElementById('splash'); if(!sp) return;
+  if(RM){ sp.remove(); return; }
+  setTimeout(function(){ sp.classList.add('gone'); setTimeout(function(){ if(sp&&sp.parentNode) sp.remove(); }, 600); }, 850);
+})();
 </script>
 </body>
 </html>
