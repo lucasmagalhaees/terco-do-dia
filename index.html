@@ -39,7 +39,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 #app{height:100vh;height:100svh;display:flex;flex-direction:column;max-width:640px;margin:0 auto;
   padding:max(env(safe-area-inset-top),14px) max(env(safe-area-inset-right),18px) max(env(safe-area-inset-bottom),14px) max(env(safe-area-inset-left),18px)}
-.scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:8px 0 18px}
+.scroll{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;overflow-anchor:none;padding:8px 0 18px}
 .eyebrow{font-family:var(--display);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0}
 h1,h2{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance;letter-spacing:.02em}
 h1{font-size:clamp(1.9rem,8vw,2.6rem);line-height:1.12}
@@ -588,12 +588,13 @@ var ORDO = [
 var LIT_API='https://liturgia.up.railway.app/v2/';
 var LIT_LINK='https://liturgia.cancaonova.com/pb/';
 var LIT_CACHE_KEY='terco-lit-dia';
+var LIT_CACHE_VER=2;                          // bump invalida cache de formato antigo (sem texto)
 var litCB={ fails:0, openUntil:0 };          // breaker em memória
 var LIT_THRESHOLD=3, LIT_COOLDOWN=600000, LIT_TIMEOUT=6000;
 var litToday;                                 // undefined | 'loading' | 'fail' | objeto
 function litBreakerOpen(){ return Date.now() < (litCB.openUntil||0); }
-function litCacheGet(iso){ try{ var o=JSON.parse(localStorage.getItem(LIT_CACHE_KEY)||'{}'); return o.iso===iso?o.v:null; }catch(e){ return null; } }
-function litCacheSet(iso,v){ try{ localStorage.setItem(LIT_CACHE_KEY, JSON.stringify({iso:iso,v:v})); }catch(e){} }
+function litCacheGet(iso){ try{ var o=JSON.parse(localStorage.getItem(LIT_CACHE_KEY)||'{}'); return (o.iso===iso && o.ver===LIT_CACHE_VER)?o.v:null; }catch(e){ return null; } }
+function litCacheSet(iso,v){ try{ localStorage.setItem(LIT_CACHE_KEY, JSON.stringify({iso:iso,ver:LIT_CACHE_VER,v:v})); }catch(e){} }
 function litSlim(j){
   function first(a){ return (a&&a.length)?a[0]:null; }
   function slim(r){ return r?{ref:r.referencia||'', tit:r.titulo||'', refrao:r.refrao||'', texto:r.texto||''}:null; }
@@ -1960,7 +1961,7 @@ function clockBar(){
   return '<div class="clock"><span class="ctlabel">Terço às</span>'+timeSelect()+
     '<button class="clklock" data-act="clocklock" aria-label="Travar horário do terço">🔓</button></div>';
 }
-var RVIEW=null;
+var RVIEW=null, RSCROLL=null;
 function render(){
   var _sc0=app.querySelector('.scroll'), _top=_sc0?_sc0.scrollTop:0, _fromHome=(RVIEW==='home');
   clearTimeout(autoTimer);
@@ -1980,7 +1981,9 @@ function render(){
   if(litSheet) renderLitSheet();
   if(S.view!==RVIEW){ app.classList.remove('vin'); void app.offsetWidth; app.classList.add('vin'); }
   RVIEW=S.view;
-  if(_fromHome && S.view==='home' && _top){ var _sc=app.querySelector('.scroll'); if(_sc) _sc.scrollTop=_top; }
+  var _target = (RSCROLL!=null) ? RSCROLL : ((_fromHome && S.view==='home') ? _top : null);
+  RSCROLL=null;
+  if(_target!=null){ var _sc=app.querySelector('.scroll'); if(_sc){ _sc.scrollTop=_target; requestAnimationFrame(function(){ var s=app.querySelector('.scroll'); if(s) s.scrollTop=_target; }); } }
 }
 
 /* ---------- Ações ---------- */
@@ -2031,7 +2034,7 @@ app.addEventListener('click', function(e){
   }
   if(t.dataset.set){
     if(S.started && t.dataset.set!==S.set){ S.started=false; S.i=0; S.c=0; }
-    S.set=t.dataset.set; STEPS=build(); save(); render(); return;
+    S.set=t.dataset.set; STEPS=build(); save(); RSCROLL=0; render(); return;
   }
   if(t.dataset.day){ (CALMARK==='missa'?toggleMissa:toggleTerco)(t.dataset.day); save(); calendarView(); return; }
   if(t.dataset.cal){ var b=S.calYM?new Date(S.calYM+'-01T00:00:00'):new Date(); b.setDate(1); b.setMonth(b.getMonth()+(+t.dataset.cal)); S.calYM=b.getFullYear()+'-'+pad2(b.getMonth()+1); calendarView(); return; }

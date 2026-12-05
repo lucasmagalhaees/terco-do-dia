@@ -405,3 +405,26 @@ test('ordo: Credo é o curto (Apostólico), não o Niceno', () => {
   assert.ok(!/consubstancial ao Pai/.test(txt), 'não traz o Niceno');
   assert.ok(/Credo dos Apóstolos/.test(txt), 'rótulo indica o curto');
 });
+
+test('cache de liturgia: versão antiga (sem ver) é ignorada e rebusca', async () => {
+  const w = freshWindow();
+  // simula cache do #53 (sem campo ver, sem texto) — formato antigo
+  const iso = w.dayISO(new Date());
+  w.localStorage.setItem('terco-lit-dia', JSON.stringify({ iso, v: { liturgia:'X', primeira:{ref:'Is 1',tit:'t'}, salmo:null, segunda:null, evangelho:null } }));
+  let calls = 0;
+  w.fetch = () => { calls++; return Promise.resolve({ ok:true, json:()=>Promise.resolve({
+    liturgia:'Hoje', leituras:{ primeiraLeitura:[{referencia:'Is 2',titulo:'t',texto:'texto novo'}], salmo:[], segundaLeitura:[], evangelho:[] } }) }); };
+  w.ensureLiturgia();
+  await new Promise(r => setTimeout(r, 10));
+  assert.strictEqual(calls, 1, 'ignora cache sem versão e rebusca');
+  assert.ok(w.litHasTexto(), 'agora tem texto para o modal');
+});
+
+test('mistério: trocar o set pede scroll ao topo (RSCROLL)', () => {
+  const w = freshWindow();
+  w.S.view='home'; w.render();
+  // simula o handler do chip
+  w.S.set = w.S.set==='gozosos' ? 'dolorosos' : 'gozosos';
+  w.RSCROLL = 0; w.render();
+  assert.strictEqual(w.RSCROLL, null, 'RSCROLL é consumido no render');
+});
