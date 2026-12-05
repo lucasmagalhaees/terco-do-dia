@@ -1036,8 +1036,9 @@ function saintBio(k){ return SAINT_BIOS[k] || ('Santo celebrado em '+k.slice(3,5
 /* Foto + história do santo via Wikipédia, com cache (localStorage) e circuit breaker.
    Mesma estratégia da liturgia: 3 falhas abrem o breaker por 10 min; timeout 6s;
    offline/erro/CORS cai no texto curado (saintBio). */
-var SAINT_API='https://pt.wikipedia.org/api/rest_v1/page/summary/';
-var SAINT_CACHE_KEY='terco-saint', SAINT_CVER=1, SAINT_THRESHOLD=3, SAINT_COOLDOWN=600000, SAINT_TIMEOUT=6000;
+/* Busca pelo nome (acha o melhor artigo mesmo com "São/Santa" no nome), uma chamada, com CORS. */
+var SAINT_API='https://pt.wikipedia.org/w/api.php?action=query&format=json&origin=*&redirects=1&generator=search&gsrlimit=1&prop=extracts%7Cpageimages&exintro=1&explaintext=1&exsentences=5&piprop=thumbnail&pithumbsize=400&gsrsearch=';
+var SAINT_CACHE_KEY='terco-saint', SAINT_CVER=2, SAINT_THRESHOLD=3, SAINT_COOLDOWN=600000, SAINT_TIMEOUT=6000;
 var saintCB={fails:0,openUntil:0}, saintData={};
 function saintBreakerOpen(){ return Date.now() < (saintCB.openUntil||0); }
 function saintCacheGet(k){ try{ var o=JSON.parse(localStorage.getItem(SAINT_CACHE_KEY)||'{}'); return (o.ver===SAINT_CVER && o.m && o.m[k])?o.m[k]:null; }catch(e){ return null; } }
@@ -1049,14 +1050,18 @@ function ensureSaint(k){
   if(saintBreakerOpen() || (typeof navigator!=='undefined' && navigator.onLine===false)){ saintData[k]='fail'; return; }
   var nome=SANTOS[k]; if(!nome){ saintData[k]='fail'; return; }
   saintData[k]='loading';
-  var url=SAINT_API+encodeURIComponent(nome.replace(/\s+/g,'_'));
+  var url=SAINT_API+encodeURIComponent(nome);
   var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
   var to=setTimeout(function(){ if(ctrl) ctrl.abort(); }, SAINT_TIMEOUT);
   fetch(url, ctrl?{signal:ctrl.signal}:{})
     .then(function(r){ if(!r.ok) throw 0; return r.json(); })
     .then(function(j){
-      if(!j || j.type==='disambiguation' || !j.extract) throw 0;
-      var v={ extract:j.extract, img:(j.thumbnail&&j.thumbnail.source)||'', url:(j.content_urls&&j.content_urls.desktop&&j.content_urls.desktop.page)||'' };
+      var pages=j && j.query && j.query.pages;
+      if(!pages) throw 0;
+      var ids=Object.keys(pages); if(!ids.length) throw 0;
+      var p=pages[ids[0]];
+      if(!p || !p.extract) throw 0;
+      var v={ extract:p.extract, img:(p.thumbnail&&p.thumbnail.source)||'', url:'https://pt.wikipedia.org/?curid='+p.pageid };
       saintCacheSet(k,v); saintCB.fails=0; saintCB.openUntil=0; saintData[k]=v;
       if(SHEET===k) renderSheet();
     })

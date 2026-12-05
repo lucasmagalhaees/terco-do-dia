@@ -515,7 +515,7 @@ test('santo API: sucesso mostra foto + extrato e cacheia', async () => {
   const k = Object.keys(w.SANTOS)[0];
   let calls=0;
   w.fetch = () => { calls++; return Promise.resolve({ ok:true, json:()=>Promise.resolve({
-    extract:'Foi um bispo e mártir.', thumbnail:{source:'https://x/img.jpg'}, content_urls:{desktop:{page:'https://pt.wikipedia.org/wiki/x'}} }) }); };
+    query:{ pages:{ '42':{ pageid:42, extract:'Foi um bispo e mártir.', thumbnail:{source:'https://x/img.jpg'} } } } }) }); };
   w.SHEET=k; w.ensureSaint(k);
   await new Promise(r=>setTimeout(r,10));
   assert.strictEqual(typeof w.saintData[k],'object');
