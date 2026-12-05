@@ -255,6 +255,11 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .litrow b{color:var(--liturgy);font-family:var(--display);font-size:.82em;margin-right:.35em}
 .littit{color:var(--muted);font-size:.92em}
 .litlink{color:var(--accent);text-decoration:underline;white-space:nowrap}
+.litsec{margin:0 0 16px}
+.litseclbl{font-family:var(--display);color:var(--liturgy);font-size:.92rem;margin:0 0 2px}
+.littit2{color:var(--muted);font-size:.85rem;font-style:italic;margin:0 0 6px}
+.litref2{color:var(--accent);font-style:italic;margin:0 0 6px}
+.littexto{margin:0;line-height:1.6}
 .toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(10px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:.9rem;opacity:0;transition:opacity .2s ease,transform .2s ease;z-index:60;pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .albprog i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 80%,#fff),var(--accent))}
@@ -521,8 +526,8 @@ var ORDO = [
    { r:'T', pt:'Glória a vós, Senhor.', la:'Laus tibi, Christe.' },
    { h:'Homilia' },
    { note:'O sacerdote comenta a Palavra. (Em silêncio, todos escutam.)' },
-   { h:'Profissão de fé (Credo)' },
-   { prayer:true, pt:'Creio em um só Deus, Pai todo-poderoso, criador do céu e da terra, de todas as coisas visíveis e invisíveis. Creio em um só Senhor, Jesus Cristo, Filho Unigênito de Deus, nascido do Pai antes de todos os séculos: Deus de Deus, luz da luz, Deus verdadeiro de Deus verdadeiro; gerado, não criado, consubstancial ao Pai. Por ele todas as coisas foram feitas. E por nós, homens, e para nossa salvação, desceu dos céus. E se encarnou pelo Espírito Santo, no seio da Virgem Maria, e se fez homem. Também por nós foi crucificado sob Pôncio Pilatos; padeceu e foi sepultado. Ressuscitou ao terceiro dia, conforme as Escrituras; e subiu aos céus, onde está sentado à direita do Pai. E de novo há de vir, em sua glória, para julgar os vivos e os mortos; e o seu reino não terá fim. Creio no Espírito Santo, Senhor que dá a vida, e procede do Pai e do Filho; e com o Pai e o Filho é adorado e glorificado: ele que falou pelos profetas. Creio na Igreja, una, santa, católica e apostólica. Professo um só batismo para a remissão dos pecados. E espero a ressurreição dos mortos e a vida do mundo que há de vir. Amém.', la:'Credo in unum Deum, Patrem omnipoténtem, factórem caeli et terrae, visibílium ómnium et invisibílium. Et in unum Dóminum Iesum Christum, Fílium Dei unigénitum, et ex Patre natum ante ómnia saécula. Deum de Deo, lumen de lúmine, Deum verum de Deo vero, génitum, non factum, consubstantiálem Patri: per quem ómnia facta sunt. Qui propter nos hómines et propter nostram salútem descéndit de caelis. Et incarnátus est de Spíritu Sancto ex María Vírgine, et homo factus est. Crucifíxus étiam pro nobis sub Póntio Piláto; passus et sepúltus est, et resurréxit tértia die, secúndum Scriptúras, et ascéndit in caelum, sedet ad déxteram Patris. Et íterum ventúrus est cum glória, iudicáre vivos et mórtuos, cuius regni non erit finis. Et in Spíritum Sanctum, Dóminum et vivificántem, qui ex Patre Filióque procédit. Qui cum Patre et Fílio simul adorátur et conglorificátur: qui locútus est per prophétas. Et unam, sanctam, cathólicam et apostólicam Ecclésiam. Confíteor unum baptísma in remissiónem peccatórum. Et exspécto resurrectiónem mortuórum, et vitam ventúri saéculi. Amen.' },
+   { h:'Profissão de fé (Credo dos Apóstolos)' },
+   { prayer:true, pt:'Creio em Deus Pai todo-poderoso, criador do céu e da terra; e em Jesus Cristo, seu único Filho, nosso Senhor, que foi concebido pelo poder do Espírito Santo, nasceu da Virgem Maria, padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado; desceu à mansão dos mortos; ressuscitou ao terceiro dia; subiu aos céus, está sentado à direita de Deus Pai todo-poderoso, donde há de vir a julgar os vivos e os mortos. Creio no Espírito Santo, na santa Igreja Católica, na comunhão dos santos, na remissão dos pecados, na ressurreição da carne, na vida eterna. Amém.', la:'Credo in Deum Patrem omnipotentem, Creatorem cæli et terræ. Et in Iesum Christum, Filium eius unicum, Dominum nostrum, qui conceptus est de Spiritu Sancto, natus ex Maria Virgine, passus sub Pontio Pilato, crucifixus, mortuus, et sepultus, descendit ad inferos; tertia die resurrexit a mortuis; ascendit ad cælos, sedet ad dexteram Dei Patris omnipotentis; inde venturus est iudicare vivos et mortuos. Credo in Spiritum Sanctum, sanctam Ecclesiam catholicam, sanctorum communionem, remissionem peccatorum, carnis resurrectionem, vitam æternam. Amen.' },
    { h:'Oração dos fiéis' },
    { note:'Preces do dia. A cada intenção, todos respondem (ex.: "Senhor, escutai a nossa prece").' }
  ]},
@@ -591,7 +596,7 @@ function litCacheGet(iso){ try{ var o=JSON.parse(localStorage.getItem(LIT_CACHE_
 function litCacheSet(iso,v){ try{ localStorage.setItem(LIT_CACHE_KEY, JSON.stringify({iso:iso,v:v})); }catch(e){} }
 function litSlim(j){
   function first(a){ return (a&&a.length)?a[0]:null; }
-  function slim(r){ return r?{ref:r.referencia||'', tit:r.titulo||'', refrao:r.refrao||''}:null; }
+  function slim(r){ return r?{ref:r.referencia||'', tit:r.titulo||'', refrao:r.refrao||'', texto:r.texto||''}:null; }
   var L=j.leituras||{};
   return { liturgia:j.liturgia||'', cor:j.cor||'',
     primeira:slim(first(L.primeiraLeitura)), salmo:slim(first(L.salmo)),
@@ -614,18 +619,46 @@ function ensureLiturgia(){
     .catch(function(){ litCB.fails++; if(litCB.fails>=LIT_THRESHOLD) litCB.openUntil=Date.now()+LIT_COOLDOWN; litToday='fail'; if(S.view==='ordo') render(); })
     .finally(function(){ clearTimeout(to); });
 }
+function litHasTexto(){
+  var r=litToday; if(!r||typeof r!=='object') return false;
+  return ['primeira','salmo','segunda','evangelho'].some(function(k){ return r[k]&&r[k].texto; });
+}
 function litBlockHTML(){
-  var link='<a class="litlink" href="'+LIT_LINK+'" target="_blank" rel="noopener">Ler a liturgia completa ↗</a>';
+  var link='<a class="litlink" href="'+LIT_LINK+'" target="_blank" rel="noopener">abrir no site ↗</a>';
   if(litToday && typeof litToday==='object'){
     var r=litToday;
     function row(lbl,o,sub){ if(!o||!o.ref) return ''; return '<p class="litrow"><b>'+lbl+'</b> '+esc(o.ref)+(sub&&o[sub]?' <span class="littit">'+esc(o[sub])+'</span>':'')+'</p>'; }
     var rows=row('1ª leitura',r.primeira,'tit')+row('Salmo',r.salmo,'refrao')+row('2ª leitura',r.segunda,'tit')+row('Evangelho',r.evangelho,'tit');
     if(!rows) return '<div class="litbox"><p class="note" style="margin:0;font-style:italic">Leituras indisponíveis para hoje. '+link+'</p></div>';
     var head=r.liturgia?'<p class="litday">'+esc(r.liturgia)+(r.cor?' · '+esc(r.cor):'')+'</p>':'';
-    return '<div class="litbox">'+head+rows+'<p class="note" style="margin:8px 0 0;font-size:.8rem">Referências de hoje. '+link+'</p></div>';
+    var action = litHasTexto()
+      ? '<button class="btn ghost" data-act="lit-open" style="margin-top:10px">Ler as leituras de hoje</button>'
+      : '<p class="note" style="margin:8px 0 0;font-size:.8rem">Referências de hoje · '+link+'</p>';
+    return '<div class="litbox">'+head+rows+action+'</div>';
   }
   if(litToday==='loading') return '<div class="litbox"><p class="note" style="margin:0">Buscando as leituras de hoje…</p></div>';
   return '<div class="litbox"><p class="note" style="margin:0;font-style:italic">Não deu para buscar as leituras agora — as partes abaixo são fixas. '+link+'</p></div>';
+}
+var litSheet=false;
+function renderLitSheet(){
+  var ex=document.getElementById('litSheet'); if(ex) ex.remove();
+  if(!litSheet) return;
+  var r=litToday; if(!r||typeof r!=='object'){ litSheet=false; return; }
+  function sec(lbl,o){
+    if(!o||!o.ref) return '';
+    var txt=o.texto?('<p class="littexto">'+esc(o.texto).replace(/\n{2,}/g,'<br><br>').replace(/\n/g,'<br>')+'</p>'):'<p class="note" style="margin:4px 0 0">(texto não disponível)</p>';
+    return '<div class="litsec"><p class="litseclbl">'+lbl+' · '+esc(o.ref)+'</p>'+
+      (o.tit?'<p class="littit2">'+esc(o.tit)+'</p>':'')+
+      (o.refrao?'<p class="litref2">℟ '+esc(o.refrao)+'</p>':'')+txt+'</div>';
+  }
+  var body=sec('1ª leitura',r.primeira)+sec('Salmo',r.salmo)+sec('2ª leitura',r.segunda)+sec('Evangelho',r.evangelho);
+  app.insertAdjacentHTML('beforeend',
+    '<div class="sheet" id="litSheet"><div class="card" role="dialog" aria-label="Leituras de hoje">'+
+    '<button class="sclose" data-act="litsheet-close" aria-label="Fechar">✕</button>'+
+    '<p class="eyebrow">'+esc(r.liturgia||'Leituras de hoje')+(r.cor?' · '+esc(r.cor):'')+'</p>'+
+    body+
+    '<p class="note" style="font-size:.78rem;margin-top:14px">Leituras obtidas ao vivo da liturgia diária (fonte comunitária). Podem variar por memória ou escolha do celebrante. <a class="litlink" href="'+LIT_LINK+'" target="_blank" rel="noopener">abrir no site ↗</a></p>'+
+    '</div></div>');
 }
 function ordoTxt(it){
   if(S.lang==='la') return it.la||it.pt;
@@ -727,7 +760,7 @@ var IC_MISSAL='<svg viewBox="0 0 24 24"><path d="M12 6.4C10.3 5.2 7.9 4.8 5 5.2v
 var NAVITEMS=[
   {v:'home',    act:'home',        lbl:'Terço',    aria:'Terço — início',              ic:IC_TERCO},
   {v:'album',   act:'album',       lbl:'Santos',   aria:'Álbum de santos',             ic:IC_SANTOS},
-  {v:'calendar',act:'go-calendar', lbl:'Missas',   aria:'Missas e calendário',         ic:IC_MISSA},
+  {v:'calendar',act:'go-calendar', lbl:'Calendário',aria:'Calendário de terços e missas', ic:IC_MISSA},
   {v:'ordo',    act:'go-ordo',     lbl:'Missal',   aria:'Ordinário da Missa',          ic:IC_MISSAL},
   {v:'learn',   act:'learn',       lbl:'Aprender', aria:'Aprender a rezar em latim',   ic:IC_LEARN},
   {v:'settings',act:'go-settings', lbl:'Ajustes',  aria:'Ajustes',                     ic:IC_GEAR}
@@ -1944,6 +1977,7 @@ function render(){
   app.insertAdjacentHTML('afterbegin', clockBar());
   if(NAVVIEWS[S.view]) app.insertAdjacentHTML('beforeend', navBar());
   if(SHEET) renderSheet();
+  if(litSheet) renderLitSheet();
   if(S.view!==RVIEW){ app.classList.remove('vin'); void app.offsetWidth; app.classList.add('vin'); }
   RVIEW=S.view;
   if(_fromHome && S.view==='home' && _top){ var _sc=app.querySelector('.scroll'); if(_sc) _sc.scrollTop=_top; }
@@ -1973,6 +2007,8 @@ function back(){
 function start(){ S.devo=null; STEPS=build(S.set); S.i=0; S.c=0; S.started=true; S.view='pray'; save(); render(); }
 
 app.addEventListener('click', function(e){
+  if(e.target.id==='litSheet'){ litSheet=false; renderLitSheet(); return; }
+  if(e.target.id==='saintSheet'){ SHEET=null; renderSheet(); return; }
   var t=e.target.closest('button'); if(!t) return;
   if(t.dataset.vrate||t.dataset.pace){
     if(t.dataset.vrate){ S.vrate=+t.dataset.vrate; if(AUD){ try{ AUD.playbackRate=S.vrate; }catch(e){} } }
@@ -2003,6 +2039,8 @@ app.addEventListener('click', function(e){
   if(a==='go-calendar'){ S.calYM=null; S.view='calendar'; render(); return; }
   if(a==='go-settings'){ S.view='settings'; render(); return; }
   if(a==='go-ordo'){ S.view='ordo'; ensureLiturgia(); render(); return; }
+  if(a==='lit-open'){ litSheet=true; renderLitSheet(); return; }
+  if(a==='litsheet-close'){ litSheet=false; renderLitSheet(); return; }
   if(a==='go-devocoes'){ S.view='devocoes'; render(); return; }
   if(a==='go-historico'){ S.view='historico'; render(); return; }
   if(a==='tg-ladainha'){ S.finals.ladainha=!S.finals.ladainha; save(); settingsView(); return; }

@@ -138,7 +138,7 @@ test('valores antigos de velocidade continuam válidos e marcam o preset mais pr
 
 test('missas: abre calendário, marca missa de hoje, calcula dia litúrgico e streak', async ({ page }) => {
   await page.goto(url);
-  await page.getByRole('button', { name: 'Missas' }).click();
+  await page.locator('.navitem[aria-label="Calendário de terços e missas"]').click();
   await expect(page.locator('.calgrid')).toBeVisible();
   await expect(page.locator('.litbar')).toBeVisible();
   // marca missa de hoje
