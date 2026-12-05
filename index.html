@@ -260,6 +260,8 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .littit2{color:var(--muted);font-size:.85rem;font-style:italic;margin:0 0 6px}
 .litref2{color:var(--accent);font-style:italic;margin:0 0 6px}
 .littexto{margin:0;line-height:1.6}
+.litsay{float:right;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-size:.78rem;color:var(--accent);min-height:32px}
+.litsay.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(10px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:.9rem;opacity:0;transition:opacity .2s ease,transform .2s ease;z-index:60;pointer-events:none}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .albprog i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 80%,#fff),var(--accent))}
@@ -640,19 +642,37 @@ function litBlockHTML(){
   if(litToday==='loading') return '<div class="litbox"><p class="note" style="margin:0">Buscando as leituras de hoje…</p></div>';
   return '<div class="litbox"><p class="note" style="margin:0;font-style:italic">Não deu para buscar as leituras agora — as partes abaixo são fixas. '+link+'</p></div>';
 }
-var litSheet=false;
+var litSheet=false, litSpk=null;
+function litStopSpeak(){ try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){} litSpk=null; }
+function litSpeakSection(k){
+  var r=litToday; if(!r || typeof r!=='object' || !r[k] || !r[k].texto) return;
+  if(!('speechSynthesis' in window)){ toast('Leitura por voz indisponível neste aparelho'); return; }
+  if(litSpk===k){ litStopSpeak(); renderLitSheet(); return; }
+  try{ speechSynthesis.cancel(); }catch(e){}
+  var txt=r[k].texto.replace(/\s\d+([,.]\d+)?/g,' ').replace(/\d+/g,' '); // tira números de versículo
+  var u=new SpeechSynthesisUtterance(txt);
+  u.lang='pt-BR';
+  var list=voiceList(true), v=pickVoice(list,S.voice)||list[0]||null; if(v) u.voice=v;
+  u.rate=Math.max(0.5,Math.min(2,0.9*(S.vrate||1)));
+  u.onend=function(){ if(litSpk===k){ litSpk=null; if(litSheet) renderLitSheet(); } };
+  litSpk=k;
+  try{ speechSynthesis.speak(u); }catch(e){ litSpk=null; }
+  renderLitSheet();
+}
 function renderLitSheet(){
   var ex=document.getElementById('litSheet'); if(ex) ex.remove();
   if(!litSheet) return;
   var r=litToday; if(!r||typeof r!=='object'){ litSheet=false; return; }
-  function sec(lbl,o){
+  var canSpeak=('speechSynthesis' in window);
+  function sec(lbl,o,key){
     if(!o||!o.ref) return '';
     var txt=o.texto?('<p class="littexto">'+esc(o.texto).replace(/\n{2,}/g,'<br><br>').replace(/\n/g,'<br>')+'</p>'):'<p class="note" style="margin:4px 0 0">(texto não disponível)</p>';
-    return '<div class="litsec"><p class="litseclbl">'+lbl+' · '+esc(o.ref)+'</p>'+
+    var say=(canSpeak && o.texto)?'<button class="litsay'+(litSpk===key?' on':'')+'" data-act="lit-say" data-k="'+key+'">'+(litSpk===key?'⏹ parar':'▶ ouvir')+'</button>':'';
+    return '<div class="litsec"><p class="litseclbl">'+lbl+' · '+esc(o.ref)+say+'</p>'+
       (o.tit?'<p class="littit2">'+esc(o.tit)+'</p>':'')+
       (o.refrao?'<p class="litref2">℟ '+esc(o.refrao)+'</p>':'')+txt+'</div>';
   }
-  var body=sec('1ª leitura',r.primeira)+sec('Salmo',r.salmo)+sec('2ª leitura',r.segunda)+sec('Evangelho',r.evangelho);
+  var body=sec('1ª leitura',r.primeira,'primeira')+sec('Salmo',r.salmo,'salmo')+sec('2ª leitura',r.segunda,'segunda')+sec('Evangelho',r.evangelho,'evangelho');
   app.insertAdjacentHTML('beforeend',
     '<div class="sheet" id="litSheet"><div class="card" role="dialog" aria-label="Leituras de hoje">'+
     '<button class="sclose" data-act="litsheet-close" aria-label="Fechar">✕</button>'+
@@ -799,7 +819,7 @@ var KEY = 'terco-do-dia-v1';
 var now = new Date();
 var todayKey = now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
 var todaySet = BY_DAY[now.getDay()];
-var S = { lang:'pt', set:todaySet, view:'home', i:0, c:0, day:todayKey, started:false, auto:false, notif:false, voice:'m', say:false, vrate:1, theme:'auto', remTime:'20:10', timeLock:true, pace:1.2, log:[], setsDone:{}, rosDone:false, santos:{}, mode:'terco', learnSet:'ave', li:0, missas:[], calYM:null, nudgeHid:null, fontScale:1, intentions:{}, finals:{ladainha:false, miguel:false}, family:false, devo:null, novena:null };
+var S = { lang:'pt', set:todaySet, view:'home', i:0, c:0, day:todayKey, started:false, auto:false, notif:false, voice:'m', say:false, vrate:1, theme:'auto', remTime:'20:10', timeLock:true, pace:1.2, log:[], setsDone:{}, rosDone:false, santos:{}, mode:'terco', learnSet:'ave', li:0, missas:[], calYM:null, nudgeHid:null, fontScale:1, intentions:{}, finals:{ladainha:false, miguel:false}, family:false, devo:null, novena:null, setDays:{}, haptic:true };
 
 function load(){
   try{
@@ -819,6 +839,8 @@ function load(){
     if(o.missas) S.missas = o.missas;
     if(o.nudgeHid) S.nudgeHid = o.nudgeHid;
     if(o.setsDone) S.setsDone = o.setsDone;
+    if(o.setDays) S.setDays = o.setDays;
+    if(typeof o.haptic==='boolean') S.haptic = o.haptic;
     if(o.rosDone) S.rosDone = o.rosDone;
     if(o.santos) S.santos = o.santos;
     if(o.mode) S.mode = o.mode;
@@ -833,7 +855,7 @@ function load(){
   }catch(e){}
 }
 function save(){
-  try{ localStorage.setItem(KEY, JSON.stringify({lang:S.lang,theme:S.theme,notif:S.notif,voice:S.voice,say:S.say,vrate:S.vrate,remTime:S.remTime,timeLock:S.timeLock,pace:S.pace,log:S.log,missas:S.missas,nudgeHid:S.nudgeHid,setsDone:S.setsDone,rosDone:S.rosDone,santos:S.santos,mode:S.mode,set:S.set,i:S.i,c:S.c,day:S.day,started:S.started,fontScale:S.fontScale,intentions:S.intentions,finals:S.finals,family:S.family,novena:S.novena})); }catch(e){}
+  try{ localStorage.setItem(KEY, JSON.stringify({lang:S.lang,theme:S.theme,notif:S.notif,voice:S.voice,say:S.say,vrate:S.vrate,remTime:S.remTime,timeLock:S.timeLock,pace:S.pace,log:S.log,missas:S.missas,nudgeHid:S.nudgeHid,setsDone:S.setsDone,rosDone:S.rosDone,santos:S.santos,mode:S.mode,set:S.set,i:S.i,c:S.c,day:S.day,started:S.started,fontScale:S.fontScale,intentions:S.intentions,finals:S.finals,family:S.family,novena:S.novena,setDays:S.setDays,haptic:S.haptic})); }catch(e){}
 }
 
 var ROSARIO=['gozosos','luminosos','dolorosos','gloriosos'];
@@ -1100,9 +1122,10 @@ function recordCompletion(){
   if(!S.log) S.log=[]; var k=dayISO(new Date());
   if(S.log.indexOf(k)<0) S.log.push(k);
   if(!S.setsDone) S.setsDone={};
+  if(!S.setDays) S.setDays={};
   if(S.devo){ /* devoção conta como oração do dia, mas não marca mistério */ }
-  else if(S.mode==='rosario'){ S.rosDone=true; ROSARIO.forEach(function(sk){ S.setsDone[sk]=true; }); }
-  else { S.setsDone[S.set]=true; }
+  else if(S.mode==='rosario'){ S.rosDone=true; ROSARIO.forEach(function(sk){ S.setsDone[sk]=true; }); S.setDays[k]='all'; }
+  else { S.setsDone[S.set]=true; S.setDays[k]=S.set; }
   if(!S.santos) S.santos={}; var sdk=santoKey(); if(SANTOS[sdk]) S.santos[sdk]=SANTOS[sdk];
 }
 function streakInfo(){
@@ -1114,9 +1137,16 @@ function streakInfo(){
   dates.forEach(function(x){ var dt=new Date(x+'T00:00:00'); if(prev&&(dt-prev)===86400000) run++; else run=1; if(run>best) best=run; prev=dt; });
   return { cur:cur, best:best, total:dates.length, today:!!set[dayISO(new Date())] };
 }
+function isoWeeks(dates){ var w={}; (dates||[]).forEach(function(x){ var d=new Date(x+'T00:00:00'); var on=new Date(d); on.setDate(d.getDate()-((d.getDay()+6)%7)); w[dayISO(on)]=1; }); return Object.keys(w).length; }
+function weekSets(){
+  var sd=S.setDays||{}, u={}, d=new Date();
+  for(var i=0;i<7;i++){ var iso=dayISO(d); var v=sd[iso]; if(v==='all'){ return 4; } if(v) u[v]=1; d.setDate(d.getDate()-1); }
+  return Object.keys(u).length;
+}
 function achievements(){
   var st=streakInfo(), sd=S.setsDone||{};
   var allsets=['gozosos','luminosos','dolorosos','gloriosos'].every(function(k){ return sd[k]; });
+  var missaN=(S.missas||[]).length, missaW=isoWeeks(S.missas);
   return [
     { nome:'Primeiro terço', desc:'Rezou o primeiro terço', on: st.total>=1 },
     { nome:'3 dias seguidos', desc:'Sequência de 3 dias', on: st.best>=3 },
@@ -1131,7 +1161,11 @@ function achievements(){
     { nome:'Cinquenta', desc:'50 terços rezados', on: st.total>=50 },
     { nome:'Cem terços', desc:'100 terços rezados', on: st.total>=100 },
     { nome:'Todos os mistérios', desc:'Rezou os quatro conjuntos', on: allsets },
-    { nome:'Rosário completo', desc:'Rezou o rosário inteiro', on: !!S.rosDone }
+    { nome:'Semana completa', desc:'Os 4 mistérios em 7 dias', on: weekSets()>=4 },
+    { nome:'Rosário completo', desc:'Rezou o rosário inteiro', on: !!S.rosDone },
+    { nome:'Primeira missa', desc:'Marcou a primeira missa', on: missaN>=1 },
+    { nome:'Quatro missas', desc:'Marcou 4 missas', on: missaN>=4 },
+    { nome:'Fiel à missa', desc:'Missa em 4 semanas', on: missaW>=4 }
   ];
 }
 var TIERS=[{n:1,ic:'🔥'},{n:7,ic:'🚀'},{n:30,ic:'🏆'},{n:100,ic:'👑'}];
@@ -1282,6 +1316,7 @@ function streakHome(){
     '<div class="tiers">'+TIERS.map(function(t){ return '<div class="tier'+(st.best>=t.n?' got':'')+'"><span class="ti">'+t.ic+'</span><span class="tn">'+t.n+'d</span></div>'; }).join('')+'</div>'+
     '<p class="eyebrow label" style="margin-top:12px">Conquistas ('+got+'/'+ach.length+')</p>'+
     '<div class="badges">'+badges+'</div>'+
+    (function(){ var nx=ach.filter(function(a){return !a.on;})[0]; return nx?'<p class="ssub" style="margin-top:10px">Próxima meta: <b style="color:var(--ink)">'+nx.nome+'</b> — '+nx.desc+'</p>':''; })()+
   '</div>';
 }
 function angelusView(){
@@ -1583,6 +1618,9 @@ function settingsView(){
     '<p class="eyebrow label">Reza em família</p>'+
     '<div class="stack"><button class="btn ghost'+(S.family?' on':'')+'" data-act="tg-family">Modo puxar/responder: '+(S.family?'sim':'não')+'</button></div>'+
     '<p class="note" style="margin:6px 0 0;font-size:.85rem">Destaca a segunda metade da Ave Maria (quem responde), pra rezar em grupo.</p>'+
+    '<p class="eyebrow label">Vibração nas contas</p>'+
+    '<div class="stack"><button class="btn ghost'+(S.haptic?' on':'')+'" data-act="tg-haptic">Vibrar a cada Ave Maria: '+(S.haptic?'sim':'não')+'</button></div>'+
+    '<p class="note" style="margin:6px 0 0;font-size:.85rem">Um toque curto a cada conta, pra rezar sem olhar. Funciona no Android; o iPhone não permite vibração em apps web.</p>'+
     '<p class="eyebrow label">Lembrete diário</p>'+
     '<p class="note" style="margin:0 0 8px">Horário: ajuste no relógio do topo da tela.</p>'+
     '<div class="stack"><button class="btn ghost" data-act="ics">Adicionar ao calendário</button>'+
@@ -1968,6 +2006,7 @@ function render(){
   karaokeStop();
   speakTok++;
   if('speechSynthesis' in window) speechSynthesis.cancel();
+  litSpk=null;
   if(AUD){ try{ AUD.pause(); }catch(e){} }
   if(LAUD){ try{ LAUD.pause(); LAUD.onended=null; }catch(e){} }
   lstopRec();
@@ -1990,6 +2029,7 @@ function render(){
 function next(){
   var st=STEPS[S.i];
   if(st.count){
+    if(S.haptic && typeof navigator!=='undefined' && navigator.vibrate){ try{ navigator.vibrate(12); }catch(e){} }
     S.c++;
     if(S.c>=st.count){ S.c=0; S.i++; }
   } else {
@@ -2010,7 +2050,7 @@ function back(){
 function start(){ S.devo=null; STEPS=build(S.set); S.i=0; S.c=0; S.started=true; S.view='pray'; save(); render(); }
 
 app.addEventListener('click', function(e){
-  if(e.target.id==='litSheet'){ litSheet=false; renderLitSheet(); return; }
+  if(e.target.id==='litSheet'){ litStopSpeak(); litSheet=false; renderLitSheet(); return; }
   if(e.target.id==='saintSheet'){ SHEET=null; renderSheet(); return; }
   var t=e.target.closest('button'); if(!t) return;
   if(t.dataset.vrate||t.dataset.pace){
@@ -2043,12 +2083,14 @@ app.addEventListener('click', function(e){
   if(a==='go-settings'){ S.view='settings'; render(); return; }
   if(a==='go-ordo'){ S.view='ordo'; ensureLiturgia(); render(); return; }
   if(a==='lit-open'){ litSheet=true; renderLitSheet(); return; }
-  if(a==='litsheet-close'){ litSheet=false; renderLitSheet(); return; }
+  if(a==='litsheet-close'){ litStopSpeak(); litSheet=false; renderLitSheet(); return; }
+  if(a==='lit-say'){ litSpeakSection(t.dataset.k); return; }
   if(a==='go-devocoes'){ S.view='devocoes'; render(); return; }
   if(a==='go-historico'){ S.view='historico'; render(); return; }
   if(a==='tg-ladainha'){ S.finals.ladainha=!S.finals.ladainha; save(); settingsView(); return; }
   if(a==='tg-miguel'){ S.finals.miguel=!S.finals.miguel; save(); settingsView(); return; }
   if(a==='tg-family'){ S.family=!S.family; save(); settingsView(); return; }
+  if(a==='tg-haptic'){ S.haptic=!S.haptic; save(); if(S.haptic && navigator.vibrate){ try{ navigator.vibrate(12); }catch(e){} } settingsView(); return; }
   if(a==='share-hoje'){ shareProgress(); return; }
   if(a==='share-santo'){ shareSanto(); return; }
   if(a==='saint'){ SHEET=t.dataset.k; renderSheet(); return; }
