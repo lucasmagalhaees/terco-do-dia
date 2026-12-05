@@ -198,3 +198,115 @@ test('álbum: botão Tenho filtra só os santos colecionados; santo de hoje em d
   w.albumView();
   assert.ok(w.document.querySelectorAll('.agrid .scard').length > 50, 'modo Todos mostra o álbum inteiro');
 });
+
+test('mistério: home sugere o do dia e permite trocar (chip marcado + hint)', () => {
+  const w = freshWindow();
+  // seletor presente com os 4 mistérios
+  w.S.view = 'home'; w.render();
+  const chips = [...w.document.querySelectorAll('.chips .chip')].map(c => c.dataset.set);
+  assert.deepStrictEqual(new Set(chips), new Set(['gozosos', 'luminosos', 'dolorosos', 'gloriosos']));
+  // o do dia vem marcado e com selo "hoje"
+  const hojeChip = w.document.querySelector('.chips .chip[data-set="' + w.todaySet + '"]');
+  assert.strictEqual(hojeChip.getAttribute('aria-pressed'), 'true');
+  assert.ok(/hoje/.test(hojeChip.textContent));
+  // trocar para outro mistério: marca o novo e muda o hint
+  const outro = ['gozosos', 'luminosos', 'dolorosos', 'gloriosos'].find(k => k !== w.todaySet);
+  w.S.set = outro; w.render();
+  assert.strictEqual(w.document.querySelector('.chips .chip[data-set="' + outro + '"]').getAttribute('aria-pressed'), 'true');
+  assert.ok(/voltar ao do dia/i.test(w.document.querySelector('.scroll').innerHTML));
+});
+
+test('fonte: escala aplica --fs e persiste', () => {
+  const w = freshWindow();
+  w.S.fontScale = 1.3; w.save(); w.render();
+  assert.strictEqual(w.document.documentElement.style.getPropertyValue('--fs'), '1.3');
+  const salvo = JSON.parse(w.localStorage.getItem('terco-do-dia-v1'));
+  assert.strictEqual(salvo.fontScale, 1.3);
+});
+
+test('intenção do dia: salva e aparece no chip da reza', () => {
+  const w = freshWindow();
+  w.setIntToday('pela saúde da minha mãe'); w.save();
+  assert.strictEqual(w.intToday(), 'pela saúde da minha mãe');
+  w.start();
+  assert.ok(/pela saúde da minha mãe/.test(w.document.querySelector('.prayscroll').innerHTML));
+  const salvo = JSON.parse(w.localStorage.getItem('terco-do-dia-v1'));
+  assert.ok(salvo.intentions && Object.values(salvo.intentions).includes('pela saúde da minha mãe'));
+});
+
+test('orações finais: toggles acrescentam passos ao fim do terço', () => {
+  const w = freshWindow();
+  w.S.finals.ladainha = false; w.S.finals.miguel = false;
+  const base = w.build().length;
+  w.S.finals.ladainha = true; w.S.finals.miguel = true;
+  const comFinais = w.build();
+  assert.strictEqual(comFinais.length, base + 2);
+  assert.ok(comFinais.some(s => s.k === 'ladainha'));
+  assert.ok(comFinais.some(s => s.k === 'saomiguel'));
+  // ladainha vem antes do sinal final
+  const iLad = comFinais.findIndex(s => s.k === 'ladainha');
+  const iSinal = comFinais.map(s => s.k).lastIndexOf('sinal');
+  assert.ok(iLad < iSinal);
+});
+
+test('modo família: destaca a resposta da Ave Maria', () => {
+  const w = freshWindow();
+  w.S.family = true; w.S.lang = 'pt';
+  const html = w.prayerBlock({ k: 'ave' }, w.PRAYERS.ave);
+  assert.ok(/<span class="resp">Santa Maria,/.test(html));
+  // fora do modo família, sem destaque
+  w.S.family = false;
+  assert.ok(!/resp/.test(w.prayerBlock({ k: 'ave' }, w.PRAYERS.ave)));
+});
+
+test('devoção Divina Misericórdia: estrutura com 5 dezenas e conclusão', () => {
+  const w = freshWindow();
+  const st = w.buildDevo('misericordia');
+  assert.strictEqual(st.filter(s => s.k === 'dmEternal').length, 5);
+  const pass = st.filter(s => s.k === 'dmPassion');
+  assert.strictEqual(pass.length, 5);
+  assert.ok(pass.every(s => s.count === 10));
+  assert.ok(st.some(s => s.k === 'dmHoly' && s.count === 3));
+});
+
+test('devoção São Miguel: 9 saudações + 4 Pai Nossos finais', () => {
+  const w = freshWindow();
+  const st = w.buildDevo('saomiguel');
+  assert.strictEqual(st.filter(s => s.salut).length, 9);
+  // cada saudação seguida de 1 Pai Nosso + 3 Ave Marias
+  assert.strictEqual(st.filter(s => s.k === 'ave' && s.count === 3).length, 9);
+  const pais = st.filter(s => s.k === 'pai');
+  assert.ok(pais.length >= 13); // 9 das saudações + 4 finais
+});
+
+test('devoção não marca mistério como rezado', () => {
+  const w = freshWindow();
+  w.S.devo = 'misericordia'; w.S.setsDone = {};
+  w.recordCompletion();
+  assert.deepStrictEqual(w.S.setsDone, {});
+  // mas conta como oração do dia
+  assert.ok(w.S.log.length >= 1);
+});
+
+test('heatmap: historicoView conta terços e missas do ano', () => {
+  const w = freshWindow();
+  const y = new Date().getFullYear();
+  w.S.log = [y + '-03-10', y + '-03-11'];
+  w.S.missas = [y + '-03-10'];
+  w.S.view = 'historico'; w.render();
+  const cells = w.document.querySelectorAll('.hmcell');
+  assert.ok(cells.length >= 365);
+  assert.strictEqual(w.document.querySelectorAll('.hmcell.t').length, 1); // só terço
+  assert.strictEqual(w.document.querySelectorAll('.hmcell.tm').length, 1); // terço+missa
+});
+
+test('detalhe do santo: abre folha com bio e fecha', () => {
+  const w = freshWindow();
+  w.S.view = 'album'; w.render();
+  w.SHEET = '12-25'; w.renderSheet();
+  const sheet = w.document.getElementById('saintSheet');
+  assert.ok(sheet);
+  assert.ok(/Natal|Natividade/.test(sheet.textContent));
+  w.SHEET = null; w.renderSheet();
+  assert.ok(!w.document.getElementById('saintSheet'));
+});
