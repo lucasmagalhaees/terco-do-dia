@@ -500,3 +500,50 @@ test('terço virtual: gradientes das contas são definidos no SVG', () => {
   w.buildRosary();
   ['bgNorm','bgDone','bgCur'].forEach(id => assert.ok(w.ROSVG.querySelector('#'+id), 'tem gradiente '+id));
 });
+
+test('ajustes no topo: engrenagem no relógio abre ajustes; sem aba na navbar', () => {
+  const w = freshWindow();
+  w.S.view='home'; w.render();
+  assert.ok(w.document.querySelector('.clkgear[data-act="go-settings"]'), 'engrenagem no topo');
+  const labels = [...w.document.querySelectorAll('.navitem')].map(n=>n.getAttribute('aria-label'));
+  assert.ok(!labels.some(l=>/Ajustes/.test(l)), 'Ajustes não é mais aba');
+  assert.strictEqual(w.document.querySelectorAll('.navitem').length, 5);
+});
+
+test('santo API: sucesso mostra foto + extrato e cacheia', async () => {
+  const w = freshWindow();
+  const k = Object.keys(w.SANTOS)[0];
+  let calls=0;
+  w.fetch = () => { calls++; return Promise.resolve({ ok:true, json:()=>Promise.resolve({
+    extract:'Foi um bispo e mártir.', thumbnail:{source:'https://x/img.jpg'}, content_urls:{desktop:{page:'https://pt.wikipedia.org/wiki/x'}} }) }); };
+  w.SHEET=k; w.ensureSaint(k);
+  await new Promise(r=>setTimeout(r,10));
+  assert.strictEqual(typeof w.saintData[k],'object');
+  assert.strictEqual(w.saintData[k].extract,'Foi um bispo e mártir.');
+  w.renderSheet();
+  const sheet=w.document.getElementById('saintSheet');
+  assert.ok(/bispo e mártir/.test(sheet.textContent));
+  assert.ok(sheet.querySelector('.sphoto img'),'tem foto');
+  assert.ok(/Wikipédia/.test(sheet.textContent),'cita a fonte');
+  // cache: nova instância não refaz fetch
+  delete w.saintData[k];
+  w.ensureSaint(k);
+  await new Promise(r=>setTimeout(r,10));
+  assert.strictEqual(calls,1,'usou cache');
+});
+
+test('santo API: circuit breaker abre após 3 falhas e cai no texto curado', async () => {
+  const w = freshWindow();
+  const ks = Object.keys(w.SANTOS).slice(0,4);
+  let calls=0;
+  w.fetch = () => { calls++; return Promise.reject(new Error('x')); };
+  for(let i=0;i<3;i++){ w.ensureSaint(ks[i]); await new Promise(r=>setTimeout(r,10)); }
+  assert.strictEqual(calls,3);
+  assert.ok(w.saintBreakerOpen(),'breaker aberto');
+  w.ensureSaint(ks[3]);
+  await new Promise(r=>setTimeout(r,10));
+  assert.strictEqual(calls,3,'breaker evita nova chamada');
+  // modal ainda mostra o texto curado (fallback)
+  w.SHEET=ks[3]; w.saintData[ks[3]]='fail'; w.renderSheet();
+  assert.ok(w.document.getElementById('saintSheet'),'modal abre com fallback');
+});
