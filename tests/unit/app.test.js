@@ -337,10 +337,10 @@ test('liturgia: sucesso mostra referências do dia e cacheia (não refaz fetch)'
   w.fetch = () => { calls++; return Promise.resolve({ ok: true, json: () => Promise.resolve({
     liturgia: '2º Domingo do Advento', cor: 'Roxo',
     leituras: {
-      primeiraLeitura: [{ referencia: 'Is 11,1-10', titulo: 'Leitura do Livro de Isaías' }],
+      primeiraLeitura: [{ referencia: 'Is 11,1-10', titulo: 'Leitura do Livro de Isaías', texto: 'Naquele dia...' }],
       salmo: [{ referencia: 'Sl 71', refrao: 'Florescerá a justiça' }],
       segundaLeitura: [],
-      evangelho: [{ referencia: 'Mt 3,1-12', titulo: 'Proclamação do Evangelho' }]
+      evangelho: [{ referencia: 'Mt 3,1-12', titulo: 'Proclamação do Evangelho', texto: 'Naqueles dias, apareceu João Batista...' }]
     }
   }) }); };
   w.ensureLiturgia();
@@ -349,7 +349,14 @@ test('liturgia: sucesso mostra referências do dia e cacheia (não refaz fetch)'
   const html = w.litBlockHTML();
   assert.ok(/Is 11,1-10/.test(html));
   assert.ok(/Mt 3,1-12/.test(html));
-  assert.ok(/liturgia completa/i.test(html));
+  assert.ok(/Ler as leituras de hoje/i.test(html), 'tem botão para abrir o modal (há texto)');
+  // modal mostra o texto completo
+  w.litSheet = true; w.renderLitSheet();
+  const sheet = w.document.getElementById('litSheet');
+  assert.ok(sheet, 'modal abre');
+  assert.ok(/João Batista/.test(sheet.textContent), 'mostra o texto da leitura');
+  w.litSheet = false; w.renderLitSheet();
+  assert.ok(!w.document.getElementById('litSheet'), 'modal fecha');
   w.litToday = undefined; // força nova verificação: deve usar cache
   w.ensureLiturgia();
   await new Promise(r => setTimeout(r, 10));
@@ -370,7 +377,7 @@ test('liturgia: circuit breaker abre após 3 falhas e cai no fallback fixo', asy
   assert.strictEqual(calls, 3, 'com o breaker aberto não bate de novo');
   const html = w.litBlockHTML();
   assert.ok(/fixas|indisponíveis|não deu/i.test(html), 'mostra aviso de fallback');
-  assert.ok(/liturgia completa/i.test(html), 'mantém o link mesmo no fallback');
+  assert.ok(/abrir no site/i.test(html), 'mantém o link mesmo no fallback');
 });
 
 test('ordo: Liturgia da Palavra injeta o bloco de leituras do dia', () => {
@@ -388,4 +395,13 @@ test('título bilíngue: latim e português não ficam colados (span .la em bloc
   assert.ok(span, 'parte em português fica em span .la separado');
   // o texto latino não encosta direto no português no HTML
   assert.ok(/Gaudii<span/.test(h1.innerHTML.replace(/\s+class="[^"]*"/,'')) || h1.querySelector('.la'));
+});
+
+test('ordo: Credo é o curto (Apostólico), não o Niceno', () => {
+  const w = freshWindow();
+  w.S.view = 'ordo'; w.render();
+  const txt = w.document.querySelector('.ordo').textContent;
+  assert.ok(/Creio em Deus Pai todo-poderoso/.test(txt), 'usa o Credo dos Apóstolos');
+  assert.ok(!/consubstancial ao Pai/.test(txt), 'não traz o Niceno');
+  assert.ok(/Credo dos Apóstolos/.test(txt), 'rótulo indica o curto');
 });
