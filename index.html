@@ -394,6 +394,23 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .tintsw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
 .tintsw .tck{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;text-shadow:0 1px 2px rgba(0,0,0,.4)}
 </style>
+<script>
+/* Anti-flash: aplica tema e cor salvos antes do primeiro paint (pro splash já nascer certo).
+   Mantém em sincronia com TINTS, BY_DAY e as cores .acc dos SETS no script principal. */
+(function(){try{
+  var o=JSON.parse(localStorage.getItem('terco-do-dia-v1')||'{}'), r=document.documentElement;
+  if(o.theme==='light'||o.theme==='dark') r.setAttribute('data-theme',o.theme);
+  var T={bordo:'#8c2a3a',dourado:'#a9791a',esmeralda:'#1f7a52',azul:'#2f5d9e',violeta:'#6b3fa0',ardosia:'#3f5366'}, acc;
+  if(o.tint&&o.tint!=='auto'&&T[o.tint]) acc=T[o.tint];
+  else{
+    var BY=['gloriosos','gozosos','dolorosos','gloriosos','luminosos','dolorosos','gozosos'],
+        A={gozosos:'#d3a437',luminosos:'#3f73b0',dolorosos:'#8c2a3a',gloriosos:'#c7b06a'},
+        set=(o.started&&o.set)?o.set:BY[new Date().getDay()];
+    acc=A[set]||'#8c2a3a';
+  }
+  if(acc) r.style.setProperty('--accent',acc);
+}catch(e){}})();
+</script>
 </head>
 <body>
 <div id="splash" aria-hidden="true">
