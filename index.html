@@ -172,7 +172,12 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .dayhead h1 .la{display:block;font-family:var(--body);font-style:italic;font-weight:400;font-size:.52em;letter-spacing:0;line-height:1.2;color:var(--muted);margin-top:6px}
 .dayemblem{width:52px;height:52px;flex:0 0 auto}
 .dayemblem svg{width:100%;height:100%}
-.prayscroll{display:flex;flex-direction:column;justify-content:safe center}
+.prayscroll{display:flex;flex-direction:column;justify-content:flex-start;padding-top:2px}
+.prayscroll>.prayer,.prayscroll>.myst,.prayscroll>.med{animation:prayin .28s ease both}
+@keyframes prayin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.btn:active,.pbtn:active,.chip:active,.navitem:active,.scard:active,.devcard:active{transform:scale(.97)}
+.count{animation:prayin .28s ease both}
+@media (prefers-reduced-motion: reduce){ .prayscroll>.prayer,.prayscroll>.myst,.prayscroll>.med,.count{animation:none} .btn:active,.pbtn:active,.chip:active,.navitem:active,.scard:active,.devcard:active{transform:none} }
 .agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .scard{display:block;width:100%;border:1px solid var(--line);border-radius:14px;padding:12px 6px 10px;text-align:center;background:var(--card)}
 .scard:not(.got){opacity:.66}
@@ -2261,6 +2266,22 @@ app.addEventListener('change', function(e){
 app.addEventListener('input', function(e){
   if(e.target && e.target.id==='intInput'){ setIntToday(e.target.value); save(); }
 });
+/* Swipe na tela de reza: ← próxima oração, → voltar. Ignora gesto vertical (scroll). */
+var _swx=0,_swy=0,_swt=0,_swok=false;
+app.addEventListener('touchstart', function(e){
+  _swok = (S.view==='pray' && e.touches && e.touches.length===1);
+  if(!_swok) return;
+  _swx=e.touches[0].clientX; _swy=e.touches[0].clientY; _swt=Date.now();
+}, {passive:true});
+app.addEventListener('touchend', function(e){
+  if(!_swok) return; _swok=false;
+  var t=e.changedTouches && e.changedTouches[0]; if(!t) return;
+  if(document.getElementById('saintSheet')||document.getElementById('litSheet')) return;
+  var dx=t.clientX-_swx, dy=t.clientY-_swy, dt=Date.now()-_swt;
+  if(dt<700 && Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)*1.7){
+    if(dx<0) next(); else back();
+  }
+}, {passive:true});
 document.addEventListener('keydown', function(e){
   if(S.view!=='pray') return;
   if(e.key==='ArrowRight'||e.key===' '){ if(document.activeElement && document.activeElement.tagName==='BUTTON' && e.key===' ') return; e.preventDefault(); next(); }
