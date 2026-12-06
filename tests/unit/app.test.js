@@ -547,3 +547,34 @@ test('santo API: circuit breaker abre após 3 falhas e cai no texto curado', asy
   w.SHEET=ks[3]; w.saintData[ks[3]]='fail'; w.renderSheet();
   assert.ok(w.document.getElementById('saintSheet'),'modal abre com fallback');
 });
+
+test('celebração: nova conquista entra em PENDING_ACH e não repete', () => {
+  const w = freshWindow();
+  w.S.log=[]; w.S.missas=[]; w.S.setDays={}; w.S.achSeen=[];
+  w.recordCompletion();
+  assert.ok(w.PENDING_ACH.includes('Primeiro terço'), 'desbloqueou Primeiro terço');
+  w.recordCompletion();
+  assert.ok(!w.PENDING_ACH.includes('Primeiro terço'), 'não repete o já visto');
+});
+
+test('celebração: tela de conclusão mostra banner e confete', () => {
+  const w = freshWindow();
+  w.RM = false;
+  w.PENDING_ACH = ['Uma semana'];
+  w.done();
+  assert.ok(/achbanner/.test(w.document.body.innerHTML), 'banner de conquista');
+  assert.ok(w.document.getElementById('confetti'), 'confete criado');
+  assert.strictEqual(w.PENDING_ACH.length, 0, 'PENDING limpo após mostrar');
+});
+
+test('álbum vazio: estado acolhedor quando Tenho tem 0', () => {
+  const w = freshWindow();
+  w.S.santos={}; w.ALBF='tenho'; w.S.view='album'; w.render();
+  assert.ok(w.document.querySelector('.empty'), 'mostra estado vazio');
+});
+
+test('missal: skeleton enquanto carrega', () => {
+  const w = freshWindow();
+  w.litToday='loading';
+  assert.ok(/sk skline/.test(w.litBlockHTML()), 'mostra skeleton');
+});
