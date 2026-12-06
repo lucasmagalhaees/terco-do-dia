@@ -237,3 +237,19 @@ test('missal: é aba própria e abre o Ordinário com o bloco de leituras', asyn
   await expect(page.locator('.ordosec')).toHaveCount(5);
   await expect(page.locator('.ordo')).toContainText('Pai nosso, que estais nos céus');
 });
+
+test('reza: swipe para a esquerda avança a oração', async ({ page }) => {
+  await page.goto(url);
+  await page.getByRole('button', { name: 'Começar o terço' }).click();
+  const r = await page.evaluate(() => {
+    const app = document.getElementById('app');
+    function tev(type, x, y, withTouches){ const t={clientX:x,clientY:y}; const e=new Event(type,{bubbles:true}); e.touches=withTouches?[t]:[]; e.changedTouches=[t]; app.dispatchEvent(e); }
+    const before = window.S.i;
+    tev('touchstart',320,400,true); tev('touchend',90,406,false);
+    const afterLeft = window.S.i;
+    tev('touchstart',90,400,true); tev('touchend',320,406,false);
+    return { before, afterLeft, afterRight: window.S.i };
+  });
+  expect(r.afterLeft).toBe(r.before + 1); // swipe ← avança
+  expect(r.afterRight).toBe(r.before);    // swipe → volta
+});
