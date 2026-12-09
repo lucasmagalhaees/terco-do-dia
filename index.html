@@ -126,6 +126,13 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .pbtn{transition:background .22s ease,color .22s ease,border-color .22s ease,transform .12s ease}
 .pbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .pbtn .aprog,.seg .aprog{position:absolute;left:0;bottom:0;height:3px;width:var(--ap,0%);background:var(--on-accent);opacity:.55;transition:width .25s linear}
+.pbtn .aprog{background:var(--accent);opacity:.5}
+.pbtn[aria-pressed="true"] .aprog{background:var(--on-accent)}
+.pbtn.busy{color:transparent;pointer-events:none}
+.pbtn.busy::after{content:"";position:absolute;top:50%;left:50%;width:15px;height:15px;margin:-7.5px 0 0 -7.5px;border:2px solid color-mix(in srgb,var(--ink) 22%,transparent);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite}
+.pbtn.playing{border-color:var(--accent);color:var(--accent)}
+.pbtn.playing svg{fill:var(--accent)}
+@keyframes spin{to{transform:rotate(360deg)}}
 .pbtn.tune{flex:0 0 46px;padding:0}
 .pbtn.tune svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
 .pbtn.tune[aria-expanded="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
@@ -1551,7 +1558,21 @@ var LEARN={
 };
 var LAUD=null, MR=null, RECURL={}, recActive=false;
 function lrefEl(){ if(!LAUD){ LAUD=new Audio(); LAUD.preload='auto'; LAUD.setAttribute('playsinline',''); } return LAUD; }
-function lplay(){ var a=lrefEl(); try{ a.pause(); }catch(e){} a.onended=null; a.src='audio/la/learn/'+S.learnSet+'/'+S.li+'.mp3'; a.play().catch(function(){}); }
+function lbtnWire(a,btn){ if(!btn) return;
+  function clr(){ btn.classList.remove('busy','playing'); btn.style.removeProperty('--ap'); }
+  a.onwaiting=function(){ btn.classList.add('busy'); };
+  a.onplaying=function(){ btn.classList.remove('busy'); btn.classList.add('playing'); };
+  a.ontimeupdate=function(){ if(a.duration) btn.style.setProperty('--ap',(a.currentTime/a.duration*100)+'%'); };
+  a.onended=clr; a.onpause=clr; a.onerror=clr;
+}
+function lplay(){ var a=lrefEl(), btn=document.getElementById('lplayBtn');
+  a.onwaiting=a.onplaying=a.ontimeupdate=a.onended=a.onpause=a.onerror=null;
+  try{ a.pause(); }catch(e){}
+  if(btn){ btn.classList.remove('playing'); btn.classList.add('busy'); btn.style.removeProperty('--ap'); }
+  lbtnWire(a,btn);
+  a.src='audio/la/learn/'+S.learnSet+'/'+S.li+'.mp3';
+  a.play().catch(function(){ if(btn) btn.classList.remove('busy','playing'); });
+}
 function lstopRec(){ try{ if(MR&&MR.state&&MR.state!=='inactive') MR.stop(); }catch(e){} recActive=false; }
 function lrec(){
   if(recActive){ lstopRec(); return; }
@@ -1569,7 +1590,10 @@ function lrec(){
     MR.start(); recActive=true; if(S.view==='learn') learnView();
   }).catch(function(){ recActive=false; alert('Não consegui acessar o microfone. Permita o acesso e tente de novo.'); });
 }
-function lmine(){ var key=S.learnSet+'-'+S.li; if(!RECURL[key]) return; var a=new Audio(RECURL[key]); a.play().catch(function(){}); }
+function lmine(){ var key=S.learnSet+'-'+S.li; if(!RECURL[key]) return; var btn=document.getElementById('lmineBtn'), a=new Audio(RECURL[key]);
+  if(btn){ btn.classList.add('busy'); btn.style.removeProperty('--ap'); }
+  lbtnWire(a,btn);
+  a.play().catch(function(){ if(btn) btn.classList.remove('busy','playing'); }); }
 function lall(){ var a=lrefEl(), i=0, set=S.learnSet, arr=LEARN[set].phrases; try{ a.pause(); }catch(e){}
   function one(){ if(i>=arr.length){ a.onended=null; return; } a.src='audio/la/learn/'+set+'/'+i+'.mp3'; a.onended=function(){ i++; setTimeout(one,280); }; a.play().catch(function(){ a.onended=null; }); }
   one();
@@ -1591,17 +1615,17 @@ function learnView(){
   var key=S.learnSet+'-'+S.li, hasRec=!!RECURL[key];
   var dots=''; for(var d=0;d<n;d++){ dots+='<i class="'+(d===S.li?'on':(d<S.li?'done':''))+'"></i>'; }
   app.innerHTML=
-   '<div class="top"><button class="exit" data-act="lback" aria-label="Escolher outra oração">‹</button>'+
+   '<div class="top"><button class="exit" data-act="lback" aria-label="Voltar às orações">‹</button>'+
      '<p class="eyebrow" style="flex:1;align-self:center;text-align:center">'+set.title+'</p>'+
-     '<button class="exit" data-act="home" aria-label="Voltar ao início">✕</button></div>'+
+     '<span style="width:44px;flex:0 0 44px" aria-hidden="true"></span></div>'+
    '<div class="lprog" aria-hidden="true">'+dots+'</div>'+
    '<div class="scroll">'+
      '<p class="eyebrow" style="text-align:center">Frase '+(S.li+1)+' de '+n+'</p>'+
      '<div class="lcard"><p class="lla">'+ph.la+'</p><p class="lph">'+ph.ph+'</p><p class="lpt">'+ph.pt+'</p></div>'+
      '<div class="player" style="margin-top:14px">'+
-       '<button class="pbtn" data-act="lplay">'+IC.play+'Ouvir</button>'+
+       '<button class="pbtn" data-act="lplay" id="lplayBtn">'+IC.play+'<span class="pblbl">Ouvir</span><i class="aprog"></i></button>'+
        '<button class="pbtn'+(recActive?' rec':'')+'" data-act="lrec">'+(recActive?'■ Parar':'● Gravar')+'</button>'+
-       (hasRec?'<button class="pbtn" data-act="lmine">'+IC.play+'Você</button>':'')+
+       (hasRec?'<button class="pbtn" data-act="lmine" id="lmineBtn">'+IC.play+'<span class="pblbl">Você</span><i class="aprog"></i></button>':'')+
      '</div>'+
      '<p class="note" style="text-align:center;margin-top:10px">Ouça a referência, grave a sua voz e compare. A pronúncia é eclesiástica (de igreja).</p>'+
    '</div>'+
@@ -2327,10 +2351,12 @@ document.addEventListener('keydown', function(e){
 });
 
 /* ---------- Áudio (voz do aparelho) ---------- */
-/* Latim eclesiástico lido por voz italiana: ae vira e, ti+vogal vira zi (gratia = gratsia). */
+/* Latim eclesiástico lido por voz italiana: ae vira e, ti+vogal vira tsi (gratia = grátsia),
+   gn vira nh (regnum = rénhum, Magnificat = Manhíficat). */
 function latinForSpeech(t){
   return t.replace(/æ/g,'e').replace(/Æ/g,'E').replace(/œ/g,'e')
-          .replace(/([^stxSTX])ti(?=[aeiouáéíóú])/g,'$1zi');
+          .replace(/([^stxSTX])ti(?=[aeiouáéíóú])/g,'$1tsi')
+          .replace(/gn/g,'nh').replace(/Gn/g,'Nh');
 }
 var FEM=/alice|federica|paola|elsa|ione|isabella|francesca|female|fem|joana|francisca|luciana|vit[oó]ria|camila|carla|google.*(it|pt)-.*-x-.*[bd]-/i;
 var MAS=/luca|cosimo|diego|marco|giorgio|reed|felipe|jorge|daniel|ricardo|antonio|cristiano|male|masc/i;
