@@ -2327,10 +2327,12 @@ document.addEventListener('keydown', function(e){
 });
 
 /* ---------- Áudio (voz do aparelho) ---------- */
-/* Latim eclesiástico lido por voz italiana: ae vira e, ti+vogal vira zi (gratia = gratsia). */
+/* Latim eclesiástico lido por voz italiana: ae vira e, ti+vogal vira tsi (gratia = grátsia),
+   gn vira nh (regnum = rénhum, Magnificat = Manhíficat). */
 function latinForSpeech(t){
   return t.replace(/æ/g,'e').replace(/Æ/g,'E').replace(/œ/g,'e')
-          .replace(/([^stxSTX])ti(?=[aeiouáéíóú])/g,'$1zi');
+          .replace(/([^stxSTX])ti(?=[aeiouáéíóú])/g,'$1tsi')
+          .replace(/gn/g,'nh').replace(/Gn/g,'Nh');
 }
 var FEM=/alice|federica|paola|elsa|ione|isabella|francesca|female|fem|joana|francisca|luciana|vit[oó]ria|camila|carla|google.*(it|pt)-.*-x-.*[bd]-/i;
 var MAS=/luca|cosimo|diego|marco|giorgio|reed|felipe|jorge|daniel|ricardo|antonio|cristiano|male|masc/i;

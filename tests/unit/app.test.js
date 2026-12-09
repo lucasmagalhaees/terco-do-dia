@@ -30,15 +30,16 @@ function freshWindow() {
   return dom.window;
 }
 
-test('latinForSpeech: æ vira e, ti+vogal vira zi, mas não depois de s/t/x', () => {
+test('latinForSpeech: æ vira e, ti+vogal vira tsi e gn vira nh, mas não depois de s/t/x', () => {
   const w = freshWindow();
   const f = w.latinForSpeech;
   assert.strictEqual(f('cælum'), 'celum');
   assert.strictEqual(f('Hevæ'), 'Heve');
-  assert.strictEqual(f('grátia'), 'grázia');       // ti -> zi
-  assert.strictEqual(f('Pónzio'), 'Pónzio');        // já tratado, não muda
-  assert.match(f('tentatiónem'), /tentaziónem/);
+  assert.strictEqual(f('grátia'), 'grátsia');       // ti -> tsi
+  assert.match(f('tentatiónem'), /tentatsiónem/);
   assert.strictEqual(f('hóstia'), 'hóstia');        // sti não muda
+  assert.strictEqual(f('regnum'), 'renhum');        // gn -> nh
+  assert.strictEqual(f('Magnificat'), 'Manhificat');
 });
 
 test('chunks: frase curta fica inteira, texto longo quebra em pedaços <= ~180', () => {
