@@ -524,7 +524,20 @@ Object.assign(PRAYERS, {
     la:'Deus, in adiutorium meum intende. Domine, ad adiuvandum me festina. Gloria Patri, et Filio, et Spiritui Sancto. Amen.' },
   smClose:{ name:{pt:'Oração final a São Miguel',la:'Oratio'},
     pt:'Soberano príncipe São Miguel Arcanjo, honra e esplendor da Igreja militante, defendei-nos de todos os nossos inimigos visíveis e invisíveis, e não permitais que caiamos sob a tirania deles. Amém.',
-    la:'Princeps gloriosissime, sancte Michael Archangele, esto memor nostri; hic et ubique semper deprecare pro nobis Filium Dei. Amen.' }
+    la:'Princeps gloriosissime, sancte Michael Archangele, esto memor nostri; hic et ubique semper deprecare pro nobis Filium Dei. Amen.' },
+  invocacoes:{ name:{pt:'Invocações finais',la:'Invocationes'},
+    pt:'Ó Maria concebida sem pecado, rogai por nós que recorremos a Vós.<br>São José Castíssimo, rogai por nós.<br>São Miguel Arcanjo, protegei-nos no combate.',
+    la:'O Maria sine labe concepta, ora pro nobis qui confugimus ad te.<br>Sancte Ioseph castissime, ora pro nobis.<br>Sancte Michael Archangele, defende nos in proelio.' },
+  saopatricio:{ name:{pt:'Oração de São Patrício (A Couraça)',la:'Lorica Sancti Patricii'},
+    pt:'Hoje me levanto com poderosa força e invoco à Santíssima Trindade com trinitária fé professando a unidade do Criador e da criatura.'+
+       '<br><br>Hoje me levanto com a força do nascimento de Cristo, com a graça do seu batismo, com a força de sua crucificação e morte, com a força de sua ressurreição e ascensão, com a força de seu retorno no dia do juízo.'+
+       '<br><br>Hoje me levanto com a força do amor do Querubim, obediente aos anjos, a serviço dos arcanjos, na esperança da ressurreição para encontrar consolo com as orações dos patriarcas, as predições dos profetas, os ensinamentos dos apóstolos, a fé dos confessores, a inocência das santas virgens, os feitos dos homens de bem.'+
+       '<br><br>Hoje me levanto com a força dos céus: a luz do sol, o brilho da lua, o esplendor do fogo, a velocidade do trovão, a rapidez do vento, a profundidade dos mares, a permanência da terra, a firmeza da rocha.'+
+       '<br><br>Hoje me levanto com a força de Deus que me guia: sua grandeza que me apoia, sua sabedoria que me guia, seu olho que me cuida, seu ouvido que me escuta, sua palavra que me fala, sua mão que me defende, seu caminho para segui-lo, seu escudo para proteger-me, sua Eucaristia para livrar-me das armadilhas do demônio, da tentação dos vícios, daqueles que me desejam o mal, longe ou perto, só ou acompanhado.'+
+       '<br><br>Invoco hoje estes poderes para que se levantem entre mim e estes males, contra todos e cruéis infames poderes que desejam o mal, para meu corpo, contra as invocações dos falsos profetas, contra as nefastas leis da pagania, contra as falsas leis da heresia, contra as artes da idolatria, contra os feitiços das bruxas, quiromantes e feiticeiros, contra todo conhecimento que corrompe o corpo e a alma.'+
+       '<br><br>Cristo que me protege hoje contra o veneno, contra o fogo, contra morrer afogado, contra ser ferido, para que assim venha a mim abundante consolo.'+
+       '<br><br>Cristo comigo,<br>Cristo à minha frente,<br>Cristo atrás de mim,<br>Cristo em mim,<br>Cristo abaixo de mim,<br>Cristo sobre mim,<br>Cristo à minha direita,<br>Cristo à minha esquerda,<br>Cristo quando me deito,<br>Cristo quando me sento,<br>Cristo quando me levanto,<br>Cristo no coração de todo homem que pensa em mim,<br>Cristo na boca de quem fale de mim,<br>Cristo em todo olho que me vê,<br>Cristo em todo ouvido que me ouve.'+
+       '<br><br>Hoje me levanto com poderosa força e invoco à Santíssima Trindade com trinitária fé professando a unidade do Criador e da criatura. Amém.' }
 });
 
 /* Ladainha de Nossa Senhora (de Loreto). resp: "P" = tende piedade de nós, "O" = ouvi-nos,
@@ -906,7 +919,7 @@ var KEY = 'terco-do-dia-v1';
 var now = new Date();
 var todayKey = now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
 var todaySet = BY_DAY[now.getDay()];
-var S = { lang:'pt', set:todaySet, view:'home', i:0, c:0, day:todayKey, started:false, auto:false, notif:false, voice:'m', say:false, vrate:1, theme:'auto', remTime:'20:10', timeLock:true, pace:1.2, log:[], setsDone:{}, rosDone:false, santos:{}, mode:'terco', learnSet:'ave', li:0, missas:[], calYM:null, nudgeHid:null, fontScale:1, intentions:{}, finals:{ladainha:false, miguel:false}, family:false, devo:null, novena:null, setDays:{}, haptic:true, tint:'auto', achSeen:[] };
+var S = { lang:'pt', set:todaySet, view:'home', i:0, c:0, day:todayKey, started:false, auto:false, notif:false, voice:'m', say:false, vrate:1, theme:'auto', remTime:'20:10', timeLock:true, pace:1.2, log:[], setsDone:{}, rosDone:false, santos:{}, mode:'terco', learnSet:'ave', li:0, missas:[], calYM:null, nudgeHid:null, fontScale:1, intentions:{}, finals:{ladainha:false, miguel:false, invoc:false, patricio:false}, family:false, devo:null, novena:null, setDays:{}, haptic:true, tint:'auto', achSeen:[] };
 var PENDING_ACH=[];
 function confetti(){
   if(RM) return;
@@ -944,7 +957,7 @@ function load(){
     if(o.mode) S.mode = o.mode;
     if(o.fontScale) S.fontScale = o.fontScale;
     if(o.intentions) S.intentions = o.intentions;
-    if(o.finals){ S.finals.ladainha=!!o.finals.ladainha; S.finals.miguel=!!o.finals.miguel; }
+    if(o.finals){ S.finals.ladainha=!!o.finals.ladainha; S.finals.miguel=!!o.finals.miguel; S.finals.invoc=!!o.finals.invoc; S.finals.patricio=!!o.finals.patricio; }
     if(typeof o.family==='boolean') S.family = o.family;
     if(o.novena) S.novena = o.novena;
     if(o.day === todayKey && o.started && SETS[o.set]){
@@ -982,6 +995,8 @@ function build(){
   st.push({k:'defuntos',phase:'Final'});
   if(S.finals && S.finals.ladainha) st.push({k:'ladainha',phase:'Final'});
   if(S.finals && S.finals.miguel) st.push({k:'saomiguel',phase:'Final'});
+  if(S.finals && S.finals.invoc) st.push({k:'invocacoes',phase:'Final'});
+  if(S.finals && S.finals.patricio) st.push({k:'saopatricio',phase:'Final'});
   st.push({k:'sinal',phase:'Final',end:true});
   return st;
 }
@@ -1792,6 +1807,8 @@ function settingsView(){
     '<div class="stack">'+
       '<button class="btn ghost'+(S.finals.ladainha?' on':'')+'" data-act="tg-ladainha">Ladainha de N. Senhora: '+(S.finals.ladainha?'sim':'não')+'</button>'+
       '<button class="btn ghost'+(S.finals.miguel?' on':'')+'" data-act="tg-miguel">Oração a São Miguel: '+(S.finals.miguel?'sim':'não')+'</button>'+
+      '<button class="btn ghost'+(S.finals.invoc?' on':'')+'" data-act="tg-invoc">Invocações finais (Maria, S. José, S. Miguel): '+(S.finals.invoc?'sim':'não')+'</button>'+
+      '<button class="btn ghost'+(S.finals.patricio?' on':'')+'" data-act="tg-patricio">Oração de São Patrício: '+(S.finals.patricio?'sim':'não')+'</button>'+
     '</div>'+
     '<p class="eyebrow label">Reza em família</p>'+
     '<div class="stack"><button class="btn ghost'+(S.family?' on':'')+'" data-act="tg-family">Modo puxar/responder: '+(S.family?'sim':'não')+'</button></div>'+
@@ -2061,8 +2078,9 @@ function stepSpeech(){
   var p=PRAYERS[st.k], pt=(S.lang!=='la'), txt='';
   if(st.firstOfSet && S.mode==='rosario'){ txt+= (pt?SETS[st.setKey].name.pt:SETS[st.setKey].name.la)+'. '; }
   if(st.announce){ txt+= pt ? ORDPT[st.dec]+' mistério. '+st.myst.pt+'. ' : st.myst.la+'. '; var _m=medText(st,S.lang==='la'); if(_m) txt+= _m+' '; }
-  txt+= pt ? p.pt : p.la;
-  return pt ? txt : latinForSpeech(txt);
+  txt+= pt ? p.pt : (p.la||p.pt);
+  txt = txt.replace(/<br\s*\/?>/gi,'. ').replace(/<[^>]+>/g,'');
+  return (pt || !p.la) ? txt : latinForSpeech(txt);
 }
 function chunks(t){
   var parts=t.match(/[^.;!?]+[.;!?]*/g)||[t], out=[], cur='';
@@ -2117,7 +2135,7 @@ function audioEl(){
   }
   return AUD;
 }
-var HASLA={pelosinal:1,pai:1,ave:1,gloria:1,fatima:1,credo:1,salve:1,defuntos:1,anjo:1,oferecimento:1,gracas:1,sinal:1};
+var HASLA={pelosinal:1,pai:1,ave:1,gloria:1,fatima:1,credo:1,salve:1,defuntos:1,anjo:1,oferecimento:1,gracas:1,sinal:1,invocacoes:1};
 function clipUrl(id){ if(S.lang==='la') return 'audio/la/'+id+'.mp3'; return 'audio/'+(S.voice==='m'?'m':'f')+'/'+id+'.mp3'; }
 function stepClips(){
   var st=STEPS[S.i], arr=[];
@@ -2275,6 +2293,8 @@ app.addEventListener('click', function(e){
   if(a==='go-historico'){ S.view='historico'; render(); return; }
   if(a==='tg-ladainha'){ S.finals.ladainha=!S.finals.ladainha; save(); settingsView(); return; }
   if(a==='tg-miguel'){ S.finals.miguel=!S.finals.miguel; save(); settingsView(); return; }
+  if(a==='tg-invoc'){ S.finals.invoc=!S.finals.invoc; save(); settingsView(); return; }
+  if(a==='tg-patricio'){ S.finals.patricio=!S.finals.patricio; save(); settingsView(); return; }
   if(a==='tg-family'){ S.family=!S.family; save(); settingsView(); return; }
   if(a==='tg-haptic'){ S.haptic=!S.haptic; save(); if(S.haptic && navigator.vibrate){ try{ navigator.vibrate(12); }catch(e){} } settingsView(); return; }
   if(t.dataset.tint){ S.tint=t.dataset.tint; save(); render(); return; }
