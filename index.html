@@ -2078,9 +2078,9 @@ function stepSpeech(){
   var p=PRAYERS[st.k], pt=(S.lang!=='la'), txt='';
   if(st.firstOfSet && S.mode==='rosario'){ txt+= (pt?SETS[st.setKey].name.pt:SETS[st.setKey].name.la)+'. '; }
   if(st.announce){ txt+= pt ? ORDPT[st.dec]+' mistério. '+st.myst.pt+'. ' : st.myst.la+'. '; var _m=medText(st,S.lang==='la'); if(_m) txt+= _m+' '; }
-  txt+= pt ? p.pt : p.la;
+  txt+= pt ? p.pt : (p.la||p.pt);
   txt = txt.replace(/<br\s*\/?>/gi,'. ').replace(/<[^>]+>/g,'');
-  return pt ? txt : latinForSpeech(txt);
+  return (pt || !p.la) ? txt : latinForSpeech(txt);
 }
 function chunks(t){
   var parts=t.match(/[^.;!?]+[.;!?]*/g)||[t], out=[], cur='';
@@ -2135,7 +2135,7 @@ function audioEl(){
   }
   return AUD;
 }
-var HASLA={pelosinal:1,pai:1,ave:1,gloria:1,fatima:1,credo:1,salve:1,defuntos:1,anjo:1,oferecimento:1,gracas:1,sinal:1};
+var HASLA={pelosinal:1,pai:1,ave:1,gloria:1,fatima:1,credo:1,salve:1,defuntos:1,anjo:1,oferecimento:1,gracas:1,sinal:1,invocacoes:1};
 function clipUrl(id){ if(S.lang==='la') return 'audio/la/'+id+'.mp3'; return 'audio/'+(S.voice==='m'?'m':'f')+'/'+id+'.mp3'; }
 function stepClips(){
   var st=STEPS[S.i], arr=[];
