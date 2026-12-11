@@ -537,7 +537,8 @@ Object.assign(PRAYERS, {
        '<br><br>Invoco hoje estes poderes para que se levantem entre mim e estes males, contra todos e cruéis infames poderes que desejam o mal, para meu corpo, contra as invocações dos falsos profetas, contra as nefastas leis da pagania, contra as falsas leis da heresia, contra as artes da idolatria, contra os feitiços das bruxas, quiromantes e feiticeiros, contra todo conhecimento que corrompe o corpo e a alma.'+
        '<br><br>Cristo que me protege hoje contra o veneno, contra o fogo, contra morrer afogado, contra ser ferido, para que assim venha a mim abundante consolo.'+
        '<br><br>Cristo comigo,<br>Cristo à minha frente,<br>Cristo atrás de mim,<br>Cristo em mim,<br>Cristo abaixo de mim,<br>Cristo sobre mim,<br>Cristo à minha direita,<br>Cristo à minha esquerda,<br>Cristo quando me deito,<br>Cristo quando me sento,<br>Cristo quando me levanto,<br>Cristo no coração de todo homem que pensa em mim,<br>Cristo na boca de quem fale de mim,<br>Cristo em todo olho que me vê,<br>Cristo em todo ouvido que me ouve.'+
-       '<br><br>Hoje me levanto com poderosa força e invoco à Santíssima Trindade com trinitária fé professando a unidade do Criador e da criatura. Amém.' }
+       '<br><br>Hoje me levanto com poderosa força e invoco à Santíssima Trindade com trinitária fé professando a unidade do Criador e da criatura. Amém.',
+    la:'Ad Temoriam hodie potentiam praepollentem invoco Trinitatis, credo in Trinitatem sub unitate numinis elementorum.<br><br>Apud Temoriam hodie virtutem nativitatis Christi cum ea ejus baptismi, virtutem crucifixionis cum ea ejus sepulturae, virtutem resurrectionis cum ea ascensionis, virtutem adventus ad judicium aeternum.<br><br>Apud Temoriam hodie virtutem amoris Seraphim in obsequio angelorum, in spe resurrectionis ad adipiscendum praemium, in orationibus nobilium Patrum, in praedictionibus prophetarum, in praedicationibus apostolorum, in fide confessorum, in castitate sanctarum virginum, in actis justorum virorum.<br><br>Apud Temoriam hodie potentiam coeli, lucem solis, candorem nivis, vim ignis, rapiditatem fulguris, velocitatem venti, profunditatem maris, stabilitatem terrae, duritiam petrarum.<br><br>Ad Temoriam hodie potentia Dei me dirigat, potestas Dei me conservet, sapientia Dei me edoceat, oculus Dei mihi provideat, auris Dei me exaudiat, verbum Dei me disertum faciat, manus Dei me protegat, via Dei mihi patefiat, scutum Dei me protegat, exercitus Dei me defendat, contra insidias daemonum, contra illecebras vitiorum, contra inclinationes animi, contra omnem hominem qui meditetur injuriam mihi, procul et prope, cum paucis et cum multis.<br><br>Posui circa me hodie omnes potentias has contra omnem potentiam hostilem saevam, contra incantamenta pseudo-vatum, contra nigras leges gentilitatis, contra pseudo-leges haereseos, contra dolum idololatriae, contra incantamenta mulierum et fabrorum ferrariorum et druidum, contra omnem scientiam quae occaecat animum hominis.<br><br>Christus me protegat hodie contra venenum, contra combustionem, contra demersionem, contra vulnera, donec meritus essem multum praemii.<br><br>Christus mecum,<br>Christus ante me,<br>Christus me pone,<br>Christus in me,<br>Christus infra me,<br>Christus supra me,<br>Christus ad dextram meam,<br>Christus ad laevam meam,<br>Christus hinc,<br>Christus illinc,<br>Christus a tergo,<br>Christus in corde omnis hominis quem alloquar,<br>Christus in ore cujusvis qui me loquatur,<br>Christus in omni oculo qui me videat,<br>Christus in omni aure qui me audiat.<br><br>Ad Temoriam hodie potentiam praepollentem invoco Trinitatis, credo in Trinitatem sub unitate numinis elementorum. Domini est salus, Domini est salus, Christi est salus; salus tua, Domine, sit semper nobiscum. Amen.' }
 });
 
 /* Ladainha de Nossa Senhora (de Loreto). resp: "P" = tende piedade de nós, "O" = ouvi-nos,
@@ -545,28 +546,70 @@ Object.assign(PRAYERS, {
 var LADAINHA = {
   name:{pt:'Ladainha de Nossa Senhora',la:'Litaniae Lauretanae'},
   lines:[
-    ['Senhor, tende piedade de nós.',''],['Cristo, tende piedade de nós.',''],['Senhor, tende piedade de nós.',''],
-    ['Jesus Cristo, ouvi-nos.','Jesus Cristo, ouvi-nos.'],['Jesus Cristo, atendei-nos.','Jesus Cristo, atendei-nos.'],
-    ['Deus Pai do Céu,','tende piedade de nós.'],['Deus Filho, Redentor do mundo,','tende piedade de nós.'],
-    ['Deus Espírito Santo,','tende piedade de nós.'],['Santíssima Trindade, que sois um só Deus,','tende piedade de nós.'],
-    ['Santa Maria,','R'],['Santa Mãe de Deus,','R'],['Santa Virgem das virgens,','R'],
-    ['Mãe de Cristo,','R'],['Mãe da Igreja,','R'],['Mãe da divina graça,','R'],['Mãe da misericórdia,','R'],
-    ['Mãe puríssima,','R'],['Mãe castíssima,','R'],['Mãe imaculada,','R'],['Mãe intacta,','R'],
-    ['Mãe amável,','R'],['Mãe admirável,','R'],['Mãe do bom conselho,','R'],['Mãe do Criador,','R'],['Mãe do Salvador,','R'],
-    ['Virgem prudentíssima,','R'],['Virgem venerável,','R'],['Virgem louvável,','R'],['Virgem poderosa,','R'],
-    ['Virgem clemente,','R'],['Virgem fiel,','R'],
-    ['Espelho de justiça,','R'],['Sede da sabedoria,','R'],['Causa da nossa alegria,','R'],
-    ['Vaso espiritual,','R'],['Vaso honorífico,','R'],['Vaso insigne de devoção,','R'],
-    ['Rosa mística,','R'],['Torre de Davi,','R'],['Torre de marfim,','R'],['Casa de ouro,','R'],
-    ['Arca da aliança,','R'],['Porta do céu,','R'],['Estrela da manhã,','R'],
-    ['Saúde dos enfermos,','R'],['Refúgio dos pecadores,','R'],['Consoladora dos aflitos,','R'],['Auxílio dos cristãos,','R'],
-    ['Rainha dos Anjos,','R'],['Rainha dos Patriarcas,','R'],['Rainha dos Profetas,','R'],['Rainha dos Apóstolos,','R'],
-    ['Rainha dos Mártires,','R'],['Rainha dos Confessores,','R'],['Rainha das Virgens,','R'],['Rainha de todos os Santos,','R'],
-    ['Rainha concebida sem pecado original,','R'],['Rainha assunta ao Céu,','R'],['Rainha do santíssimo Rosário,','R'],
-    ['Rainha da família,','R'],['Rainha da paz,','R'],
-    ['Cordeiro de Deus, que tirais o pecado do mundo,','perdoai-nos, Senhor.'],
-    ['Cordeiro de Deus, que tirais o pecado do mundo,','ouvi-nos, Senhor.'],
-    ['Cordeiro de Deus, que tirais o pecado do mundo,','tende piedade de nós.']
+    ['Senhor, tende piedade de nós.','','Kyrie, eleison.',''],
+    ['Cristo, tende piedade de nós.','','Christe, eleison.',''],
+    ['Senhor, tende piedade de nós.','','Kyrie, eleison.',''],
+    ['Jesus Cristo, ouvi-nos.','Jesus Cristo, ouvi-nos.','Christe, audi nos.','Christe, audi nos.'],
+    ['Jesus Cristo, atendei-nos.','Jesus Cristo, atendei-nos.','Christe, exaudi nos.','Christe, exaudi nos.'],
+    ['Deus Pai do Céu,','tende piedade de nós.','Pater de caelis, Deus,','miserere nobis.'],
+    ['Deus Filho, Redentor do mundo,','tende piedade de nós.','Fili, Redemptor mundi, Deus,','miserere nobis.'],
+    ['Deus Espírito Santo,','tende piedade de nós.','Spiritus Sancte, Deus,','miserere nobis.'],
+    ['Santíssima Trindade, que sois um só Deus,','tende piedade de nós.','Sancta Trinitas, unus Deus,','miserere nobis.'],
+    ['Santa Maria,','R','Sancta Maria,','R'],
+    ['Santa Mãe de Deus,','R','Sancta Dei Genetrix,','R'],
+    ['Santa Virgem das virgens,','R','Sancta Virgo virginum,','R'],
+    ['Mãe de Cristo,','R','Mater Christi,','R'],
+    ['Mãe da Igreja,','R','Mater Ecclesiae,','R'],
+    ['Mãe da divina graça,','R','Mater divinae gratiae,','R'],
+    ['Mãe da misericórdia,','R','Mater misericordiae,','R'],
+    ['Mãe puríssima,','R','Mater purissima,','R'],
+    ['Mãe castíssima,','R','Mater castissima,','R'],
+    ['Mãe imaculada,','R','Mater inviolata,','R'],
+    ['Mãe intacta,','R','Mater intemerata,','R'],
+    ['Mãe amável,','R','Mater amabilis,','R'],
+    ['Mãe admirável,','R','Mater admirabilis,','R'],
+    ['Mãe do bom conselho,','R','Mater boni consilii,','R'],
+    ['Mãe do Criador,','R','Mater Creatoris,','R'],
+    ['Mãe do Salvador,','R','Mater Salvatoris,','R'],
+    ['Virgem prudentíssima,','R','Virgo prudentissima,','R'],
+    ['Virgem venerável,','R','Virgo veneranda,','R'],
+    ['Virgem louvável,','R','Virgo praedicanda,','R'],
+    ['Virgem poderosa,','R','Virgo potens,','R'],
+    ['Virgem clemente,','R','Virgo clemens,','R'],
+    ['Virgem fiel,','R','Virgo fidelis,','R'],
+    ['Espelho de justiça,','R','Speculum iustitiae,','R'],
+    ['Sede da sabedoria,','R','Sedes sapientiae,','R'],
+    ['Causa da nossa alegria,','R','Causa nostrae laetitiae,','R'],
+    ['Vaso espiritual,','R','Vas spirituale,','R'],
+    ['Vaso honorífico,','R','Vas honorabile,','R'],
+    ['Vaso insigne de devoção,','R','Vas insigne devotionis,','R'],
+    ['Rosa mística,','R','Rosa mystica,','R'],
+    ['Torre de Davi,','R','Turris Davidica,','R'],
+    ['Torre de marfim,','R','Turris eburnea,','R'],
+    ['Casa de ouro,','R','Domus aurea,','R'],
+    ['Arca da aliança,','R','Foederis arca,','R'],
+    ['Porta do céu,','R','Ianua caeli,','R'],
+    ['Estrela da manhã,','R','Stella matutina,','R'],
+    ['Saúde dos enfermos,','R','Salus infirmorum,','R'],
+    ['Refúgio dos pecadores,','R','Refugium peccatorum,','R'],
+    ['Consoladora dos aflitos,','R','Consolatrix afflictorum,','R'],
+    ['Auxílio dos cristãos,','R','Auxilium christianorum,','R'],
+    ['Rainha dos Anjos,','R','Regina angelorum,','R'],
+    ['Rainha dos Patriarcas,','R','Regina patriarcharum,','R'],
+    ['Rainha dos Profetas,','R','Regina prophetarum,','R'],
+    ['Rainha dos Apóstolos,','R','Regina apostolorum,','R'],
+    ['Rainha dos Mártires,','R','Regina martyrum,','R'],
+    ['Rainha dos Confessores,','R','Regina confessorum,','R'],
+    ['Rainha das Virgens,','R','Regina virginum,','R'],
+    ['Rainha de todos os Santos,','R','Regina sanctorum omnium,','R'],
+    ['Rainha concebida sem pecado original,','R','Regina sine labe originali concepta,','R'],
+    ['Rainha assunta ao Céu,','R','Regina in caelum assumpta,','R'],
+    ['Rainha do santíssimo Rosário,','R','Regina sacratissimi rosarii,','R'],
+    ['Rainha da família,','R','Regina familiae,','R'],
+    ['Rainha da paz,','R','Regina pacis,','R'],
+    ['Cordeiro de Deus, que tirais o pecado do mundo,','perdoai-nos, Senhor.','Agnus Dei, qui tollis peccata mundi,','parce nobis, Domine.'],
+    ['Cordeiro de Deus, que tirais o pecado do mundo,','ouvi-nos, Senhor.','Agnus Dei, qui tollis peccata mundi,','exaudi nos, Domine.'],
+    ['Cordeiro de Deus, que tirais o pecado do mundo,','tende piedade de nós.','Agnus Dei, qui tollis peccata mundi,','miserere nobis.']
   ]
 };
 
@@ -1032,9 +1075,11 @@ function buildSaoMiguel(){
 function startDevo(d){ S.devo=d; STEPS=buildDevo(d); S.i=0; S.c=0; S.started=true; S.view='pray'; save(); render(); }
 function buildDevo(d){ return d==='saomiguel'?buildSaoMiguel():buildMisericordia(); }
 function ladainhaHTML(){
+  var la=(S.lang==='la');
   return LADAINHA.lines.map(function(l){
-    var r = l[1]==='R' ? 'rogai por nós' : l[1];
-    return '<p class="prayer" style="margin:.28em 0">'+l[0]+(r?' <span class="resp">'+r+'</span>':'')+'</p>';
+    var inv = la ? l[2] : l[0], resp = la ? l[3] : l[1];
+    var r = resp==='R' ? (la?'ora pro nobis':'rogai por nós') : resp;
+    return '<p class="prayer" style="margin:.28em 0">'+inv+(r?' <span class="resp">'+r+'</span>':'')+'</p>';
   }).join('');
 }
 function devocoesView(){
@@ -2027,7 +2072,9 @@ function done(){
 
 var autoTimer=0;
 function delayFor(){
-  var st=STEPS[S.i], p=PRAYERS[st.k], w=(S.lang==='pt'?p.pt:p.la).split(/\s+/).length;
+  var st=STEPS[S.i], p=PRAYERS[st.k];
+  var t=(st.k==='ladainha')?stepSpeech():(p?(S.lang==='pt'?p.pt:(p.la||p.pt)):'');
+  var w=(t||'').replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length||1;
   return Math.round((1500+w*360+(st.announce?2500:0))*S.pace);
 }
 /* ---------- Karaokê (só no modo Automático) ----------
@@ -2074,7 +2121,7 @@ function medText(st,la){ if(la){ return (st.myst.medLa||'').replace(/^In hoc mys
 function stepSpeech(){
   var st=STEPS[S.i];
   if(st.salut){ return S.lang==='la' ? latinForSpeech(st.salut) : st.salut; }
-  if(st.k==='ladainha'){ return LADAINHA.lines.map(function(l){ var r=l[1]==='R'?'rogai por nós':l[1]; return l[0]+(r?' '+r:''); }).join(' '); }
+  if(st.k==='ladainha'){ var lla=(S.lang==='la'); var lt=LADAINHA.lines.map(function(l){ var inv=lla?l[2]:l[0], rp=lla?l[3]:l[1]; var r=rp==='R'?(lla?'ora pro nobis':'rogai por nós'):rp; return inv+(r?' '+r:''); }).join(' '); return lla?latinForSpeech(lt):lt; }
   var p=PRAYERS[st.k], pt=(S.lang!=='la'), txt='';
   if(st.firstOfSet && S.mode==='rosario'){ txt+= (pt?SETS[st.setKey].name.pt:SETS[st.setKey].name.la)+'. '; }
   if(st.announce){ txt+= pt ? ORDPT[st.dec]+' mistério. '+st.myst.pt+'. ' : st.myst.la+'. '; var _m=medText(st,S.lang==='la'); if(_m) txt+= _m+' '; }
@@ -2135,11 +2182,12 @@ function audioEl(){
   }
   return AUD;
 }
-var HASLA={pelosinal:1,pai:1,ave:1,gloria:1,fatima:1,credo:1,salve:1,defuntos:1,anjo:1,oferecimento:1,gracas:1,sinal:1,invocacoes:1};
-function clipUrl(id){ if(S.lang==='la') return 'audio/la/'+id+'.mp3'; return 'audio/'+(S.voice==='m'?'m':'f')+'/'+id+'.mp3'; }
+var HASLA={pelosinal:1,pai:1,ave:1,gloria:1,fatima:1,credo:1,salve:1,defuntos:1,anjo:1,oferecimento:1,gracas:1,sinal:1,invocacoes:1,saopatricio:1};
+var PTONLY={}; /* orações só com áudio em pt: tocam audio/m mesmo no modo latim */
+function clipUrl(id){ if(PTONLY[id]) return 'audio/m/'+id+'.mp3'; if(S.lang==='la') return 'audio/la/'+id+'.mp3'; return 'audio/'+(S.voice==='m'?'m':'f')+'/'+id+'.mp3'; }
 function stepClips(){
   var st=STEPS[S.i], arr=[];
-  if(S.lang==='la'){ if(st.phase==='Início' && st.k==='ave' && st.count===3) arr.push('vint-'+S.c); if(st.announce && st.setKey) arr.push('myst-'+st.setKey+'-'+st.dec); if(st.k && HASLA[st.k]) arr.push(st.k); return arr; }
+  if(S.lang==='la'){ if(st.phase==='Início' && st.k==='ave' && st.count===3) arr.push('vint-'+S.c); if(st.announce && st.setKey) arr.push('myst-'+st.setKey+'-'+st.dec); if(st.k && (HASLA[st.k]||PTONLY[st.k])) arr.push(st.k); return arr; }
   if(st.phase==='Início' && st.k==='ave' && st.count===3) arr.push('vint-'+S.c);
   if(st.announce && st.setKey) arr.push('myst-'+st.setKey+'-'+st.dec);
   if(st.k) arr.push(st.k);
@@ -2158,10 +2206,10 @@ function setMedia(){
 }
 function playClips(ids, tok, done){
   var la=(S.lang==='la');
-  if(!ids.length){ done(la?false:true); return; }
-  for(var j=0;j<ids.length;j++){ if(clipFail[clipUrl(ids[j])]){ if(la){ done(false); } else { narrate(stepSpeech(), tok, done); } return; } }
+  if(!ids.length){ if(la){ var sp0=stepSpeech(); if(sp0){ narrate(sp0, tok, done); return; } } done(la?false:true); return; }
+  for(var j=0;j<ids.length;j++){ if(clipFail[clipUrl(ids[j])]){ narrate(stepSpeech(), tok, done); return; } }
   var a=audioEl(), i=0, fell=false;
-  function fail(){ if(fell||tok!==speakTok) return; fell=true; if(la){ done(false); } else { narrate(stepSpeech(), tok, done); } }
+  function fail(){ if(fell||tok!==speakTok) return; fell=true; narrate(stepSpeech(), tok, done); }
   function one(){
     if(tok!==speakTok) return;
     if(i>=ids.length){ done(true); return; }
@@ -2371,12 +2419,16 @@ document.addEventListener('keydown', function(e){
 });
 
 /* ---------- Áudio (voz do aparelho) ---------- */
-/* Latim eclesiástico lido por voz italiana: ae vira e, ti+vogal vira tsi (gratia = grátsia),
-   gn vira nh (regnum = rénhum, Magnificat = Manhíficat). */
+/* Latim eclesiástico lido por voz italiana: ae/æ/oe viram e, ti+vogal vira tsi (gratia = grátsia),
+   gn vira nh (regnum = rénhum, Magnificat = Manhíficat), ct vira kt, x vira ks, j vira i (Jesus = Iesus). */
 function latinForSpeech(t){
   return t.replace(/æ/g,'e').replace(/Æ/g,'E').replace(/œ/g,'e')
+          .replace(/ae/g,'e').replace(/Ae/g,'E').replace(/oe/g,'e').replace(/Oe/g,'E')
+          .replace(/j/g,'i').replace(/J/g,'I')
           .replace(/([^stxSTX])ti(?=[aeiouáéíóú])/g,'$1tsi')
-          .replace(/gn/g,'nh').replace(/Gn/g,'Nh');
+          .replace(/gn/g,'nh').replace(/Gn/g,'Nh')
+          .replace(/ct/g,'kt').replace(/Ct/g,'Kt')
+          .replace(/x/g,'ks').replace(/X/g,'Ks');
 }
 var FEM=/alice|federica|paola|elsa|ione|isabella|francesca|female|fem|joana|francisca|luciana|vit[oó]ria|camila|carla|google.*(it|pt)-.*-x-.*[bd]-/i;
 var MAS=/luca|cosimo|diego|marco|giorgio|reed|felipe|jorge|daniel|ricardo|antonio|cristiano|male|masc/i;
