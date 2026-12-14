@@ -1036,8 +1036,6 @@ function build(){
   st.push({k:'salve',phase:'Final'});
   st.push({k:'anjo',phase:'Final'});
   st.push({k:'defuntos',phase:'Final'});
-  if(S.finals && S.finals.ladainha) st.push({k:'ladainha',phase:'Final'});
-  if(S.finals && S.finals.miguel) st.push({k:'saomiguel',phase:'Final'});
   if(S.finals && S.finals.invoc) st.push({k:'invocacoes',phase:'Final'});
   if(S.finals && S.finals.patricio) st.push({k:'saopatricio',phase:'Final'});
   st.push({k:'sinal',phase:'Final',end:true});
@@ -1847,8 +1845,6 @@ function settingsView(){
     '<p class="note" style="margin:8px 0 0;font-size:.85rem">Velocidade da voz e ritmo do automático ficam no botão "Ajustar velocidades", durante a reza.</p>'+
     '<p class="eyebrow label">Orações finais (depois do terço)</p>'+
     '<div class="stack">'+
-      '<button class="btn ghost'+(S.finals.ladainha?' on':'')+'" data-act="tg-ladainha">Ladainha de N. Senhora: '+(S.finals.ladainha?'sim':'não')+'</button>'+
-      '<button class="btn ghost'+(S.finals.miguel?' on':'')+'" data-act="tg-miguel">Oração a São Miguel: '+(S.finals.miguel?'sim':'não')+'</button>'+
       '<button class="btn ghost'+(S.finals.invoc?' on':'')+'" data-act="tg-invoc">Invocações finais (Maria, S. José, S. Miguel): '+(S.finals.invoc?'sim':'não')+'</button>'+
       '<button class="btn ghost'+(S.finals.patricio?' on':'')+'" data-act="tg-patricio">Oração de São Patrício: '+(S.finals.patricio?'sim':'não')+'</button>'+
     '</div>'+
@@ -2336,8 +2332,6 @@ app.addEventListener('click', function(e){
   if(a==='lit-say'){ litSpeakSection(t.dataset.k); return; }
   if(a==='go-devocoes'){ S.view='devocoes'; render(); return; }
   if(a==='go-historico'){ S.view='historico'; render(); return; }
-  if(a==='tg-ladainha'){ S.finals.ladainha=!S.finals.ladainha; save(); settingsView(); return; }
-  if(a==='tg-miguel'){ S.finals.miguel=!S.finals.miguel; save(); settingsView(); return; }
   if(a==='tg-invoc'){ S.finals.invoc=!S.finals.invoc; save(); settingsView(); return; }
   if(a==='tg-patricio'){ S.finals.patricio=!S.finals.patricio; save(); settingsView(); return; }
   if(a==='tg-family'){ S.family=!S.family; save(); settingsView(); return; }
