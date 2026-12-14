@@ -524,7 +524,7 @@ test('ajustes no topo: engrenagem no relógio abre ajustes; sem aba na navbar', 
   assert.ok(w.document.querySelector('.clkgear[data-act="go-settings"]'), 'engrenagem no topo');
   const labels = [...w.document.querySelectorAll('.navitem')].map(n=>n.getAttribute('aria-label'));
   assert.ok(!labels.some(l=>/Ajustes/.test(l)), 'Ajustes não é mais aba');
-  assert.strictEqual(w.document.querySelectorAll('.navitem').length, 5);
+  assert.strictEqual(w.document.querySelectorAll('.navitem').length, 6);
 });
 
 test('santo API: sucesso mostra foto + extrato e cacheia', async () => {
