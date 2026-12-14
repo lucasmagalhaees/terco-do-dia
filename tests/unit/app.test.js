@@ -274,6 +274,17 @@ test('devoção Divina Misericórdia: estrutura com 5 dezenas e conclusão', () 
   assert.ok(st.some(s => s.k === 'dmHoly' && s.count === 3));
 });
 
+test('exame: áudio sempre na voz brasileira (audio/m), inclusive no modo latim', () => {
+  const w = freshWindow();
+  const st = w.buildDevo('exame');
+  st.forEach(s => {
+    w.S.lang = 'pt';
+    assert.strictEqual(w.clipUrl(s.k), 'audio/m/' + s.k + '.mp3');
+    w.S.lang = 'la';
+    assert.strictEqual(w.clipUrl(s.k), 'audio/m/' + s.k + '.mp3', s.k + ' deve tocar pt mesmo em latim');
+  });
+});
+
 test('devoção Exame de Consciência: roteiro de 10 etapas terminando no salmo', () => {
   const w = freshWindow();
   const st = w.buildDevo('exame');
