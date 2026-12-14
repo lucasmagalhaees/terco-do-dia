@@ -328,26 +328,6 @@ test('detalhe do santo: abre folha com bio e fecha', () => {
   assert.ok(!w.document.getElementById('saintSheet'));
 });
 
-test('ordo missae: tela tem as 5 partes e as orações fixas', () => {
-  const w = freshWindow();
-  w.S.view = 'ordo'; w.render();
-  const txt = w.document.querySelector('.ordo').textContent;
-  ['Ritos Iniciais','Liturgia da Palavra','Liturgia Eucarística','Rito da Comunhão','Ritos Finais']
-    .forEach(s => assert.ok(txt.includes(s), 'falta seção ' + s));
-  assert.ok(/Glória a Deus nas alturas/.test(txt));
-  assert.ok(/Santo, Santo, Santo/.test(txt));
-  assert.ok(/Cordeiro de Deus/.test(txt));
-  assert.strictEqual(w.document.querySelectorAll('.ordosec').length, 5);
-});
-
-test('ordo missae: idioma latim mostra o texto em latim', () => {
-  const w = freshWindow();
-  w.S.lang = 'la'; w.S.view = 'ordo'; w.render();
-  const txt = w.document.querySelector('.ordo').textContent;
-  assert.ok(/Sanctus, Sanctus, Sanctus/.test(txt));
-  assert.ok(/Kýrie, eléison/.test(txt));
-});
-
 test('liturgia: sucesso mostra referências do dia e cacheia (não refaz fetch)', async () => {
   const w = freshWindow();
   let calls = 0;
@@ -397,12 +377,6 @@ test('liturgia: circuit breaker abre após 3 falhas e cai no fallback fixo', asy
   assert.ok(/abrir no site/i.test(html), 'mantém o link mesmo no fallback');
 });
 
-test('ordo: Liturgia da Palavra injeta o bloco de leituras do dia', () => {
-  const w = freshWindow();
-  w.S.view = 'ordo'; w.render();
-  assert.ok(w.document.querySelector('.litbox'), 'tem o box de leituras');
-});
-
 test('título bilíngue: latim e português não ficam colados (span .la em bloco)', () => {
   const w = freshWindow();
   w.S.lang = 'both'; w.S.set = 'gozosos'; w.S.view = 'home'; w.render();
@@ -414,14 +388,6 @@ test('título bilíngue: latim e português não ficam colados (span .la em bloc
   assert.ok(/Gaudii<span/.test(h1.innerHTML.replace(/\s+class="[^"]*"/,'')) || h1.querySelector('.la'));
 });
 
-test('ordo: Credo é o curto (Apostólico), não o Niceno', () => {
-  const w = freshWindow();
-  w.S.view = 'ordo'; w.render();
-  const txt = w.document.querySelector('.ordo').textContent;
-  assert.ok(/Creio em Deus Pai todo-poderoso/.test(txt), 'usa o Credo dos Apóstolos');
-  assert.ok(!/consubstancial ao Pai/.test(txt), 'não traz o Niceno');
-  assert.ok(/Credo dos Apóstolos/.test(txt), 'rótulo indica o curto');
-});
 
 test('cache de liturgia: versão antiga (sem ver) é ignorada e rebusca', async () => {
   const w = freshWindow();
@@ -524,7 +490,7 @@ test('ajustes no topo: engrenagem no relógio abre ajustes; sem aba na navbar', 
   assert.ok(w.document.querySelector('.clkgear[data-act="go-settings"]'), 'engrenagem no topo');
   const labels = [...w.document.querySelectorAll('.navitem')].map(n=>n.getAttribute('aria-label'));
   assert.ok(!labels.some(l=>/Ajustes/.test(l)), 'Ajustes não é mais aba');
-  assert.strictEqual(w.document.querySelectorAll('.navitem').length, 6);
+  assert.strictEqual(w.document.querySelectorAll('.navitem').length, 5);
 });
 
 test('santo API: sucesso mostra foto + extrato e cacheia', async () => {

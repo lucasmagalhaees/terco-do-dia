@@ -238,14 +238,12 @@ test('devoções: começa o Exame de Consciência', async ({ page }) => {
   expect(await page.evaluate(() => window.STEPS.length)).toBe(10);
 });
 
-test('missal: é aba própria e abre o Ordinário com o bloco de leituras', async ({ page }) => {
+test('navegação: 5 abas, sem Missal', async ({ page }) => {
   await page.goto(url);
-  await expect(page.locator('.navitem')).toHaveCount(6);
-  await page.locator('.navitem[aria-label="Ordinário da Missa"]').click();
-  await expect(page.locator('.ordo')).toBeVisible();
-  await expect(page.locator('.litbox')).toBeVisible();
-  await expect(page.locator('.ordosec')).toHaveCount(5);
-  await expect(page.locator('.ordo')).toContainText('Pai nosso, que estais nos céus');
+  await expect(page.locator('.navitem')).toHaveCount(5);
+  await expect(page.locator('.navitem[aria-label="Ordinário da Missa"]')).toHaveCount(0);
+  const labels = await page.locator('.navitem .nlbl').allTextContents();
+  expect(labels).toEqual(['Terço', 'Devoções', 'Santos', 'Calendário', 'Aprender']);
 });
 
 test('reza: swipe para a esquerda avança a oração', async ({ page }) => {
