@@ -237,17 +237,21 @@ test('intenção do dia: salva e aparece no chip da reza', () => {
 
 test('orações finais: toggles acrescentam passos ao fim do terço', () => {
   const w = freshWindow();
-  w.S.finals.ladainha = false; w.S.finals.miguel = false;
+  w.S.finals.invoc = false; w.S.finals.patricio = false;
   const base = w.build().length;
-  w.S.finals.ladainha = true; w.S.finals.miguel = true;
+  w.S.finals.invoc = true; w.S.finals.patricio = true;
   const comFinais = w.build();
   assert.strictEqual(comFinais.length, base + 2);
-  assert.ok(comFinais.some(s => s.k === 'ladainha'));
-  assert.ok(comFinais.some(s => s.k === 'saomiguel'));
-  // ladainha vem antes do sinal final
-  const iLad = comFinais.findIndex(s => s.k === 'ladainha');
-  const iSinal = comFinais.map(s => s.k).lastIndexOf('sinal');
-  assert.ok(iLad < iSinal);
+  assert.ok(comFinais.some(s => s.k === 'invocacoes'));
+  assert.ok(comFinais.some(s => s.k === 'saopatricio'));
+});
+
+test('orações finais: ladainha e São Miguel foram removidas do terço', () => {
+  const w = freshWindow();
+  w.S.finals.ladainha = true; w.S.finals.miguel = true;
+  const st = w.build();
+  assert.ok(!st.some(s => s.k === 'ladainha'));
+  assert.ok(!st.some(s => s.k === 'saomiguel'));
 });
 
 test('modo família: destaca a resposta da Ave Maria', () => {
