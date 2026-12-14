@@ -311,6 +311,22 @@ test('Coroa de São Miguel: passo de saudação (dec sem mistério) renderiza se
   assert.ok(/celeste coro dos Serafins/.test(body), 'mostra o texto da saudação');
 });
 
+test('devoções não mostram a animação do terço (barra de dezenas e rosário)', () => {
+  const w = freshWindow();
+  // terço: tem a barra de dezenas e o rosário
+  w.start();
+  w.next();
+  assert.ok(w.document.querySelectorAll('.prog i').length > 0, 'terço tem a barra de dezenas');
+  assert.ok(w.document.querySelector('.ros'), 'terço tem o rosário virtual');
+  // devoções: não têm nenhum dos dois
+  ['saomiguel','misericordia','exame'].forEach(d => {
+    w.startDevo(d);
+    w.next();
+    assert.strictEqual(w.document.querySelectorAll('.prog i').length, 0, d + ' não tem barra de dezenas');
+    assert.strictEqual(w.document.querySelector('.ros'), null, d + ' não tem rosário');
+  });
+});
+
 test('devoção Exame de Consciência: roteiro de 10 etapas terminando no salmo', () => {
   const w = freshWindow();
   const st = w.buildDevo('exame');

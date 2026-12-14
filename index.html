@@ -1946,16 +1946,18 @@ function pray(){
         : (st.k==='ladainha' ? {name:LADAINHA.name, pt:'', la:''} : PRAYERS[st.k]);
   var decDone = typeof st.dec==='number' ? st.dec : (st.phase==='Final'?5:-1);
   var seg='';
-  for(var d=0; d<5; d++){
-    var cls = d<decDone ? 'done' : '';
-    var style='';
-    if(d===decDone){
-      var inStep = {pai:0,ave:1,gloria:2,fatima:3}[st.k];
-      var frac = (inStep + (st.k==='ave'?S.c/st.count:0))/4;
-      cls='cur'; style=' style="--p:'+Math.round(frac*100)+'%"';
+  if(!S.devo){ /* a barra de dezenas e o rosário virtual são só do terço */
+    for(var d=0; d<5; d++){
+      var cls = d<decDone ? 'done' : '';
+      var style='';
+      if(d===decDone){
+        var inStep = {pai:0,ave:1,gloria:2,fatima:3}[st.k];
+        var frac = (inStep + (st.k==='ave'?S.c/st.count:0))/4;
+        cls='cur'; style=' style="--p:'+Math.round(frac*100)+'%"';
+      }
+      if(decDone===5) cls='done';
+      seg+='<i class="'+cls+'"'+style+'></i>';
     }
-    if(decDone===5) cls='done';
-    seg+='<i class="'+cls+'"'+style+'></i>';
   }
   var where;
   if(typeof st.dec==='number'){
@@ -2008,7 +2010,7 @@ function pray(){
     count+
     '<div class="row"><button class="btn ghost" data-act="back" aria-label="Voltar">←</button><button class="btn" data-act="next">'+nextLabel+'</button></div>';
   var sc=app.querySelector('.scroll'); if(sc) sc.scrollTop=0;
-  mountRosary();
+  if(!S.devo) mountRosary();   /* o rosário virtual é só do terço */
 }
 
 /* ---------- Terço virtual ---------- */
