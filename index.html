@@ -1093,7 +1093,7 @@ function buildSaoMiguel(){
   st.push({k:'pelosinal',phase:'Início'});
   st.push({k:'smOpening',phase:'Início',where:'Início'});
   SM_CHOIRS.forEach(function(c,idx){
-    st.push({k:'smSalut',dec:idx,salut:c[1],where:(idx+1)+'ª saudação · '+c[0]});
+    st.push({k:'smSalut-'+idx,dec:idx,salut:c[1],where:(idx+1)+'ª saudação · '+c[0]});
     st.push({k:'pai',dec:idx,where:c[0]});
     st.push({k:'ave',count:3,dec:idx,where:c[0]});
   });
@@ -2223,7 +2223,9 @@ function audioEl(){
   return AUD;
 }
 var HASLA={pelosinal:1,pai:1,ave:1,gloria:1,fatima:1,credo:1,salve:1,defuntos:1,anjo:1,oferecimento:1,gracas:1,sinal:1,invocacoes:1,saopatricio:1};
-var PTONLY={}; /* orações só com áudio em pt: tocam audio/m mesmo no modo latim */
+var PTONLY={examPresenca:1,examEspirito:1,examGracas:1,examGeralDeus:1,examGeralProximo:1,examGeralEu:1,examParticular:1,examContricao:1,examEntrega:1,examSalmo:1,
+  dmEternal:1,dmPassion:1,dmHoly:1,dmClose:1,smOpening:1,smClose:1,
+  'smSalut-0':1,'smSalut-1':1,'smSalut-2':1,'smSalut-3':1,'smSalut-4':1,'smSalut-5':1,'smSalut-6':1,'smSalut-7':1,'smSalut-8':1}; /* orações só com áudio em pt: tocam audio/m mesmo no modo latim */
 function clipUrl(id){ if(PTONLY[id]) return 'audio/m/'+id+'.mp3'; if(S.lang==='la') return 'audio/la/'+id+'.mp3'; return 'audio/'+(S.voice==='m'?'m':'f')+'/'+id+'.mp3'; }
 function stepClips(){
   var st=STEPS[S.i], arr=[];

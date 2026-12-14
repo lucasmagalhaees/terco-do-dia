@@ -274,6 +274,31 @@ test('devoção Divina Misericórdia: estrutura com 5 dezenas e conclusão', () 
   assert.ok(st.some(s => s.k === 'dmHoly' && s.count === 3));
 });
 
+test('exame: áudio sempre na voz brasileira (audio/m), inclusive no modo latim', () => {
+  const w = freshWindow();
+  const st = w.buildDevo('exame');
+  st.forEach(s => {
+    w.S.lang = 'pt';
+    assert.strictEqual(w.clipUrl(s.k), 'audio/m/' + s.k + '.mp3');
+    w.S.lang = 'la';
+    assert.strictEqual(w.clipUrl(s.k), 'audio/m/' + s.k + '.mp3', s.k + ' deve tocar pt mesmo em latim');
+  });
+});
+
+test('devoções: Misericórdia e São Miguel têm áudio em pt (voz brasileira), inclusive no latim', () => {
+  const w = freshWindow();
+  const chaves = ['dmEternal','dmPassion','dmHoly','dmClose','smOpening','smClose',
+    'smSalut-0','smSalut-1','smSalut-2','smSalut-3','smSalut-4','smSalut-5','smSalut-6','smSalut-7','smSalut-8'];
+  chaves.forEach(k => {
+    w.S.lang = 'pt'; assert.strictEqual(w.clipUrl(k), 'audio/m/' + k + '.mp3');
+    w.S.lang = 'la'; assert.strictEqual(w.clipUrl(k), 'audio/m/' + k + '.mp3', k + ' deve tocar pt mesmo em latim');
+  });
+  // cada saudação ao coro tem chave própria (smSalut-0..8)
+  const sm = w.buildDevo('saomiguel').filter(s => /^smSalut-/.test(s.k));
+  assert.strictEqual(sm.length, 9, 'nove saudações, uma por coro');
+  assert.strictEqual(sm.map(s => s.k).join(','), 'smSalut-0,smSalut-1,smSalut-2,smSalut-3,smSalut-4,smSalut-5,smSalut-6,smSalut-7,smSalut-8');
+});
+
 test('devoção Exame de Consciência: roteiro de 10 etapas terminando no salmo', () => {
   const w = freshWindow();
   const st = w.buildDevo('exame');
