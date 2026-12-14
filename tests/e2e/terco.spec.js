@@ -218,14 +218,26 @@ test('santo: toca num santo e abre o detalhe', async ({ page }) => {
   await expect(page.locator('#saintSheet')).toHaveCount(0);
 });
 
-test('orações finais: ligar Ladainha e São Miguel adiciona ao terço', async ({ page }) => {
+test('orações finais: ligar Invocações e São Patrício adiciona ao terço (Ladainha e S. Miguel removidas)', async ({ page }) => {
   await page.goto(url);
   await page.getByRole('button', { name: 'Ajustes' }).click();
-  await page.getByRole('button', { name: /Ladainha de N\. Senhora/ }).click();
-  await page.getByRole('button', { name: /Oração a São Miguel/ }).click();
+  await page.getByRole('button', { name: /Invocações finais/ }).click();
+  await page.getByRole('button', { name: /Oração de São Patrício/ }).click();
   const ks = await page.evaluate(() => { window.STEPS = window.build(); return window.STEPS.map(s => s.k); });
-  expect(ks).toContain('ladainha');
-  expect(ks).toContain('saomiguel');
+  expect(ks).toContain('invocacoes');
+  expect(ks).toContain('saopatricio');
+  expect(ks).not.toContain('ladainha');
+  expect(ks).not.toContain('saomiguel');
+  await expect(page.getByRole('button', { name: /Ladainha de N\. Senhora/ })).toHaveCount(0);
+});
+
+test('devoções: começa o Exame de Consciência', async ({ page }) => {
+  await page.goto(url);
+  await page.getByRole('button', { name: 'Ajustes' }).click();
+  await page.getByRole('button', { name: /Outras devoções/ }).click();
+  await page.getByRole('button', { name: /Exame de Consciência/ }).click();
+  expect(await page.evaluate(() => window.S.devo)).toBe('exame');
+  expect(await page.evaluate(() => window.STEPS.length)).toBe(10);
 });
 
 test('missal: é aba própria e abre o Ordinário com o bloco de leituras', async ({ page }) => {

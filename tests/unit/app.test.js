@@ -274,6 +274,18 @@ test('devoção Divina Misericórdia: estrutura com 5 dezenas e conclusão', () 
   assert.ok(st.some(s => s.k === 'dmHoly' && s.count === 3));
 });
 
+test('devoção Exame de Consciência: roteiro de 10 etapas terminando no salmo', () => {
+  const w = freshWindow();
+  const st = w.buildDevo('exame');
+  assert.strictEqual(st.length, 10);
+  assert.strictEqual(st[0].k, 'examPresenca');
+  const last = st[st.length - 1];
+  assert.strictEqual(last.k, 'examSalmo');
+  assert.strictEqual(last.phase, 'Final');
+  // toda etapa referencia uma oração existente
+  assert.ok(st.every(s => w.PRAYERS[s.k] && w.PRAYERS[s.k].pt));
+});
+
 test('devoção São Miguel: 9 saudações + 4 Pai Nossos finais', () => {
   const w = freshWindow();
   const st = w.buildDevo('saomiguel');
