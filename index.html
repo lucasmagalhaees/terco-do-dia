@@ -1965,7 +1965,7 @@ function pray(){
   if(st.where) where = st.where;
 
   var head='';
-  if(typeof st.dec==='number'){
+  if(typeof st.dec==='number' && st.myst){
     var emb=(st.announce && st.myst.motif && MOTIFS[st.myst.motif]) ? '<div class="emblem">'+MOTIFS[st.myst.motif]+'</div>' : '';
     head = emb+'<h2 class="myst">'+nm(st.myst)+'</h2>';
     if(st.announce && st.myst.med){

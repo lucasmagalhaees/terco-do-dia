@@ -299,6 +299,18 @@ test('devoções: Misericórdia e São Miguel têm áudio em pt (voz brasileira)
   assert.strictEqual(sm.map(s => s.k).join(','), 'smSalut-0,smSalut-1,smSalut-2,smSalut-3,smSalut-4,smSalut-5,smSalut-6,smSalut-7,smSalut-8');
 });
 
+test('Coroa de São Miguel: passo de saudação (dec sem mistério) renderiza sem quebrar', () => {
+  const w = freshWindow();
+  w.startDevo('saomiguel');
+  // anda até a 1ª saudação (tem dec numérico e salut, sem st.myst)
+  let guard = 0;
+  while (!/^smSalut-/.test(w.STEPS[w.S.i].k) && guard++ < 20) w.next();
+  assert.ok(/^smSalut-/.test(w.STEPS[w.S.i].k), 'chegou numa saudação');
+  assert.doesNotThrow(() => w.render(), 'render não pode quebrar na saudação');
+  const body = w.document.querySelector('.prayer').textContent;
+  assert.ok(/celeste coro dos Serafins/.test(body), 'mostra o texto da saudação');
+});
+
 test('devoção Exame de Consciência: roteiro de 10 etapas terminando no salmo', () => {
   const w = freshWindow();
   const st = w.buildDevo('exame');
