@@ -959,10 +959,9 @@ var NAVITEMS=[
   {v:'devocoes',act:'go-devocoes', lbl:'Devoções', aria:'Devoções',                    ic:IC_DEVO},
   {v:'album',   act:'album',       lbl:'Santos',   aria:'Álbum de santos',             ic:IC_SANTOS},
   {v:'calendar',act:'go-calendar', lbl:'Calendário',aria:'Calendário de terços e missas', ic:IC_MISSA},
-  {v:'ordo',    act:'go-ordo',     lbl:'Missal',   aria:'Ordinário da Missa',          ic:IC_MISSAL},
   {v:'learn',   act:'learn',       lbl:'Aprender', aria:'Aprender a rezar em latim',   ic:IC_LEARN}
 ];
-var NAVVIEWS={home:1,devocoes:1,album:1,calendar:1,ordo:1,learn:1,settings:1};
+var NAVVIEWS={home:1,devocoes:1,album:1,calendar:1,learn:1,settings:1};
 function navBar(){
   return '<nav class="navbar" aria-label="Navegação principal">'+NAVITEMS.map(function(it){
     var on=(S.view===it.v);
@@ -2306,7 +2305,7 @@ function render(){
   applyTheme();
   applyAccent();
   document.documentElement.style.setProperty('--fs', S.fontScale||1);
-  if(S.view==='home') home(); else if(S.view==='pray'){ pray(); schedule(); } else if(S.view==='angelus') angelusView(); else if(S.view==='album') albumView(); else if(S.view==='learn') learnView(); else if(S.view==='calendar') calendarView(); else if(S.view==='settings') settingsView(); else if(S.view==='devocoes') devocoesView(); else if(S.view==='historico') historicoView(); else if(S.view==='ordo') ordoView(); else done();
+  if(S.view==='home') home(); else if(S.view==='pray'){ pray(); schedule(); } else if(S.view==='angelus') angelusView(); else if(S.view==='album') albumView(); else if(S.view==='learn') learnView(); else if(S.view==='calendar') calendarView(); else if(S.view==='settings') settingsView(); else if(S.view==='devocoes') devocoesView(); else if(S.view==='historico') historicoView(); else done();
   app.insertAdjacentHTML('afterbegin', clockBar());
   if(NAVVIEWS[S.view]) app.insertAdjacentHTML('beforeend', navBar());
   if(SHEET) renderSheet();
@@ -2374,7 +2373,6 @@ app.addEventListener('click', function(e){
   var a=t.dataset.act;
   if(a==='go-calendar'){ S.calYM=null; S.view='calendar'; render(); return; }
   if(a==='go-settings'){ S.view='settings'; render(); return; }
-  if(a==='go-ordo'){ S.view='ordo'; ensureLiturgia(); render(); return; }
   if(a==='lit-open'){ litSheet=true; renderLitSheet(); return; }
   if(a==='litsheet-close'){ litStopSpeak(); litSheet=false; renderLitSheet(); return; }
   if(a==='lit-say'){ litSpeakSection(t.dataset.k); return; }
