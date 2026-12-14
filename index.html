@@ -953,14 +953,16 @@ var IC_SANTOS='<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.1"/><path d=
 var IC_LEARN='<svg viewBox="0 0 24 24"><path d="M12 7.2C10.3 5.7 7.7 5.2 4.6 5.7v12c3.1-.5 5.7 0 7.4 1.5 1.7-1.5 4.3-2 7.4-1.5v-12C16.3 5.2 13.7 5.7 12 7.2Z"/><path d="M12 7.2V19"/></svg>';
 var IC_GEAR='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.4v2.3M12 18.3v2.3M4.4 7.6l2 1.15M17.6 15.25l2 1.15M4.4 16.4l2-1.15M17.6 8.75l2-1.15"/></svg>';
 var IC_MISSAL='<svg viewBox="0 0 24 24"><path d="M12 6.4C10.3 5.2 7.9 4.8 5 5.2v13c2.9-.4 5.3 0 7 1.2 1.7-1.2 4.1-1.6 7-1.2v-13c-2.9-.4-5.3 0-7 1.2Z"/><path d="M12 6.4V19.4M12 9.3v3M10.5 10.8h3"/></svg>';
+var IC_DEVO='<svg viewBox="0 0 24 24"><path d="M12 3c.9 2.5 2 3.9 3.3 5.4C16.6 9.9 17.5 11.5 17.5 13.5a5.5 5.5 0 0 1-11 0c0-1.7.7-3 1.8-4.1"/><path d="M12 13.3c1.1 0 1.9.8 1.9 1.9a1.9 1.9 0 0 1-3.8 0c0-.7.4-1.3 1-1.6"/></svg>';
 var NAVITEMS=[
   {v:'home',    act:'home',        lbl:'Terço',    aria:'Terço — início',              ic:IC_TERCO},
+  {v:'devocoes',act:'go-devocoes', lbl:'Devoções', aria:'Devoções',                    ic:IC_DEVO},
   {v:'album',   act:'album',       lbl:'Santos',   aria:'Álbum de santos',             ic:IC_SANTOS},
   {v:'calendar',act:'go-calendar', lbl:'Calendário',aria:'Calendário de terços e missas', ic:IC_MISSA},
   {v:'ordo',    act:'go-ordo',     lbl:'Missal',   aria:'Ordinário da Missa',          ic:IC_MISSAL},
   {v:'learn',   act:'learn',       lbl:'Aprender', aria:'Aprender a rezar em latim',   ic:IC_LEARN}
 ];
-var NAVVIEWS={home:1,album:1,calendar:1,ordo:1,learn:1,settings:1};
+var NAVVIEWS={home:1,devocoes:1,album:1,calendar:1,ordo:1,learn:1,settings:1};
 function navBar(){
   return '<nav class="navbar" aria-label="Navegação principal">'+NAVITEMS.map(function(it){
     var on=(S.view===it.v);
@@ -1140,7 +1142,7 @@ function devocoesView(){
   } else {
     nov='<button class="devcard" data-act="nov-start"><div><div class="dvt">Começar uma novena (9 dias)</div><div class="dvs">Acompanha 9 dias de oração por uma intenção. Usa a intenção de hoje, se houver.</div></div></button>';
   }
-  app.innerHTML='<div class="top"><button class="exit" data-act="go-settings" aria-label="Voltar aos ajustes">✕</button><p class="eyebrow" style="flex:1;align-self:center">Outras devoções</p></div>'+
+  app.innerHTML='<div class="top"><button class="exit" data-act="home" aria-label="Voltar ao início">✕</button><p class="eyebrow" style="flex:1;align-self:center">Devoções</p></div>'+
     '<div class="scroll"><div class="devgrid">'+
       '<button class="devcard" data-act="devo-start" data-devo="misericordia"><div><div class="dvt">Terço da Divina Misericórdia</div><div class="dvs">"Eterno Pai…" e "Pela Sua dolorosa Paixão…", 5 dezenas, nas contas do terço.</div></div></button>'+
       '<button class="devcard" data-act="devo-start" data-devo="saomiguel"><div><div class="dvt">Coroa de São Miguel</div><div class="dvs">Nove saudações aos coros dos anjos + quatro Pai Nossos finais.</div></div></button>'+
@@ -1906,8 +1908,7 @@ function settingsView(){
     '<button class="btn ghost" data-act="notif">'+notifLabel()+'</button></div>'+
     '<p class="note" style="margin-top:10px">O calendário avisa todo dia, mesmo com o app fechado. O aviso do app só toca com ele aberto.</p>'+
     '<p class="eyebrow label">Outras orações e devoções</p>'+
-    '<div class="stack"><button class="btn ghost" data-act="go-devocoes">Outras devoções (Misericórdia, São Miguel, novena)</button>'+
-    '<button class="btn ghost" data-act="angelus">Rezar o Angelus</button>'+
+    '<div class="stack"><button class="btn ghost" data-act="angelus">Rezar o Angelus</button>'+
     '<button class="btn ghost" data-act="learn">Aprender a rezar em latim</button></div>'+
     '<p class="eyebrow label">Histórico</p>'+
     '<div class="stack"><button class="btn ghost" data-act="go-historico">Ver o ano em um relance</button></div>'+

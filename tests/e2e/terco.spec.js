@@ -199,8 +199,7 @@ test('ajustes: tamanho do texto maior aplica escala', async ({ page }) => {
 
 test('devoções: começa o Terço da Divina Misericórdia', async ({ page }) => {
   await page.goto(url);
-  await page.getByRole('button', { name: 'Ajustes' }).click();
-  await page.getByRole('button', { name: /Outras devoções/ }).click();
+  await page.locator('.navitem[aria-label="Devoções"]').click();
   await page.getByRole('button', { name: /Divina Misericórdia/ }).click();
   expect(await page.evaluate(() => window.S.devo)).toBe('misericordia');
   await expect(page.locator('.player')).toBeVisible();
@@ -233,8 +232,7 @@ test('orações finais: ligar Invocações e São Patrício adiciona ao terço (
 
 test('devoções: começa o Exame de Consciência', async ({ page }) => {
   await page.goto(url);
-  await page.getByRole('button', { name: 'Ajustes' }).click();
-  await page.getByRole('button', { name: /Outras devoções/ }).click();
+  await page.locator('.navitem[aria-label="Devoções"]').click();
   await page.getByRole('button', { name: /Exame de Consciência/ }).click();
   expect(await page.evaluate(() => window.S.devo)).toBe('exame');
   expect(await page.evaluate(() => window.STEPS.length)).toBe(10);
@@ -242,7 +240,7 @@ test('devoções: começa o Exame de Consciência', async ({ page }) => {
 
 test('missal: é aba própria e abre o Ordinário com o bloco de leituras', async ({ page }) => {
   await page.goto(url);
-  await expect(page.locator('.navitem')).toHaveCount(5);
+  await expect(page.locator('.navitem')).toHaveCount(6);
   await page.locator('.navitem[aria-label="Ordinário da Missa"]').click();
   await expect(page.locator('.ordo')).toBeVisible();
   await expect(page.locator('.litbox')).toBeVisible();
