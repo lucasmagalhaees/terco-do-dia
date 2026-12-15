@@ -299,6 +299,34 @@ test('devoções: Misericórdia e São Miguel têm áudio em pt (voz brasileira)
   assert.strictEqual(sm.map(s => s.k).join(','), 'smSalut-0,smSalut-1,smSalut-2,smSalut-3,smSalut-4,smSalut-5,smSalut-6,smSalut-7,smSalut-8');
 });
 
+test('Coroa de São Miguel: passo de saudação (dec sem mistério) renderiza sem quebrar', () => {
+  const w = freshWindow();
+  w.startDevo('saomiguel');
+  // anda até a 1ª saudação (tem dec numérico e salut, sem st.myst)
+  let guard = 0;
+  while (!/^smSalut-/.test(w.STEPS[w.S.i].k) && guard++ < 20) w.next();
+  assert.ok(/^smSalut-/.test(w.STEPS[w.S.i].k), 'chegou numa saudação');
+  assert.doesNotThrow(() => w.render(), 'render não pode quebrar na saudação');
+  const body = w.document.querySelector('.prayer').textContent;
+  assert.ok(/celeste coro dos Serafins/.test(body), 'mostra o texto da saudação');
+});
+
+test('devoções não mostram a animação do terço (barra de dezenas e rosário)', () => {
+  const w = freshWindow();
+  // terço: tem a barra de dezenas e o rosário
+  w.start();
+  w.next();
+  assert.ok(w.document.querySelectorAll('.prog i').length > 0, 'terço tem a barra de dezenas');
+  assert.ok(w.document.querySelector('.ros'), 'terço tem o rosário virtual');
+  // devoções: não têm nenhum dos dois
+  ['saomiguel','misericordia','exame'].forEach(d => {
+    w.startDevo(d);
+    w.next();
+    assert.strictEqual(w.document.querySelectorAll('.prog i').length, 0, d + ' não tem barra de dezenas');
+    assert.strictEqual(w.document.querySelector('.ros'), null, d + ' não tem rosário');
+  });
+});
+
 test('devoção Exame de Consciência: roteiro de 10 etapas terminando no salmo', () => {
   const w = freshWindow();
   const st = w.buildDevo('exame');
