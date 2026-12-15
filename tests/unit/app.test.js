@@ -614,3 +614,16 @@ test('missal: skeleton enquanto carrega', () => {
   w.litToday='loading';
   assert.ok(/sk skline/.test(w.litBlockHTML()), 'mostra skeleton');
 });
+
+test('rito do terço: tradicional sem Luminosos (3), atual com Luminosos (4)', () => {
+  const w = freshWindow();
+  w.S.rite = 'atual';
+  assert.strictEqual(w.activeSets().length, 4);
+  assert.strictEqual(w.byDayArr()[4], 'luminosos', 'quinta é Luminosos no atual');
+  w.S.rite = 'tradicional';
+  assert.strictEqual(w.activeSets().length, 3);
+  assert.ok(w.activeSets().indexOf('luminosos') < 0, 'tradicional não tem Luminosos');
+  assert.strictEqual(w.byDayArr()[4], 'gozosos', 'quinta volta p/ Gozosos no tradicional');
+  w.S.mode = 'rosario';
+  assert.strictEqual(w.setsForRun().length, 3, 'rosário tradicional tem 3 grupos');
+});
