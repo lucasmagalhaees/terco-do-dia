@@ -994,7 +994,7 @@ var KEY = 'terco-do-dia-v1';
 var now = new Date();
 var todayKey = now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
 var todaySet = BY_DAY[now.getDay()];
-var S = { lang:'pt', set:todaySet, view:'home', i:0, c:0, day:todayKey, started:false, auto:false, notif:false, voice:'m', say:false, vrate:1, theme:'auto', remTime:'20:10', timeLock:true, pace:1.2, log:[], setsDone:{}, rosDone:false, santos:{}, mode:'terco', learnSet:'ave', li:0, missas:[], calYM:null, nudgeHid:null, fontScale:1, intentions:{}, finals:{ladainha:false, miguel:false, invoc:false, patricio:false}, family:false, devo:null, novena:null, setDays:{}, haptic:true, tint:'auto', achSeen:[] };
+var S = { lang:'pt', set:todaySet, view:'home', i:0, c:0, day:todayKey, started:false, auto:false, notif:false, voice:'m', say:false, vrate:1, theme:'auto', remTime:'20:10', timeLock:true, pace:1.2, log:[], setsDone:{}, rosDone:false, santos:{}, mode:'terco', learnSet:'ave', li:0, missas:[], calYM:null, nudgeHid:null, fontScale:1, intentions:{}, finals:{ladainha:false, miguel:false, invoc:false, patricio:false}, family:false, devo:null, novena:null, setDays:{}, haptic:true, tint:'auto', achSeen:[], rite:'atual' };
 var PENDING_ACH=[];
 function confetti(){
   if(RM) return;
@@ -1035,17 +1035,27 @@ function load(){
     if(o.finals){ S.finals.ladainha=!!o.finals.ladainha; S.finals.miguel=!!o.finals.miguel; S.finals.invoc=!!o.finals.invoc; S.finals.patricio=!!o.finals.patricio; }
     if(typeof o.family==='boolean') S.family = o.family;
     if(o.novena) S.novena = o.novena;
+    if(o.rite==='tradicional'||o.rite==='atual') S.rite=o.rite;
+    todaySet = byDayArr()[new Date().getDay()];  /* mistério do dia respeita o rito */
     if(o.day === todayKey && o.started && SETS[o.set]){
       S.set=o.set; S.i=o.i||0; S.c=o.c||0; S.started=true;
+    } else {
+      S.set = todaySet;
     }
   }catch(e){}
 }
 function save(){
-  try{ localStorage.setItem(KEY, JSON.stringify({lang:S.lang,theme:S.theme,notif:S.notif,voice:S.voice,say:S.say,vrate:S.vrate,remTime:S.remTime,timeLock:S.timeLock,pace:S.pace,log:S.log,missas:S.missas,nudgeHid:S.nudgeHid,setsDone:S.setsDone,rosDone:S.rosDone,santos:S.santos,mode:S.mode,set:S.set,i:S.i,c:S.c,day:S.day,started:S.started,fontScale:S.fontScale,intentions:S.intentions,finals:S.finals,family:S.family,novena:S.novena,setDays:S.setDays,haptic:S.haptic,tint:S.tint,achSeen:S.achSeen})); }catch(e){}
+  try{ localStorage.setItem(KEY, JSON.stringify({lang:S.lang,theme:S.theme,notif:S.notif,voice:S.voice,say:S.say,vrate:S.vrate,remTime:S.remTime,timeLock:S.timeLock,pace:S.pace,log:S.log,missas:S.missas,nudgeHid:S.nudgeHid,setsDone:S.setsDone,rosDone:S.rosDone,santos:S.santos,mode:S.mode,set:S.set,i:S.i,c:S.c,day:S.day,started:S.started,fontScale:S.fontScale,intentions:S.intentions,finals:S.finals,family:S.family,novena:S.novena,setDays:S.setDays,haptic:S.haptic,tint:S.tint,achSeen:S.achSeen,rite:S.rite})); }catch(e){}
 }
 
-var ROSARIO=['gozosos','luminosos','dolorosos','gloriosos'];
-function setsForRun(){ return S.mode==='rosario' ? ROSARIO : [S.set]; }
+var ROSARIO_FULL=['gozosos','luminosos','dolorosos','gloriosos'];
+var ROSARIO_TRAD=['gozosos','dolorosos','gloriosos'];
+/* rito: 'atual' inclui os Luminosos (desde 2002); 'tradicional' usa só os 3 clássicos */
+function activeSets(){ return S.rite==='tradicional' ? ROSARIO_TRAD : ROSARIO_FULL; }
+function byDayArr(){ return S.rite==='tradicional'
+  ? ['gloriosos','gozosos','dolorosos','gloriosos','gozosos','dolorosos','gozosos']  /* quinta volta p/ Gozosos */
+  : BY_DAY; }
+function setsForRun(){ return S.mode==='rosario' ? activeSets() : [S.set]; }
 function build(){
   if(S.devo) return buildDevo(S.devo);
   var sets=setsForRun(), st=[];
@@ -1383,7 +1393,7 @@ function recordCompletion(){
   if(!S.setsDone) S.setsDone={};
   if(!S.setDays) S.setDays={};
   if(S.devo){ /* devoção conta como oração do dia, mas não marca mistério */ }
-  else if(S.mode==='rosario'){ S.rosDone=true; ROSARIO.forEach(function(sk){ S.setsDone[sk]=true; }); S.setDays[k]='all'; }
+  else if(S.mode==='rosario'){ S.rosDone=true; activeSets().forEach(function(sk){ S.setsDone[sk]=true; }); S.setDays[k]='all'; }
   else { S.setsDone[S.set]=true; S.setDays[k]=S.set; }
   if(!S.santos) S.santos={}; var sdk=santoKey(); if(SANTOS[sdk]) S.santos[sdk]=SANTOS[sdk];
   // conquistas recém-desbloqueadas -> celebração no fim
@@ -1409,7 +1419,7 @@ function weekSets(){
 }
 function achievements(){
   var st=streakInfo(), sd=S.setsDone||{};
-  var allsets=['gozosos','luminosos','dolorosos','gloriosos'].every(function(k){ return sd[k]; });
+  var allsets=activeSets().every(function(k){ return sd[k]; });
   var missaN=(S.missas||[]).length, missaW=isoWeeks(S.missas);
   return [
     { nome:'Primeiro terço', desc:'Rezou o primeiro terço', on: st.total>=1 },
@@ -1840,7 +1850,7 @@ function home(){
   var title, list, chipsBlock='';
   if(ros){
     title = (S.lang==='la'?'Rosarium':'Rosário completo');
-    list = ROSARIO.map(function(sk){
+    list = activeSets().map(function(sk){
       var ss=SETS[sk];
       return '<li class="grp"><span class="gh">'+nm(ss.name)+'</span></li>'+
         ss.items.map(function(m){ return '<li><span>'+nm(m)+'</span></li>'; }).join('');
@@ -1849,7 +1859,7 @@ function home(){
     var s=SETS[S.set];
     title = nm(s.name);
     list = s.items.map(function(m){ return '<li><span>'+nm(m)+'</span></li>'; }).join('');
-    var chips = Object.keys(SETS).map(function(k){
+    var chips = activeSets().map(function(k){
       return '<button class="chip" data-set="'+k+'" aria-pressed="'+(S.set===k)+'">'+SETS[k].short+(k===todaySet?' <small>· hoje</small>':'')+'</button>';
     }).join('');
     var hint = (S.set===todaySet) ? 'Sugerido pelo dia de hoje. Toque para rezar outro.' : 'Você escolheu este. Toque em <b>· hoje</b> para voltar ao do dia.';
@@ -1880,6 +1890,12 @@ function home(){
     '<div class="stack">'+cont+'</div>';
 }
 
+function riteSeg(){
+  var o=[['atual','Atual (com Luminosos)'],['tradicional','Tradicional (3 mistérios)']];
+  return '<div class="seg" role="group" aria-label="Mistérios do terço">'+o.map(function(x){
+    return '<button data-rite-opt="'+x[0]+'" aria-pressed="'+(S.rite===x[0])+'">'+x[1]+'</button>';
+  }).join('')+'</div>';
+}
 function settingsView(){
   app.innerHTML =
     '<div class="top"><button class="exit" data-act="home" aria-label="Voltar ao início">✕</button><p class="eyebrow" style="flex:1;align-self:center">Ajustes</p></div>'+
@@ -1890,6 +1906,8 @@ function settingsView(){
     '<p class="eyebrow label">Cor do app</p>'+tintSeg()+
     '<p class="note" style="margin:6px 0 0;font-size:.85rem">"Litúrgico" segue a cor de cada mistério/tempo. As outras fixam um tom.</p>'+
     '<p class="note" style="margin:8px 0 0;font-size:.85rem">Velocidade da voz e ritmo do automático ficam no botão "Ajustar velocidades", durante a reza.</p>'+
+    '<p class="eyebrow label">Mistérios do terço</p>'+riteSeg()+
+    '<p class="note" style="margin:6px 0 0;font-size:.85rem">"Atual" inclui os Mistérios Luminosos (João Paulo II, 2002). "Tradicional" usa só Gozosos, Dolorosos e Gloriosos — e a quinta-feira volta a ser Gozosos.</p>'+
     '<p class="eyebrow label">Orações finais (depois do terço)</p>'+
     '<div class="stack">'+
       '<button class="btn ghost'+(S.finals.invoc?' on':'')+'" data-act="tg-invoc">Invocações finais (Maria, S. José, S. Miguel): '+(S.finals.invoc?'sim':'não')+'</button>'+
@@ -2363,6 +2381,7 @@ app.addEventListener('click', function(e){
     else { S.say=false; S.auto=(m!=='manual'); PAUSED=false; }
     save(); render(); return; }
   if(t.dataset.themeOpt){ S.theme=t.dataset.themeOpt; save(); render(); return; }
+  if(t.dataset.riteOpt){ S.rite=t.dataset.riteOpt; todaySet=byDayArr()[new Date().getDay()]; if(!S.started && activeSets().indexOf(S.set)<0) S.set=todaySet; save(); render(); return; }
   if(t.dataset.lang){ S.lang=t.dataset.lang; save(); render(); return; }
   if(t.dataset.mode){
     if(t.dataset.mode!==S.mode){ S.mode=t.dataset.mode; S.started=false; S.i=0; S.c=0; STEPS=build(); }
