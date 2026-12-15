@@ -625,3 +625,16 @@ test('cada um dos 20 mistérios tem a sua própria arte (motif único e existent
   assert.strictEqual(motifs.length, 20, 'são 20 mistérios');
   assert.strictEqual(new Set(motifs).size, 20, 'as 20 artes são distintas');
 });
+
+test('rito do terço: tradicional sem Luminosos (3), atual com Luminosos (4)', () => {
+  const w = freshWindow();
+  w.S.rite = 'atual';
+  assert.strictEqual(w.activeSets().length, 4);
+  assert.strictEqual(w.byDayArr()[4], 'luminosos', 'quinta é Luminosos no atual');
+  w.S.rite = 'tradicional';
+  assert.strictEqual(w.activeSets().length, 3);
+  assert.ok(w.activeSets().indexOf('luminosos') < 0, 'tradicional não tem Luminosos');
+  assert.strictEqual(w.byDayArr()[4], 'gozosos', 'quinta volta p/ Gozosos no tradicional');
+  w.S.mode = 'rosario';
+  assert.strictEqual(w.setsForRun().length, 3, 'rosário tradicional tem 3 grupos');
+});
