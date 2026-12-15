@@ -614,3 +614,14 @@ test('missal: skeleton enquanto carrega', () => {
   w.litToday='loading';
   assert.ok(/sk skline/.test(w.litBlockHTML()), 'mostra skeleton');
 });
+
+test('cada um dos 20 mistérios tem a sua própria arte (motif único e existente)', () => {
+  const w = freshWindow();
+  const motifs = [];
+  Object.keys(w.SETS).forEach(sk => w.SETS[sk].items.forEach(m => {
+    assert.ok(m.motif && w.MOTIFS[m.motif], sk + ' tem arte para "' + m.pt + '"');
+    motifs.push(m.motif);
+  }));
+  assert.strictEqual(motifs.length, 20, 'são 20 mistérios');
+  assert.strictEqual(new Set(motifs).size, 20, 'as 20 artes são distintas');
+});
