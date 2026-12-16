@@ -525,7 +525,7 @@ Object.assign(PRAYERS, {
   smClose:{ name:{pt:'Oração final a São Miguel',la:'Oratio'},
     pt:'Soberano príncipe São Miguel Arcanjo, honra e esplendor da Igreja militante, defendei-nos de todos os nossos inimigos visíveis e invisíveis, e não permitais que caiamos sob a tirania deles. Amém.',
     la:'Princeps gloriosissime, sancte Michael Archangele, esto memor nostri; hic et ubique semper deprecare pro nobis Filium Dei. Amen.' },
-  invocacoes:{ name:{pt:'Invocações finais',la:'Invocationes'},
+  invocacoes:{ name:{pt:'Invocações',la:'Invocationes'},
     pt:'Ó Maria concebida sem pecado, rogai por nós que recorremos a Vós.<br>São José Castíssimo, rogai por nós.<br>São Miguel Arcanjo, protegei-nos no combate.<br>Ó Jesus, manso e humilde de coração, fazei o nosso coração semelhante ao vosso.',
     la:'O Maria sine labe concepta, ora pro nobis qui confugimus ad te.<br>Sancte Ioseph castissime, ora pro nobis.<br>Sancte Michael Archangele, defende nos in proelio.<br>Cor Iesu, mitis et humilis corde, fac cor nostrum secundum cor tuum.' },
   saopatricio:{ name:{pt:'Oração de São Patrício (A Couraça)',la:'Lorica Sancti Patricii'},
@@ -1084,6 +1084,7 @@ function build(){
       st.push({k:'ave',count:10,dec:d,myst:m,setKey:sk});
       st.push({k:'gloria',dec:d,myst:m,setKey:sk});
       st.push({k:'fatima',dec:d,myst:m,setKey:sk});
+      if(S.finals && S.finals.invoc) st.push({k:'invocacoes',dec:d,setKey:sk});
     });
   });
   st.push({k:'gracas',phase:'Final'});
@@ -1091,7 +1092,6 @@ function build(){
   st.push({k:'anjo',phase:'Final'});
   st.push({k:'defuntos',phase:'Final'});
   if(S.finals && S.finals.comunhao){ ['comPai','comPaz','comCordeiro','comDigno'].forEach(function(k){ st.push({k:k,phase:'Final'}); }); }
-  if(S.finals && S.finals.invoc) st.push({k:'invocacoes',phase:'Final'});
   if(S.finals && S.finals.patricio) st.push({k:'saopatricio',phase:'Final'});
   st.push({k:'sinal',phase:'Final',end:true});
   return st;
@@ -1921,10 +1921,12 @@ function settingsView(){
     '<p class="note" style="margin:8px 0 0;font-size:.85rem">Velocidade da voz e ritmo do automático ficam no botão "Ajustar velocidades", durante a reza.</p>'+
     '<p class="eyebrow label">Mistérios do terço</p>'+riteSeg()+
     '<p class="note" style="margin:6px 0 0;font-size:.85rem">"Atual" inclui os Mistérios Luminosos (João Paulo II, 2002). "Tradicional" usa só Gozosos, Dolorosos e Gloriosos — e a quinta-feira volta a ser Gozosos.</p>'+
+    '<p class="eyebrow label">Invocações (ao fim de cada dezena)</p>'+
+    '<div class="stack"><button class="btn ghost'+(S.finals.invoc?' on':'')+'" data-act="tg-invoc">Maria, S. José, S. Miguel, S. Coração: '+(S.finals.invoc?'sim':'não')+'</button></div>'+
+    '<p class="note" style="margin:6px 0 0;font-size:.85rem">Rezadas depois do "Ó meu Jesus", ao fim de cada dezena.</p>'+
     '<p class="eyebrow label">Orações finais (depois do terço)</p>'+
     '<div class="stack">'+
       '<button class="btn ghost'+(S.finals.comunhao?' on':'')+'" data-act="tg-comunhao">Rito da Comunhão (sem a Eucaristia): '+(S.finals.comunhao?'sim':'não')+'</button>'+
-      '<button class="btn ghost'+(S.finals.invoc?' on':'')+'" data-act="tg-invoc">Invocações finais (Maria, S. José, S. Miguel, S. Coração): '+(S.finals.invoc?'sim':'não')+'</button>'+
       '<button class="btn ghost'+(S.finals.patricio?' on':'')+'" data-act="tg-patricio">Oração de São Patrício: '+(S.finals.patricio?'sim':'não')+'</button>'+
     '</div>'+
     '<p class="eyebrow label">Reza em família</p>'+
