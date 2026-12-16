@@ -627,3 +627,16 @@ test('rito do terço: tradicional sem Luminosos (3), atual com Luminosos (4)', (
   w.S.mode = 'rosario';
   assert.strictEqual(w.setsForRun().length, 3, 'rosário tradicional tem 3 grupos');
 });
+
+test('Rito da Comunhão: toggle adiciona 4 passos em pt; invocações ganham a 4ª', () => {
+  const w = freshWindow();
+  w.S.finals.comunhao = true; w.S.set = 'gozosos';
+  const st = w.build();
+  const com = st.filter(s => /^com(Pai|Paz|Cordeiro|Digno)$/.test(s.k)).map(s => s.k).join(',');
+  assert.strictEqual(com, 'comPai,comPaz,comCordeiro,comDigno');
+  ['comPai','comPaz','comCordeiro','comDigno'].forEach(k => {
+    w.S.lang = 'la'; assert.strictEqual(w.clipUrl(k), 'audio/m/' + k + '.mp3', k + ' toca pt mesmo no latim');
+  });
+  assert.ok(/manso e humilde de coração/.test(w.PRAYERS.invocacoes.pt), 'invocações pt têm Ó Jesus manso');
+  assert.ok(/Cor Iesu/.test(w.PRAYERS.invocacoes.la), 'invocações la têm Cor Iesu');
+});
