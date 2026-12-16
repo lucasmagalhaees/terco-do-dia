@@ -241,8 +241,9 @@ test('orações finais: toggles acrescentam passos ao fim do terço', () => {
   const base = w.build().length;
   w.S.finals.invoc = true; w.S.finals.patricio = true;
   const comFinais = w.build();
-  assert.strictEqual(comFinais.length, base + 2);
-  assert.ok(comFinais.some(s => s.k === 'invocacoes'));
+  // invocações: 5 (uma por dezena); São Patrício: 1 no final
+  assert.strictEqual(comFinais.length, base + 6);
+  assert.strictEqual(comFinais.filter(s => s.k === 'invocacoes').length, 5);
   assert.ok(comFinais.some(s => s.k === 'saopatricio'));
 });
 
@@ -639,4 +640,14 @@ test('Rito da Comunhão: toggle adiciona 4 passos em pt; invocações ganham a 4
   });
   assert.ok(/manso e humilde de coração/.test(w.PRAYERS.invocacoes.pt), 'invocações pt têm Ó Jesus manso');
   assert.ok(/Cor Iesu/.test(w.PRAYERS.invocacoes.la), 'invocações la têm Cor Iesu');
+});
+
+test('invocações: ao fim de cada dezena (5×), nenhuma no final do terço', () => {
+  const w = freshWindow();
+  w.S.finals.invoc = true; w.S.set = 'gozosos';
+  const ks = w.build().map(s => s.k);
+  assert.strictEqual(ks.filter(k => k === 'invocacoes').length, 5, 'uma invocação por dezena');
+  assert.notStrictEqual(ks[ks.length - 1], 'invocacoes', 'não fica no último passo');
+  // cada invocação vem logo após o Ó meu Jesus (fatima)
+  ks.forEach((k, i) => { if (k === 'invocacoes') assert.strictEqual(ks[i - 1], 'fatima'); });
 });
