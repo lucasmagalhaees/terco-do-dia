@@ -553,6 +553,15 @@ Object.assign(PRAYERS, {
     pt:'Felizes os convidados para a Ceia do Senhor. Eis o Cordeiro de Deus, que tira o pecado do mundo.<br><br>Senhor, eu não sou digno de que entreis em minha morada, mas dizei uma palavra e serei salvo.' }
 });
 
+/* ---------- Trindade (Anjo de Fátima) e purgatório (oração longa) ---------- */
+Object.assign(PRAYERS, {
+  trindade:{ name:{pt:'Oração à Santíssima Trindade',la:'Ad Sanctissimam Trinitatem'},
+    pt:'Santíssima Trindade, Pai, Filho e Espírito Santo, adoro-Vos profundamente e ofereço-Vos o preciosíssimo Corpo, Sangue, Alma e Divindade de Jesus Cristo, presente em todos os sacrários da terra, em reparação dos ultrajes, sacrilégios e indiferenças com que Ele mesmo é ofendido. E pelos méritos infinitos do Seu Santíssimo Coração e do Coração Imaculado de Maria, peço-Vos a conversão dos pobres pecadores.',
+    la:'Sanctissima Trinitas, Pater, Fili et Spiritus Sancte, profunde Te adoro, ac offero Tibi pretiosissimum Corpus, Sanguinem, Animam et Divinitatem Iesu Christi, in omnibus tabernaculis terrae praesentis, in reparationem iniuriarum, sacrilegiorum et indifferentiae quibus ipse offenditur. Et per merita infinita Sacratissimi Cordis eius et Immaculati Cordis Mariae, conversionem miserorum peccatorum a Te peto.' },
+  purgLonga:{ name:{pt:'Pelas almas do purgatório',la:'Pro animabus'},
+    pt:'Ó Pai de misericórdia, Deus de infinita bondade, humildemente vos rogamos tenhais piedade das almas santas que estão penando no purgatório, especialmente das dos nossos parentes e benfeitores. Lançai um olhar propício sobre elas e chamai-as para a posse da pátria celestial. Lembrai-vos que elas são obras de vossas mãos e o preço do sangue preciosíssimo de vosso divino Filho Jesus. Dignai-vos, pois, usar para com elas a vossa infinita misericórdia. Ouvi, Senhor, o pedido que vos fazemos com toda confiança, em vista dos merecimentos da paixão e morte de Jesus, e fazei que elas fiquem consoladas, indo gozar sem demora aquela glória imortal que tendes preparado para os vossos eleitos. Misericordioso Senhor, tende piedade das benditas almas do purgatório. Dai-lhes, Senhor, o eterno descanso. E entre os resplendores da luz perpétua fazei que descansem em paz.' }
+});
+
 /* ---------- Exame de Consciência (oração da noite) ---------- */
 Object.assign(PRAYERS, {
   examPresenca:{ name:{pt:'Oração de Adoração',la:'Oratio adorationis'},
@@ -1006,7 +1015,7 @@ var KEY = 'terco-do-dia-v1';
 var now = new Date();
 var todayKey = now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
 var todaySet = BY_DAY[now.getDay()];
-var S = { lang:'pt', set:todaySet, view:'home', i:0, c:0, day:todayKey, started:false, auto:false, notif:false, voice:'m', say:false, vrate:1, theme:'auto', remTime:'20:10', timeLock:true, pace:1.2, log:[], setsDone:{}, rosDone:false, santos:{}, mode:'terco', learnSet:'ave', li:0, missas:[], calYM:null, nudgeHid:null, fontScale:1, intentions:{}, finals:{ladainha:false, miguel:false, invoc:false, patricio:false, comunhao:false}, family:false, devo:null, novena:null, setDays:{}, haptic:true, tint:'auto', achSeen:[], rite:'atual' };
+var S = { lang:'pt', set:todaySet, view:'home', i:0, c:0, day:todayKey, started:false, auto:false, notif:false, voice:'m', say:false, vrate:1, theme:'auto', remTime:'20:10', timeLock:true, pace:1.2, log:[], setsDone:{}, rosDone:false, santos:{}, mode:'terco', learnSet:'ave', li:0, missas:[], calYM:null, nudgeHid:null, fontScale:1, intentions:{}, finals:{ladainha:false, miguel:false, invoc:false, patricio:false, comunhao:false, trindade:false, purgLonga:false}, family:false, devo:null, novena:null, setDays:{}, haptic:true, tint:'auto', achSeen:[], rite:'atual' };
 var PENDING_ACH=[];
 function confetti(){
   if(RM) return;
@@ -1044,7 +1053,7 @@ function load(){
     if(o.mode) S.mode = o.mode;
     if(o.fontScale) S.fontScale = o.fontScale;
     if(o.intentions) S.intentions = o.intentions;
-    if(o.finals){ S.finals.ladainha=!!o.finals.ladainha; S.finals.miguel=!!o.finals.miguel; S.finals.invoc=!!o.finals.invoc; S.finals.patricio=!!o.finals.patricio; S.finals.comunhao=!!o.finals.comunhao; }
+    if(o.finals){ S.finals.ladainha=!!o.finals.ladainha; S.finals.miguel=!!o.finals.miguel; S.finals.invoc=!!o.finals.invoc; S.finals.patricio=!!o.finals.patricio; S.finals.comunhao=!!o.finals.comunhao; S.finals.trindade=!!o.finals.trindade; S.finals.purgLonga=!!o.finals.purgLonga; }
     if(typeof o.family==='boolean') S.family = o.family;
     if(o.novena) S.novena = o.novena;
     if(o.rite==='tradicional'||o.rite==='atual') S.rite=o.rite;
@@ -1090,7 +1099,9 @@ function build(){
   st.push({k:'gracas',phase:'Final'});
   st.push({k:'salve',phase:'Final'});
   st.push({k:'anjo',phase:'Final'});
+  if(S.finals && S.finals.trindade) st.push({k:'trindade',phase:'Final'});
   st.push({k:'defuntos',phase:'Final'});
+  if(S.finals && S.finals.purgLonga) st.push({k:'purgLonga',phase:'Final'});
   if(S.finals && S.finals.comunhao){ ['comPai','comPaz','comCordeiro','comDigno'].forEach(function(k){ st.push({k:k,phase:'Final'}); }); }
   if(S.finals && S.finals.patricio) st.push({k:'saopatricio',phase:'Final'});
   st.push({k:'sinal',phase:'Final',end:true});
@@ -1927,6 +1938,8 @@ function settingsView(){
     '<p class="eyebrow label">Orações finais (depois do terço)</p>'+
     '<div class="stack">'+
       '<button class="btn ghost'+(S.finals.comunhao?' on':'')+'" data-act="tg-comunhao">Rito da Comunhão (sem a Eucaristia): '+(S.finals.comunhao?'sim':'não')+'</button>'+
+      '<button class="btn ghost'+(S.finals.trindade?' on':'')+'" data-act="tg-trindade">Oração à Santíssima Trindade (Anjo de Fátima): '+(S.finals.trindade?'sim':'não')+'</button>'+
+      '<button class="btn ghost'+(S.finals.purgLonga?' on':'')+'" data-act="tg-purglonga">Oração longa pelas almas do purgatório: '+(S.finals.purgLonga?'sim':'não')+'</button>'+
       '<button class="btn ghost'+(S.finals.patricio?' on':'')+'" data-act="tg-patricio">Oração de São Patrício: '+(S.finals.patricio?'sim':'não')+'</button>'+
     '</div>'+
     '<p class="eyebrow label">Reza em família</p>'+
@@ -2258,11 +2271,11 @@ function audioEl(){
   }
   return AUD;
 }
-var HASLA={pelosinal:1,pai:1,ave:1,gloria:1,fatima:1,credo:1,salve:1,defuntos:1,anjo:1,oferecimento:1,gracas:1,sinal:1,invocacoes:1,saopatricio:1};
+var HASLA={pelosinal:1,pai:1,ave:1,gloria:1,fatima:1,credo:1,salve:1,defuntos:1,anjo:1,oferecimento:1,gracas:1,sinal:1,invocacoes:1,saopatricio:1,trindade:1};
 var PTONLY={examPresenca:1,examEspirito:1,examGracas:1,examGeralDeus:1,examGeralProximo:1,examGeralEu:1,examParticular:1,examContricao:1,examEntrega:1,examSalmo:1,
   dmEternal:1,dmPassion:1,dmHoly:1,dmClose:1,smOpening:1,smClose:1,
   'smSalut-0':1,'smSalut-1':1,'smSalut-2':1,'smSalut-3':1,'smSalut-4':1,'smSalut-5':1,'smSalut-6':1,'smSalut-7':1,'smSalut-8':1,
-  comPai:1,comPaz:1,comCordeiro:1,comDigno:1}; /* orações só com áudio em pt: tocam audio/m mesmo no modo latim */
+  comPai:1,comPaz:1,comCordeiro:1,comDigno:1,purgLonga:1}; /* orações só com áudio em pt: tocam audio/m mesmo no modo latim */
 function clipUrl(id){ if(PTONLY[id]) return 'audio/m/'+id+'.mp3'; if(S.lang==='la') return 'audio/la/'+id+'.mp3'; return 'audio/'+(S.voice==='m'?'m':'f')+'/'+id+'.mp3'; }
 function stepClips(){
   var st=STEPS[S.i], arr=[];
@@ -2419,6 +2432,8 @@ app.addEventListener('click', function(e){
   if(a==='go-devocoes'){ S.view='devocoes'; render(); return; }
   if(a==='go-historico'){ S.view='historico'; render(); return; }
   if(a==='tg-comunhao'){ S.finals.comunhao=!S.finals.comunhao; save(); settingsView(); return; }
+  if(a==='tg-trindade'){ S.finals.trindade=!S.finals.trindade; save(); settingsView(); return; }
+  if(a==='tg-purglonga'){ S.finals.purgLonga=!S.finals.purgLonga; save(); settingsView(); return; }
   if(a==='tg-invoc'){ S.finals.invoc=!S.finals.invoc; save(); settingsView(); return; }
   if(a==='tg-patricio'){ S.finals.patricio=!S.finals.patricio; save(); settingsView(); return; }
   if(a==='tg-family'){ S.family=!S.family; save(); settingsView(); return; }
