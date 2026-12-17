@@ -241,8 +241,9 @@ test('orações finais: toggles acrescentam passos ao fim do terço', () => {
   const base = w.build().length;
   w.S.finals.invoc = true; w.S.finals.patricio = true;
   const comFinais = w.build();
-  assert.strictEqual(comFinais.length, base + 2);
-  assert.ok(comFinais.some(s => s.k === 'invocacoes'));
+  // invocações: 5 (uma por dezena); São Patrício: 1 no final
+  assert.strictEqual(comFinais.length, base + 6);
+  assert.strictEqual(comFinais.filter(s => s.k === 'invocacoes').length, 5);
   assert.ok(comFinais.some(s => s.k === 'saopatricio'));
 });
 
@@ -637,4 +638,27 @@ test('rito do terço: tradicional sem Luminosos (3), atual com Luminosos (4)', (
   assert.strictEqual(w.byDayArr()[4], 'gozosos', 'quinta volta p/ Gozosos no tradicional');
   w.S.mode = 'rosario';
   assert.strictEqual(w.setsForRun().length, 3, 'rosário tradicional tem 3 grupos');
+});
+
+test('Rito da Comunhão: toggle adiciona 4 passos em pt; invocações ganham a 4ª', () => {
+  const w = freshWindow();
+  w.S.finals.comunhao = true; w.S.set = 'gozosos';
+  const st = w.build();
+  const com = st.filter(s => /^com(Pai|Paz|Cordeiro|Digno)$/.test(s.k)).map(s => s.k).join(',');
+  assert.strictEqual(com, 'comPai,comPaz,comCordeiro,comDigno');
+  ['comPai','comPaz','comCordeiro','comDigno'].forEach(k => {
+    w.S.lang = 'la'; assert.strictEqual(w.clipUrl(k), 'audio/m/' + k + '.mp3', k + ' toca pt mesmo no latim');
+  });
+  assert.ok(/manso e humilde de coração/.test(w.PRAYERS.invocacoes.pt), 'invocações pt têm Ó Jesus manso');
+  assert.ok(/Cor Iesu/.test(w.PRAYERS.invocacoes.la), 'invocações la têm Cor Iesu');
+});
+
+test('invocações: ao fim de cada dezena (5×), nenhuma no final do terço', () => {
+  const w = freshWindow();
+  w.S.finals.invoc = true; w.S.set = 'gozosos';
+  const ks = w.build().map(s => s.k);
+  assert.strictEqual(ks.filter(k => k === 'invocacoes').length, 5, 'uma invocação por dezena');
+  assert.notStrictEqual(ks[ks.length - 1], 'invocacoes', 'não fica no último passo');
+  // cada invocação vem logo após o Ó meu Jesus (fatima)
+  ks.forEach((k, i) => { if (k === 'invocacoes') assert.strictEqual(ks[i - 1], 'fatima'); });
 });

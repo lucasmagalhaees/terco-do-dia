@@ -525,9 +525,9 @@ Object.assign(PRAYERS, {
   smClose:{ name:{pt:'Oração final a São Miguel',la:'Oratio'},
     pt:'Soberano príncipe São Miguel Arcanjo, honra e esplendor da Igreja militante, defendei-nos de todos os nossos inimigos visíveis e invisíveis, e não permitais que caiamos sob a tirania deles. Amém.',
     la:'Princeps gloriosissime, sancte Michael Archangele, esto memor nostri; hic et ubique semper deprecare pro nobis Filium Dei. Amen.' },
-  invocacoes:{ name:{pt:'Invocações finais',la:'Invocationes'},
-    pt:'Ó Maria concebida sem pecado, rogai por nós que recorremos a Vós.<br>São José Castíssimo, rogai por nós.<br>São Miguel Arcanjo, protegei-nos no combate.',
-    la:'O Maria sine labe concepta, ora pro nobis qui confugimus ad te.<br>Sancte Ioseph castissime, ora pro nobis.<br>Sancte Michael Archangele, defende nos in proelio.' },
+  invocacoes:{ name:{pt:'Invocações',la:'Invocationes'},
+    pt:'Ó Maria concebida sem pecado, rogai por nós que recorremos a Vós.<br>São José Castíssimo, rogai por nós.<br>São Miguel Arcanjo, protegei-nos no combate.<br>Ó Jesus, manso e humilde de coração, fazei o nosso coração semelhante ao vosso.',
+    la:'O Maria sine labe concepta, ora pro nobis qui confugimus ad te.<br>Sancte Ioseph castissime, ora pro nobis.<br>Sancte Michael Archangele, defende nos in proelio.<br>Cor Iesu, mitis et humilis corde, fac cor nostrum secundum cor tuum.' },
   saopatricio:{ name:{pt:'Oração de São Patrício (A Couraça)',la:'Lorica Sancti Patricii'},
     pt:'Hoje me levanto com poderosa força e invoco à Santíssima Trindade com trinitária fé professando a unidade do Criador e da criatura.'+
        '<br><br>Hoje me levanto com a força do nascimento de Cristo, com a graça do seu batismo, com a força de sua crucificação e morte, com a força de sua ressurreição e ascensão, com a força de seu retorno no dia do juízo.'+
@@ -539,6 +539,18 @@ Object.assign(PRAYERS, {
        '<br><br>Cristo comigo,<br>Cristo à minha frente,<br>Cristo atrás de mim,<br>Cristo em mim,<br>Cristo abaixo de mim,<br>Cristo sobre mim,<br>Cristo à minha direita,<br>Cristo à minha esquerda,<br>Cristo quando me deito,<br>Cristo quando me sento,<br>Cristo quando me levanto,<br>Cristo no coração de todo homem que pensa em mim,<br>Cristo na boca de quem fale de mim,<br>Cristo em todo olho que me vê,<br>Cristo em todo ouvido que me ouve.'+
        '<br><br>Hoje me levanto com poderosa força e invoco à Santíssima Trindade com trinitária fé professando a unidade do Criador e da criatura. Amém.',
     la:'Ad Temoriam hodie potentiam praepollentem invoco Trinitatis, credo in Trinitatem sub unitate numinis elementorum.<br><br>Apud Temoriam hodie virtutem nativitatis Christi cum ea ejus baptismi, virtutem crucifixionis cum ea ejus sepulturae, virtutem resurrectionis cum ea ascensionis, virtutem adventus ad judicium aeternum.<br><br>Apud Temoriam hodie virtutem amoris Seraphim in obsequio angelorum, in spe resurrectionis ad adipiscendum praemium, in orationibus nobilium Patrum, in praedictionibus prophetarum, in praedicationibus apostolorum, in fide confessorum, in castitate sanctarum virginum, in actis justorum virorum.<br><br>Apud Temoriam hodie potentiam coeli, lucem solis, candorem nivis, vim ignis, rapiditatem fulguris, velocitatem venti, profunditatem maris, stabilitatem terrae, duritiam petrarum.<br><br>Ad Temoriam hodie potentia Dei me dirigat, potestas Dei me conservet, sapientia Dei me edoceat, oculus Dei mihi provideat, auris Dei me exaudiat, verbum Dei me disertum faciat, manus Dei me protegat, via Dei mihi patefiat, scutum Dei me protegat, exercitus Dei me defendat, contra insidias daemonum, contra illecebras vitiorum, contra inclinationes animi, contra omnem hominem qui meditetur injuriam mihi, procul et prope, cum paucis et cum multis.<br><br>Posui circa me hodie omnes potentias has contra omnem potentiam hostilem saevam, contra incantamenta pseudo-vatum, contra nigras leges gentilitatis, contra pseudo-leges haereseos, contra dolum idololatriae, contra incantamenta mulierum et fabrorum ferrariorum et druidum, contra omnem scientiam quae occaecat animum hominis.<br><br>Christus me protegat hodie contra venenum, contra combustionem, contra demersionem, contra vulnera, donec meritus essem multum praemii.<br><br>Christus mecum,<br>Christus ante me,<br>Christus me pone,<br>Christus in me,<br>Christus infra me,<br>Christus supra me,<br>Christus ad dextram meam,<br>Christus ad laevam meam,<br>Christus hinc,<br>Christus illinc,<br>Christus a tergo,<br>Christus in corde omnis hominis quem alloquar,<br>Christus in ore cujusvis qui me loquatur,<br>Christus in omni oculo qui me videat,<br>Christus in omni aure qui me audiat.<br><br>Ad Temoriam hodie potentiam praepollentem invoco Trinitatis, credo in Trinitatem sub unitate numinis elementorum. Domini est salus, Domini est salus, Christi est salus; salus tua, Domine, sit semper nobiscum. Amen.' }
+});
+
+/* ---------- Rito da Comunhão (final opcional, sem a recepção) ---------- */
+Object.assign(PRAYERS, {
+  comPai:{ name:{pt:'Pai Nosso',la:'Pater noster'},
+    pt:'Obedientes à palavra do Salvador e formados por seu divino ensinamento, ousamos dizer:<br><br>Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal.<br><br>Livrai-nos de todos os males, ó Pai, e dai-nos hoje a vossa paz. Ajudados pela vossa misericórdia, sejamos sempre livres do pecado e protegidos de todos os perigos, enquanto, vivendo a esperança, aguardamos a vinda do Cristo Salvador.<br><br>Vosso é o reino, o poder e a glória para sempre.' },
+  comPaz:{ name:{pt:'Rito da Paz',la:'Ritus pacis'},
+    pt:'Senhor Jesus Cristo, dissestes aos vossos Apóstolos: "Eu vos deixo a paz, eu vos dou a minha paz." Não olheis os nossos pecados, mas a fé que anima a vossa Igreja; dai-lhe, segundo o vosso desejo, a paz e a unidade. Vós que sois Deus, com o Pai e o Espírito Santo, pelos séculos dos séculos. Amém.<br><br>A paz do Senhor esteja sempre convosco.<br>O amor de Cristo nos uniu.' },
+  comCordeiro:{ name:{pt:'Cordeiro de Deus',la:'Agnus Dei'},
+    pt:'Cordeiro de Deus, que tirais o pecado do mundo, tende piedade de nós.<br>Cordeiro de Deus, que tirais o pecado do mundo, tende piedade de nós.<br>Cordeiro de Deus, que tirais o pecado do mundo, dai-nos a paz.' },
+  comDigno:{ name:{pt:'Senhor, eu não sou digno',la:'Domine, non sum dignus'},
+    pt:'Felizes os convidados para a Ceia do Senhor. Eis o Cordeiro de Deus, que tira o pecado do mundo.<br><br>Senhor, eu não sou digno de que entreis em minha morada, mas dizei uma palavra e serei salvo.' }
 });
 
 /* ---------- Exame de Consciência (oração da noite) ---------- */
@@ -1015,7 +1027,7 @@ var KEY = 'terco-do-dia-v1';
 var now = new Date();
 var todayKey = now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
 var todaySet = BY_DAY[now.getDay()];
-var S = { lang:'pt', set:todaySet, view:'home', i:0, c:0, day:todayKey, started:false, auto:false, notif:false, voice:'m', say:false, vrate:1, theme:'auto', remTime:'20:10', timeLock:true, pace:1.2, log:[], setsDone:{}, rosDone:false, santos:{}, mode:'terco', learnSet:'ave', li:0, missas:[], calYM:null, nudgeHid:null, fontScale:1, intentions:{}, finals:{ladainha:false, miguel:false, invoc:false, patricio:false}, family:false, devo:null, novena:null, setDays:{}, haptic:true, tint:'auto', achSeen:[], rite:'atual' };
+var S = { lang:'pt', set:todaySet, view:'home', i:0, c:0, day:todayKey, started:false, auto:false, notif:false, voice:'m', say:false, vrate:1, theme:'auto', remTime:'20:10', timeLock:true, pace:1.2, log:[], setsDone:{}, rosDone:false, santos:{}, mode:'terco', learnSet:'ave', li:0, missas:[], calYM:null, nudgeHid:null, fontScale:1, intentions:{}, finals:{ladainha:false, miguel:false, invoc:false, patricio:false, comunhao:false}, family:false, devo:null, novena:null, setDays:{}, haptic:true, tint:'auto', achSeen:[], rite:'atual' };
 var PENDING_ACH=[];
 function confetti(){
   if(RM) return;
@@ -1053,7 +1065,7 @@ function load(){
     if(o.mode) S.mode = o.mode;
     if(o.fontScale) S.fontScale = o.fontScale;
     if(o.intentions) S.intentions = o.intentions;
-    if(o.finals){ S.finals.ladainha=!!o.finals.ladainha; S.finals.miguel=!!o.finals.miguel; S.finals.invoc=!!o.finals.invoc; S.finals.patricio=!!o.finals.patricio; }
+    if(o.finals){ S.finals.ladainha=!!o.finals.ladainha; S.finals.miguel=!!o.finals.miguel; S.finals.invoc=!!o.finals.invoc; S.finals.patricio=!!o.finals.patricio; S.finals.comunhao=!!o.finals.comunhao; }
     if(typeof o.family==='boolean') S.family = o.family;
     if(o.novena) S.novena = o.novena;
     if(o.rite==='tradicional'||o.rite==='atual') S.rite=o.rite;
@@ -1093,13 +1105,14 @@ function build(){
       st.push({k:'ave',count:10,dec:d,myst:m,setKey:sk});
       st.push({k:'gloria',dec:d,myst:m,setKey:sk});
       st.push({k:'fatima',dec:d,myst:m,setKey:sk});
+      if(S.finals && S.finals.invoc) st.push({k:'invocacoes',dec:d,setKey:sk});
     });
   });
   st.push({k:'gracas',phase:'Final'});
   st.push({k:'salve',phase:'Final'});
   st.push({k:'anjo',phase:'Final'});
   st.push({k:'defuntos',phase:'Final'});
-  if(S.finals && S.finals.invoc) st.push({k:'invocacoes',phase:'Final'});
+  if(S.finals && S.finals.comunhao){ ['comPai','comPaz','comCordeiro','comDigno'].forEach(function(k){ st.push({k:k,phase:'Final'}); }); }
   if(S.finals && S.finals.patricio) st.push({k:'saopatricio',phase:'Final'});
   st.push({k:'sinal',phase:'Final',end:true});
   return st;
@@ -1929,9 +1942,12 @@ function settingsView(){
     '<p class="note" style="margin:8px 0 0;font-size:.85rem">Velocidade da voz e ritmo do automático ficam no botão "Ajustar velocidades", durante a reza.</p>'+
     '<p class="eyebrow label">Mistérios do terço</p>'+riteSeg()+
     '<p class="note" style="margin:6px 0 0;font-size:.85rem">"Atual" inclui os Mistérios Luminosos (João Paulo II, 2002). "Tradicional" usa só Gozosos, Dolorosos e Gloriosos — e a quinta-feira volta a ser Gozosos.</p>'+
+    '<p class="eyebrow label">Invocações (ao fim de cada dezena)</p>'+
+    '<div class="stack"><button class="btn ghost'+(S.finals.invoc?' on':'')+'" data-act="tg-invoc">Maria, S. José, S. Miguel, S. Coração: '+(S.finals.invoc?'sim':'não')+'</button></div>'+
+    '<p class="note" style="margin:6px 0 0;font-size:.85rem">Rezadas depois do "Ó meu Jesus", ao fim de cada dezena.</p>'+
     '<p class="eyebrow label">Orações finais (depois do terço)</p>'+
     '<div class="stack">'+
-      '<button class="btn ghost'+(S.finals.invoc?' on':'')+'" data-act="tg-invoc">Invocações finais (Maria, S. José, S. Miguel): '+(S.finals.invoc?'sim':'não')+'</button>'+
+      '<button class="btn ghost'+(S.finals.comunhao?' on':'')+'" data-act="tg-comunhao">Rito da Comunhão (sem a Eucaristia): '+(S.finals.comunhao?'sim':'não')+'</button>'+
       '<button class="btn ghost'+(S.finals.patricio?' on':'')+'" data-act="tg-patricio">Oração de São Patrício: '+(S.finals.patricio?'sim':'não')+'</button>'+
     '</div>'+
     '<p class="eyebrow label">Reza em família</p>'+
@@ -2266,7 +2282,8 @@ function audioEl(){
 var HASLA={pelosinal:1,pai:1,ave:1,gloria:1,fatima:1,credo:1,salve:1,defuntos:1,anjo:1,oferecimento:1,gracas:1,sinal:1,invocacoes:1,saopatricio:1};
 var PTONLY={examPresenca:1,examEspirito:1,examGracas:1,examGeralDeus:1,examGeralProximo:1,examGeralEu:1,examParticular:1,examContricao:1,examEntrega:1,examSalmo:1,
   dmEternal:1,dmPassion:1,dmHoly:1,dmClose:1,smOpening:1,smClose:1,
-  'smSalut-0':1,'smSalut-1':1,'smSalut-2':1,'smSalut-3':1,'smSalut-4':1,'smSalut-5':1,'smSalut-6':1,'smSalut-7':1,'smSalut-8':1}; /* orações só com áudio em pt: tocam audio/m mesmo no modo latim */
+  'smSalut-0':1,'smSalut-1':1,'smSalut-2':1,'smSalut-3':1,'smSalut-4':1,'smSalut-5':1,'smSalut-6':1,'smSalut-7':1,'smSalut-8':1,
+  comPai:1,comPaz:1,comCordeiro:1,comDigno:1}; /* orações só com áudio em pt: tocam audio/m mesmo no modo latim */
 function clipUrl(id){ if(PTONLY[id]) return 'audio/m/'+id+'.mp3'; if(S.lang==='la') return 'audio/la/'+id+'.mp3'; return 'audio/'+(S.voice==='m'?'m':'f')+'/'+id+'.mp3'; }
 function stepClips(){
   var st=STEPS[S.i], arr=[];
@@ -2422,6 +2439,7 @@ app.addEventListener('click', function(e){
   if(a==='lit-say'){ litSpeakSection(t.dataset.k); return; }
   if(a==='go-devocoes'){ S.view='devocoes'; render(); return; }
   if(a==='go-historico'){ S.view='historico'; render(); return; }
+  if(a==='tg-comunhao'){ S.finals.comunhao=!S.finals.comunhao; save(); settingsView(); return; }
   if(a==='tg-invoc'){ S.finals.invoc=!S.finals.invoc; save(); settingsView(); return; }
   if(a==='tg-patricio'){ S.finals.patricio=!S.finals.patricio; save(); settingsView(); return; }
   if(a==='tg-family'){ S.family=!S.family; save(); settingsView(); return; }
