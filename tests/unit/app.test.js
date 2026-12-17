@@ -651,3 +651,19 @@ test('invocações: ao fim de cada dezena (5×), nenhuma no final do terço', ()
   // cada invocação vem logo após o Ó meu Jesus (fatima)
   ks.forEach((k, i) => { if (k === 'invocacoes') assert.strictEqual(ks[i - 1], 'fatima'); });
 });
+
+test('Trindade (Anjo de Fátima) e purgatório longo: toggles opcionais no lugar certo', () => {
+  const w = freshWindow();
+  w.S.finals.trindade = true; w.S.finals.purgLonga = true; w.S.set = 'gozosos';
+  const ks = w.build().map(s => s.k);
+  const iT = ks.indexOf('trindade'), iP = ks.indexOf('purgLonga');
+  assert.ok(iT >= 0 && ks[iT - 1] === 'anjo', 'Trindade depois da oração do Anjo');
+  assert.ok(iP >= 0 && ks[iP - 1] === 'defuntos', 'purgatório longo depois do Requiem curto');
+  // Trindade bilíngue; purgatório longo em pt
+  w.S.lang = 'la';
+  assert.strictEqual(w.clipUrl('trindade'), 'audio/la/trindade.mp3');
+  assert.strictEqual(w.clipUrl('purgLonga'), 'audio/m/purgLonga.mp3');
+  // a Requiem curta (defuntos) continua sempre no terço
+  const base = w.build().filter(s => s.k === 'defuntos').length;
+  assert.strictEqual(base, 1, 'Requiem curta permanece');
+});
