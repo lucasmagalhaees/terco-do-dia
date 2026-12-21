@@ -669,12 +669,55 @@ test('Trindade (Anjo de Fátima) e purgatório longo: toggles opcionais no lugar
   const ks = w.build().map(s => s.k);
   const iT = ks.indexOf('trindade'), iP = ks.indexOf('purgLonga');
   assert.ok(iT >= 0 && ks[iT - 1] === 'anjo', 'Trindade depois da oração do Anjo');
-  assert.ok(iP >= 0 && ks[iP - 1] === 'defuntos', 'purgatório longo depois do Requiem curto');
+  assert.ok(iP >= 0 && ks[iP - 1] === 'trindade', 'purgatório longo logo após a Trindade (Requiem curta escondida)');
+  // com a longa ligada, a Requiem curta não aparece (evita repetição)
+  assert.ok(!ks.includes('defuntos'), 'Requiem curta escondida com a longa ligada');
   // Trindade bilíngue; purgatório longo em pt
   w.S.lang = 'la';
   assert.strictEqual(w.clipUrl('trindade'), 'audio/la/trindade.mp3');
   assert.strictEqual(w.clipUrl('purgLonga'), 'audio/m/purgLonga.mp3');
-  // a Requiem curta (defuntos) continua sempre no terço
-  const base = w.build().filter(s => s.k === 'defuntos').length;
-  assert.strictEqual(base, 1, 'Requiem curta permanece');
+});
+
+test('Jaculatórias: entram uma por dezena na ordem da lista, depois das invocações', () => {
+  const w = freshWindow();
+  w.S.finals.invoc = true; w.S.jacs = ['jacConfio','jacSCJ','jacVirgem'];
+  w.S.set = 'gozosos'; w.S.rite = 'atual'; w.S.mode = 'terco';
+  const seq = w.build();
+  const perDec = {};
+  seq.forEach(s => { if (typeof s.dec === 'number' && s.k.indexOf('jac') === 0) perDec[s.dec] = s.k; });
+  assert.strictEqual(perDec[0], 'jacConfio');
+  assert.strictEqual(perDec[1], 'jacSCJ');
+  assert.strictEqual(perDec[2], 'jacVirgem');
+  assert.strictEqual(perDec[3], undefined);
+  const iInv = seq.findIndex(s => s.k === 'invocacoes' && s.dec === 0);
+  const iJac = seq.findIndex(s => s.k === 'jacConfio' && s.dec === 0);
+  assert.ok(iInv >= 0 && iInv < iJac, 'invocações antes da jaculatória na mesma dezena');
+});
+
+test('Purgatório: oração longa ligada esconde a Requiem curta (sem repetir)', () => {
+  const w = freshWindow();
+  w.S.set = 'gozosos';
+  w.S.finals.purgLonga = true;
+  let seq = w.build();
+  assert.ok(!seq.some(s => s.k === 'defuntos'), 'Requiem curta ausente com a longa ligada');
+  assert.ok(seq.some(s => s.k === 'purgLonga'), 'oração longa presente');
+  w.S.finals.purgLonga = false;
+  seq = w.build();
+  assert.ok(seq.some(s => s.k === 'defuntos'), 'Requiem curta volta quando a longa está desligada');
+});
+
+test('Kits de jaculatórias: aplicam 5 jaculatórias, uma por dezena, e todos os ids existem', () => {
+  const w = freshWindow();
+  assert.ok(w.JAC_KITS.length >= 4, 'tem kits');
+  w.JAC_KITS.forEach(kit => {
+    assert.strictEqual(kit.ids.length, 5, 'kit ' + kit.id + ' tem 5 jaculatórias');
+    kit.ids.forEach(id => assert.ok(w.PRAYERS[id], 'id ' + id + ' existe'));
+  });
+  const kit = w.JAC_KITS.filter(k => k.id === 'maria')[0];
+  w.S.jacs = kit.ids.slice(); w.S.set = 'gozosos'; w.S.rite = 'atual'; w.S.mode = 'terco';
+  const seq = w.build();
+  const perDec = {};
+  seq.forEach(s => { if (typeof s.dec === 'number' && s.k.indexOf('jac') === 0) perDec[s.dec] = s.k; });
+  [0,1,2,3,4].forEach(d => assert.strictEqual(perDec[d], kit.ids[d], 'dezena ' + d));
+  assert.ok(w.jacSameSel(w.S.jacs, kit.ids), 'kit detectado como ativo');
 });
