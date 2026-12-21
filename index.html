@@ -610,6 +610,8 @@ var JAC_KITS=[
   {id:'familia', name:'Sagrada Família', ids:['jacJMJ','jacAgonia','jacSagFamilia','jacBoaMorte','jacMaeAgonizantes']}
 ];
 function jacSameSel(a,b){ return a.length===b.length && a.every(function(x,i){ return x===b[i]; }); }
+var JAC_SUGGEST={ gozosos:'maria', dolorosos:'miseric', gloriosos:'apostolos', luminosos:'jesus' };
+function jacSuggestFor(sk){ var k=JAC_KITS.filter(function(x){ return x.id===(JAC_SUGGEST[sk]||'jesus'); })[0]; return k?k.ids:[]; }
 var jacListOpen=false;
 
 /* ---------- Exame de Consciência (oração da noite) ---------- */
@@ -1166,7 +1168,7 @@ function build(){
       st.push({k:'gloria',dec:d,myst:m,setKey:sk});
       st.push({k:'fatima',dec:d,myst:m,setKey:sk});
       if(S.finals && S.finals.invoc) st.push({k:'invocacoes',dec:d,setKey:sk});
-      if(S.jacs && S.jacs[d]) st.push({k:S.jacs[d],dec:d,setKey:sk});
+      var jarr=(S.jacs && S.jacs.length)?S.jacs:jacSuggestFor(sk); if(jarr && jarr[d]) st.push({k:jarr[d],dec:d,setKey:sk});
     });
   });
   st.push({k:'gracas',phase:'Final'});
@@ -2009,8 +2011,8 @@ function settingsView(){
     '<div class="stack"><button class="btn ghost'+(S.finals.invoc?' on':'')+'" data-act="tg-invoc">Maria, S. José, S. Miguel, S. Coração: '+(S.finals.invoc?'sim':'não')+'</button></div>'+
     '<p class="note" style="margin:6px 0 0;font-size:.85rem">Rezadas depois do "Ó meu Jesus", ao fim de cada dezena.</p>'+
     '<p class="eyebrow label">Jaculatórias (uma por dezena)</p>'+
-    '<p class="note" style="margin:0 0 6px;font-size:.85rem">Escolha um kit — ele distribui 5 jaculatórias, uma ao fim de cada dezena. Ou personalize embaixo.</p>'+
-    '<div class="stack">'+ JAC_KITS.map(function(kit){ var on=jacSameSel(S.jacs,kit.ids); return '<button class="btn ghost'+(on?' on':'')+'" data-act="jackit-'+kit.id+'">'+kit.name+': '+(on?'ativo':'usar')+'</button>'; }).join('')+
+    '<p class="note" style="margin:0 0 6px;font-size:.85rem">Automático: sem escolher nada, o app sugere um kit conforme os mistérios do dia e distribui uma por dezena. Toque num kit pra fixar, ou personalize.</p>'+
+    '<div class="stack">'+ JAC_KITS.map(function(kit){ var on=jacSameSel(S.jacs,kit.ids); var auto=(!S.jacs.length && (JAC_SUGGEST[S.set]||'jesus')===kit.id); return '<button class="btn ghost'+(on||auto?' on':'')+'" data-act="jackit-'+kit.id+'">'+kit.name+': '+(on?'fixado':auto?'sugerido agora':'usar')+'</button>'; }).join('')+
       '<button class="btn ghost'+((S.jacs.length&&!JAC_KITS.some(function(k){return jacSameSel(S.jacs,k.ids);}))?' on':'')+'" data-act="jac-toggle-list">Personalizado'+(S.jacs.length?' ('+S.jacs.length+')':'')+' '+(jacListOpen?'▲':'▼')+'</button>'+
     '</div>'+
     (jacListOpen ? '<div class="stack" style="margin-top:6px">'+ JAC_IDS.map(function(id){ var pos=S.jacs.indexOf(id), on=pos>=0; return '<button class="btn ghost'+(on?' on':'')+'" data-act="jac-'+id+'">'+PRAYERS[id].pt+(on?' → '+(pos+1)+'ª dezena':'')+'</button>'; }).join('')+
