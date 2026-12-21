@@ -562,6 +562,31 @@ Object.assign(PRAYERS, {
     pt:'Ó Pai de misericórdia, Deus de infinita bondade, humildemente vos rogamos tenhais piedade das almas santas que estão penando no purgatório, especialmente das dos nossos parentes e benfeitores. Lançai um olhar propício sobre elas e chamai-as para a posse da pátria celestial. Lembrai-vos que elas são obras de vossas mãos e o preço do sangue preciosíssimo de vosso divino Filho Jesus. Dignai-vos, pois, usar para com elas a vossa infinita misericórdia. Ouvi, Senhor, o pedido que vos fazemos com toda confiança, em vista dos merecimentos da paixão e morte de Jesus, e fazei que elas fiquem consoladas, indo gozar sem demora aquela glória imortal que tendes preparado para os vossos eleitos. Misericordioso Senhor, tende piedade das benditas almas do purgatório. Dai-lhes, Senhor, o eterno descanso. E entre os resplendores da luz perpétua fazei que descansem em paz.' }
 });
 
+/* ---------- Jaculatórias (orações breves, uma por dezena) ---------- */
+Object.assign(PRAYERS, {
+  jacConfio:{ name:{pt:'Jaculatória',la:'Iaculatoria'}, pt:'Jesus, em Vós confio.', la:'Iesu, in Te confido.' },
+  jacMiseric:{ name:{pt:'Jaculatória',la:'Iaculatoria'}, pt:'Meu Jesus, misericórdia!', la:'Iesu mi, misericordia!' },
+  jacSCJ:{ name:{pt:'Jaculatória',la:'Iaculatoria'}, pt:'Sagrado Coração de Jesus, tende piedade de nós.', la:'Sacratissimum Cor Iesu, miserere nobis.' },
+  jacICM:{ name:{pt:'Jaculatória',la:'Iaculatoria'}, pt:'Imaculado Coração de Maria, rogai por nós.', la:'Cor Immaculatum Mariae, ora pro nobis.' },
+  jacJMJ:{ name:{pt:'Jaculatória',la:'Iaculatoria'}, pt:'Jesus, Maria e José, eu Vos amo, salvai almas.', la:'Iesu, Maria, Ioseph, vos amo, salvate animas.' },
+  jacAgonia:{ name:{pt:'Jaculatória',la:'Iaculatoria'}, pt:'Jesus, José e Maria, assisti-me na última agonia.', la:'Iesu, Maria, Ioseph, in agone extremo succurrite mihi.' },
+  jacLouvado:{ name:{pt:'Jaculatória',la:'Iaculatoria'}, pt:'Louvado seja Nosso Senhor Jesus Cristo! Para sempre seja louvado!', la:'Laudetur Iesus Christus! In aeternum. Amen.' },
+  jacFe:{ name:{pt:'Jaculatória',la:'Iaculatoria'}, pt:'Senhor, aumentai a nossa fé.', la:'Domine, adauge nobis fidem.' },
+  jacDavi:{ name:{pt:'Jaculatória',la:'Iaculatoria'}, pt:'Jesus, Filho de Davi, tende compaixão de mim.', la:'Iesu, Fili David, miserere mei.' },
+  jacSangue:{ name:{pt:'Jaculatória',la:'Iaculatoria'}, pt:'Ó Sangue e Água, que jorrastes do Coração de Jesus, eu confio em Vós.', la:'O Sanguis et Aqua, qui ex Corde Iesu scaturisti, in Te confido.' },
+  jacRosario:{ name:{pt:'Jaculatória',la:'Iaculatoria'}, pt:'Rainha do Santíssimo Rosário, rogai por nós.', la:'Regina Sacratissimi Rosarii, ora pro nobis.' },
+  jacFatima:{ name:{pt:'Jaculatória',la:'Iaculatoria'}, pt:'Nossa Senhora de Fátima, rogai por nós.', la:'Nostra Domina de Fatima, ora pro nobis.' },
+  jacDoceCor:{ name:{pt:'Jaculatória',la:'Iaculatoria'}, pt:'Doce Coração de Maria, sede a minha salvação.', la:'Dulce Cor Mariae, esto salus mea.' },
+  jacEucar:{ name:{pt:'Jaculatória',la:'Iaculatoria'}, pt:'Coração Eucarístico de Jesus, tende piedade de nós.', la:'Cor Eucharisticum Iesu, miserere nobis.' },
+  jacAnjo:{ name:{pt:'Jaculatória',la:'Iaculatoria'}, pt:'Santo Anjo da Guarda, rogai por nós.', la:'Sancte Angele Custos, ora pro nobis.' },
+  jacMaeConf:{ name:{pt:'Jaculatória',la:'Iaculatoria'}, pt:'Minha Mãe, minha confiança.', la:'Mater mea, fiducia mea.' },
+  jacVindeJ:{ name:{pt:'Jaculatória',la:'Iaculatoria'}, pt:'Vinde, Senhor Jesus!', la:'Veni, Domine Iesu!' },
+  jacReino:{ name:{pt:'Jaculatória',la:'Iaculatoria'}, pt:'Cristo Rei, venha a nós o Vosso Reino.', la:'Christe Rex, adveniat regnum tuum.' },
+  jacEspirito:{ name:{pt:'Jaculatória',la:'Iaculatoria'}, pt:'Vinde, Espírito Santo!', la:'Veni, Sancte Spiritus!' },
+  jacVirgem:{ name:{pt:'Jaculatória',la:'Iaculatoria'}, pt:'Santíssima Virgem Maria, rogai por nós.', la:'Sanctissima Virgo Maria, ora pro nobis.' }
+});
+var JAC_IDS=['jacConfio','jacMiseric','jacSCJ','jacICM','jacJMJ','jacAgonia','jacLouvado','jacFe','jacDavi','jacSangue','jacRosario','jacFatima','jacDoceCor','jacEucar','jacAnjo','jacMaeConf','jacVindeJ','jacReino','jacEspirito','jacVirgem'];
+
 /* ---------- Exame de Consciência (oração da noite) ---------- */
 Object.assign(PRAYERS, {
   examPresenca:{ name:{pt:'Oração de Adoração',la:'Oratio adorationis'},
@@ -1036,7 +1061,7 @@ var KEY = 'terco-do-dia-v1';
 var now = new Date();
 var todayKey = now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
 var todaySet = BY_DAY[now.getDay()];
-var S = { lang:'pt', set:todaySet, view:'home', i:0, c:0, day:todayKey, started:false, auto:false, notif:false, voice:'m', say:false, vrate:1, theme:'auto', remTime:'20:10', timeLock:true, pace:1.2, log:[], setsDone:{}, rosDone:false, santos:{}, mode:'terco', learnSet:'ave', li:0, missas:[], calYM:null, nudgeHid:null, fontScale:1, intentions:{}, finals:{ladainha:false, miguel:false, invoc:false, patricio:false, comunhao:false, trindade:false, purgLonga:false}, family:false, devo:null, novena:null, setDays:{}, haptic:true, tint:'auto', achSeen:[], rite:'atual' };
+var S = { lang:'pt', set:todaySet, view:'home', i:0, c:0, day:todayKey, started:false, auto:false, notif:false, voice:'m', say:false, vrate:1, theme:'auto', remTime:'20:10', timeLock:true, pace:1.2, log:[], setsDone:{}, rosDone:false, santos:{}, mode:'terco', learnSet:'ave', li:0, missas:[], calYM:null, nudgeHid:null, fontScale:1, intentions:{}, finals:{ladainha:false, miguel:false, invoc:false, patricio:false, comunhao:false, trindade:false, purgLonga:false}, jacs:[], family:false, devo:null, novena:null, setDays:{}, haptic:true, tint:'auto', achSeen:[], rite:'atual' };
 var PENDING_ACH=[];
 function confetti(){
   if(RM) return;
@@ -1075,6 +1100,7 @@ function load(){
     if(o.fontScale) S.fontScale = o.fontScale;
     if(o.intentions) S.intentions = o.intentions;
     if(o.finals){ S.finals.ladainha=!!o.finals.ladainha; S.finals.miguel=!!o.finals.miguel; S.finals.invoc=!!o.finals.invoc; S.finals.patricio=!!o.finals.patricio; S.finals.comunhao=!!o.finals.comunhao; S.finals.trindade=!!o.finals.trindade; S.finals.purgLonga=!!o.finals.purgLonga; }
+    if(Array.isArray(o.jacs)) S.jacs = o.jacs.filter(function(id){ return PRAYERS[id]; }).slice(0,5);
     if(typeof o.family==='boolean') S.family = o.family;
     if(o.novena) S.novena = o.novena;
     if(o.rite==='tradicional'||o.rite==='atual') S.rite=o.rite;
@@ -1087,7 +1113,7 @@ function load(){
   }catch(e){}
 }
 function save(){
-  try{ localStorage.setItem(KEY, JSON.stringify({lang:S.lang,theme:S.theme,notif:S.notif,voice:S.voice,say:S.say,vrate:S.vrate,remTime:S.remTime,timeLock:S.timeLock,pace:S.pace,log:S.log,missas:S.missas,nudgeHid:S.nudgeHid,setsDone:S.setsDone,rosDone:S.rosDone,santos:S.santos,mode:S.mode,set:S.set,i:S.i,c:S.c,day:S.day,started:S.started,fontScale:S.fontScale,intentions:S.intentions,finals:S.finals,family:S.family,novena:S.novena,setDays:S.setDays,haptic:S.haptic,tint:S.tint,achSeen:S.achSeen,rite:S.rite})); }catch(e){}
+  try{ localStorage.setItem(KEY, JSON.stringify({lang:S.lang,theme:S.theme,notif:S.notif,voice:S.voice,say:S.say,vrate:S.vrate,remTime:S.remTime,timeLock:S.timeLock,pace:S.pace,log:S.log,missas:S.missas,nudgeHid:S.nudgeHid,setsDone:S.setsDone,rosDone:S.rosDone,santos:S.santos,mode:S.mode,set:S.set,i:S.i,c:S.c,day:S.day,started:S.started,fontScale:S.fontScale,intentions:S.intentions,finals:S.finals,jacs:S.jacs,family:S.family,novena:S.novena,setDays:S.setDays,haptic:S.haptic,tint:S.tint,achSeen:S.achSeen,rite:S.rite})); }catch(e){}
 }
 
 var ROSARIO_FULL=['gozosos','luminosos','dolorosos','gloriosos'];
@@ -1115,13 +1141,14 @@ function build(){
       st.push({k:'gloria',dec:d,myst:m,setKey:sk});
       st.push({k:'fatima',dec:d,myst:m,setKey:sk});
       if(S.finals && S.finals.invoc) st.push({k:'invocacoes',dec:d,setKey:sk});
+      if(S.jacs && S.jacs[d]) st.push({k:S.jacs[d],dec:d,setKey:sk});
     });
   });
   st.push({k:'gracas',phase:'Final'});
   st.push({k:'salve',phase:'Final'});
   st.push({k:'anjo',phase:'Final'});
   if(S.finals && S.finals.trindade) st.push({k:'trindade',phase:'Final'});
-  st.push({k:'defuntos',phase:'Final'});
+  if(!(S.finals && S.finals.purgLonga)) st.push({k:'defuntos',phase:'Final'});
   if(S.finals && S.finals.purgLonga) st.push({k:'purgLonga',phase:'Final'});
   if(S.finals && S.finals.comunhao){ ['comPai','comPaz','comCordeiro','comDigno'].forEach(function(k){ st.push({k:k,phase:'Final'}); }); }
   if(S.finals && S.finals.patricio) st.push({k:'saopatricio',phase:'Final'});
@@ -1956,6 +1983,9 @@ function settingsView(){
     '<p class="eyebrow label">Invocações (ao fim de cada dezena)</p>'+
     '<div class="stack"><button class="btn ghost'+(S.finals.invoc?' on':'')+'" data-act="tg-invoc">Maria, S. José, S. Miguel, S. Coração: '+(S.finals.invoc?'sim':'não')+'</button></div>'+
     '<p class="note" style="margin:6px 0 0;font-size:.85rem">Rezadas depois do "Ó meu Jesus", ao fim de cada dezena.</p>'+
+    '<p class="eyebrow label">Jaculatórias (uma por dezena)</p>'+
+    '<div class="stack">'+ JAC_IDS.map(function(id){ var pos=S.jacs.indexOf(id), on=pos>=0; return '<button class="btn ghost'+(on?' on':'')+'" data-act="jac-'+id+'">'+PRAYERS[id].pt+(on?' → '+(pos+1)+'ª dezena':'')+'</button>'; }).join('')+'</div>'+
+    '<p class="note" style="margin:6px 0 0;font-size:.85rem">Marque até 5 — entram na ordem acima, uma ao fim de cada dezena (depois das invocações).</p>'+
     '<p class="eyebrow label">Orações finais (depois do terço)</p>'+
     '<div class="stack">'+
       '<button class="btn ghost'+(S.finals.comunhao?' on':'')+'" data-act="tg-comunhao">Rito da Comunhão (sem a Eucaristia): '+(S.finals.comunhao?'sim':'não')+'</button>'+
@@ -2455,6 +2485,7 @@ app.addEventListener('click', function(e){
   if(a==='tg-comunhao'){ S.finals.comunhao=!S.finals.comunhao; save(); settingsView(); return; }
   if(a==='tg-trindade'){ S.finals.trindade=!S.finals.trindade; save(); settingsView(); return; }
   if(a==='tg-purglonga'){ S.finals.purgLonga=!S.finals.purgLonga; save(); settingsView(); return; }
+  if(a.indexOf('jac-')===0){ var jid=a.slice(4); var ji=S.jacs.indexOf(jid); if(ji>=0){ S.jacs.splice(ji,1); } else if(S.jacs.length<5){ S.jacs.push(jid); S.jacs.sort(function(x,y){ return JAC_IDS.indexOf(x)-JAC_IDS.indexOf(y); }); } save(); settingsView(); return; }
   if(a==='tg-invoc'){ S.finals.invoc=!S.finals.invoc; save(); settingsView(); return; }
   if(a==='tg-patricio'){ S.finals.patricio=!S.finals.patricio; save(); settingsView(); return; }
   if(a==='tg-family'){ S.family=!S.family; save(); settingsView(); return; }
