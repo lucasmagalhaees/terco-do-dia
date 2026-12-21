@@ -705,3 +705,19 @@ test('Purgatório: oração longa ligada esconde a Requiem curta (sem repetir)',
   seq = w.build();
   assert.ok(seq.some(s => s.k === 'defuntos'), 'Requiem curta volta quando a longa está desligada');
 });
+
+test('Kits de jaculatórias: aplicam 5 jaculatórias, uma por dezena, e todos os ids existem', () => {
+  const w = freshWindow();
+  assert.ok(w.JAC_KITS.length >= 4, 'tem kits');
+  w.JAC_KITS.forEach(kit => {
+    assert.strictEqual(kit.ids.length, 5, 'kit ' + kit.id + ' tem 5 jaculatórias');
+    kit.ids.forEach(id => assert.ok(w.PRAYERS[id], 'id ' + id + ' existe'));
+  });
+  const kit = w.JAC_KITS.filter(k => k.id === 'maria')[0];
+  w.S.jacs = kit.ids.slice(); w.S.set = 'gozosos'; w.S.rite = 'atual'; w.S.mode = 'terco';
+  const seq = w.build();
+  const perDec = {};
+  seq.forEach(s => { if (typeof s.dec === 'number' && s.k.indexOf('jac') === 0) perDec[s.dec] = s.k; });
+  [0,1,2,3,4].forEach(d => assert.strictEqual(perDec[d], kit.ids[d], 'dezena ' + d));
+  assert.ok(w.jacSameSel(w.S.jacs, kit.ids), 'kit detectado como ativo');
+});
