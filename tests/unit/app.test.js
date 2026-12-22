@@ -240,13 +240,12 @@ test('intenção do dia: salva e aparece no chip da reza', () => {
 
 test('orações finais: toggles acrescentam passos ao fim do terço', () => {
   const w = freshWindow();
-  w.S.finals.invoc = false; w.S.finals.patricio = false;
+  w.S.finals.patricio = false;
   const base = w.build().length;
-  w.S.finals.invoc = true; w.S.finals.patricio = true;
+  w.S.finals.patricio = true;
   const comFinais = w.build();
-  // invocações: 5 (uma por dezena); São Patrício: 1 no final
-  assert.strictEqual(comFinais.length, base + 6);
-  assert.strictEqual(comFinais.filter(s => s.k === 'invocacoes').length, 5);
+  // São Patrício: 1 no final
+  assert.strictEqual(comFinais.length, base + 1);
   assert.ok(comFinais.some(s => s.k === 'saopatricio'));
 });
 
@@ -656,14 +655,20 @@ test('Rito da Comunhão: toggle adiciona 4 passos em pt; invocações ganham a 4
   assert.ok(/Cor Iesu/.test(w.PRAYERS.invocacoes.la), 'invocações la têm Cor Iesu');
 });
 
-test('invocações: ao fim de cada dezena (5×), nenhuma no final do terço', () => {
+test('Kit Invocações: distribui as invocações uma por dezena, após o Ó meu Jesus', () => {
   const w = freshWindow();
-  w.S.finals.invoc = true; w.S.set = 'gozosos';
-  const ks = w.build().map(s => s.k);
-  assert.strictEqual(ks.filter(k => k === 'invocacoes').length, 5, 'uma invocação por dezena');
-  assert.notStrictEqual(ks[ks.length - 1], 'invocacoes', 'não fica no último passo');
-  // cada invocação vem logo após o Ó meu Jesus (fatima)
-  ks.forEach((k, i) => { if (k === 'invocacoes') assert.strictEqual(ks[i - 1], 'fatima'); });
+  const kit = w.JAC_KITS.filter(k => k.id === 'invoc')[0];
+  w.S.jacs = kit.ids.slice(); w.S.set = 'gozosos';
+  const seq = w.build();
+  const perDec = {};
+  seq.forEach(s => { if (typeof s.dec === 'number' && s.k.indexOf('jac') === 0) perDec[s.dec] = s.k; });
+  assert.strictEqual(perDec[0], 'jacMariaConceb');
+  assert.strictEqual(perDec[1], 'jacJoseCast');
+  assert.strictEqual(perDec[2], 'jacMiguelArc');
+  assert.strictEqual(perDec[3], 'jacJesusManso');
+  // cada jaculatória vem logo após o Ó meu Jesus (fatima)
+  const ks = seq.map(s => s.k);
+  ks.forEach((k, i) => { if (k.indexOf('jac') === 0 && typeof seq[i].dec === 'number') assert.strictEqual(ks[i - 1], 'fatima'); });
 });
 
 test('Trindade (Anjo de Fátima) e purgatório longo: toggles opcionais no lugar certo', () => {
@@ -681,9 +686,9 @@ test('Trindade (Anjo de Fátima) e purgatório longo: toggles opcionais no lugar
   assert.strictEqual(w.clipUrl('purgLonga'), 'audio/m/purgLonga.mp3');
 });
 
-test('Jaculatórias: entram uma por dezena na ordem da lista, depois das invocações', () => {
+test('Jaculatórias: entram uma por dezena na ordem da lista, após o Ó meu Jesus', () => {
   const w = freshWindow();
-  w.S.finals.invoc = true; w.S.jacs = ['jacConfio','jacSCJ','jacVirgem'];
+  w.S.jacs = ['jacConfio','jacSCJ','jacVirgem'];
   w.S.set = 'gozosos'; w.S.rite = 'atual'; w.S.mode = 'terco';
   const seq = w.build();
   const perDec = {};
@@ -692,9 +697,9 @@ test('Jaculatórias: entram uma por dezena na ordem da lista, depois das invoca�
   assert.strictEqual(perDec[1], 'jacSCJ');
   assert.strictEqual(perDec[2], 'jacVirgem');
   assert.strictEqual(perDec[3], undefined);
-  const iInv = seq.findIndex(s => s.k === 'invocacoes' && s.dec === 0);
-  const iJac = seq.findIndex(s => s.k === 'jacConfio' && s.dec === 0);
-  assert.ok(iInv >= 0 && iInv < iJac, 'invocações antes da jaculatória na mesma dezena');
+  const ks = seq.map(s => s.k);
+  const iJac = ks.indexOf('jacConfio');
+  assert.strictEqual(ks[iJac - 1], 'fatima', 'jaculatória logo após o Ó meu Jesus');
 });
 
 test('Purgatório: oração longa ligada esconde a Requiem curta (sem repetir)', () => {
