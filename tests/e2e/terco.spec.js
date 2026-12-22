@@ -217,13 +217,14 @@ test('santo: toca num santo e abre o detalhe', async ({ page }) => {
   await expect(page.locator('#saintSheet')).toHaveCount(0);
 });
 
-test('orações finais: ligar Invocações e São Patrício adiciona ao terço (Ladainha e S. Miguel removidas)', async ({ page }) => {
+test('orações finais: kit Invocações distribui as invocações e São Patrício entra (Ladainha e S. Miguel removidas)', async ({ page }) => {
   await page.goto(url);
   await page.getByRole('button', { name: 'Ajustes' }).click();
-  await page.getByRole('button', { name: /Maria, S\. José, S\. Miguel, S\. Coração/ }).click();
+  await page.getByRole('button', { name: /^Invocações:/ }).click();
   await page.getByRole('button', { name: /Oração de São Patrício/ }).click();
   const ks = await page.evaluate(() => { window.STEPS = window.build(); return window.STEPS.map(s => s.k); });
-  expect(ks.filter(k => k === 'invocacoes').length).toBe(5);
+  expect(ks.filter(k => k === 'jacMariaConceb').length).toBe(1);
+  expect(ks).toContain('jacJesusManso');
   expect(ks).toContain('saopatricio');
   expect(ks).not.toContain('ladainha');
   expect(ks).not.toContain('saomiguel');
