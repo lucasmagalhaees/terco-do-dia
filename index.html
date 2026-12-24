@@ -1775,126 +1775,189 @@ var LEARN={
     {la:'Et Iesum, benedictum fructum ventris tui, nobis post hoc exsilium ostende.', ph:'Ét Yézum, benedíktum frúktum vén-tris túi, nóbis post ok eksílium ostén-de', pt:'E depois deste desterro mostrai-nos Jesus, bendito fruto do vosso ventre.'},
     {la:'O clemens, O pia, O dulcis Virgo Maria.', ph:'O klémens, O pía, O dúltchis Vírgo Ma-rí-a', pt:'Ó clemente, ó piedosa, ó doce sempre Virgem Maria.'}
   ]},
-  jacMariaConceb:{ title:'Ó Maria concebida sem pecado, rogai por nós que recorremos a Vós.', group:'jac', phrases:[
+  sinal:{ title:'Sinal da Cruz', group:'finais', phrases:[
+    {la:'In nomine Patris, et Filii, et Spiritus Sancti.', ph:'In nomine Patris, ét Filii, ét Spiritus Sankti.', pt:'Em nome do Pai, e do Filho, e do Espírito Santo.'},
+    {la:'Amen.', ph:'Amen.', pt:'Amém.'}
+  ]},
+  oferecimento:{ title:'Oferecimento', group:'finais', phrases:[
+    {la:'Divine Iesu, offerimus tibi hoc rosarium quod recitabimus, mysteria Redemptionis nostræ meditantes.', ph:'Divine Yesu, offerimus tibi ok rosarium kuod retchitabimus, misteria Redemptsionis nostre meditantes.', pt:'Divino Jesus, nós Vos oferecemos este terço que vamos rezar, meditando nos mistérios da nossa Redenção.'},
+    {la:'Concede nobis, per intercessionem Virginis Mariæ, ad quam confugimus, Matris Dei et Matris nostræ, virtutes nobis necessarias ad illud bene recitandum, et gratiam lucrandi indulgentias huius sanctæ devotionis.', ph:'Kontchede nobis, per intertchessionem virdjinis Marie, ad kuam konfudjimus, Matris Dei ét Matris nostre, virtutes nobis netchessarias ad illud bene retchitandum, ét gratsiam lukrandi induldjentsias uius sankte devotsionis.', pt:'Concedei-nos, por intercessão da Virgem Maria, a quem nos dirigimos, Mãe de Deus e nossa Mãe, as virtudes que nos são necessárias para bem rezá-lo e a graça de ganharmos as indulgências desta santa devoção.'},
+    {la:'Offerimus præsertim, in satisfactionem pro peccatis contra Sacratissimum Cor Iesu et Immaculatum Cor Mariæ commissis: pro pace mundi, pro conversione peccatorum, pro animabus Purgatorii, pro fide quæ Ecclesiam tuam animat, pro intentionibus Summi Pontificis, pro augmento et sanctificatione Cleri, pro sanctificatione familiarum, pro ægrotis, pro agonizantibus, pro Brasilia, pro omnibus qui in regiminibus dictatoriis patriarum suarum opprimuntur, et pro omnibus intentionibus nostris particularibus.', ph:'Offerimus presertim, in satisfaktsionem pro pekkatis kontra Sakratissimum Kor Yesu ét Immakulatum Kor Marie kommissis: pro patche mundi, pro konversione pekkatorum, pro animabus Purgatorii, pro fide kue Ekklesiam tuam animat, pro intentsionibus Summi Pontifitchis, pro augmento ét sanktifikatsione Kleri, pro sanktifikatsione familiarum, pro egrotis, pro agonizantibus, pro Brasilia, pro omnibus kui in redjiminibus diktatoriis patriarum suarum opprimuntur, ét pro omnibus intentsionibus nostris partikularibus.', pt:'Oferecemos particularmente, em desagravo dos pecados cometidos contra o Santíssimo Coração de Jesus e Imaculado Coração de Maria, pela paz do mundo, pela conversão dos pecadores, pelas almas do Purgatório, pela Fé que anima a vossa Igreja, pelas intenções do Santo Padre, pelo aumento e santificação do Clero, pela santificação das famílias, pelos doentes, pelos agonizantes, pelo Brasil, por todos aqueles que são oprimidos nos regimes ditatoriais de seus países, e por todas as nossas intenções particulares.'}
+  ]},
+  gracas:{ title:'Infinitas graças', group:'finais', phrases:[
+    {la:'Infinitas gratias tibi agimus, o suprema Regina, pro beneficiis quæ cotidie de manibus tuis accipimus.', ph:'Infinitas gratsias tibi adjimus, o suprema Redjina, pro benefitchiis kue kotidie de manibus tuis aktchipimus.', pt:'Infinitas graças vos damos, ó soberana Rainha, pelos benefícios que todos os dias recebemos de vossas mãos.'},
+    {la:'Dignare nos, nunc et semper, sub protectione tua suscipere; et, ut tibi magis obsequamur, te salutamus una cum Salve Regina.', ph:'Dinhare nos, nunk ét semper, sub protektsione tua sustchipere; ét, ut tibi madjis obsekuamur, te salutamus una kum Salve Redjina.', pt:'Dignai-vos, agora e sempre, tomar-nos debaixo da vossa proteção; e, para mais vos obsequiarmos, vos saudamos com uma Salve Rainha.'}
+  ]},
+  defuntos:{ title:'Pelas almas do purgatório', group:'finais', phrases:[
+    {la:'Requiem æternam dona eis, Domine, et lux perpetua luceat eis.', ph:'Rekuiem eternam dona eis, Domine, ét luks perpetua lutcheat eis.', pt:'Dai-lhes, Senhor, o descanso eterno, e brilhe para elas a luz perpétua.'},
+    {la:'Requiescant in pace.', ph:'Rekuieskant in patche.', pt:'Descansem em paz.'},
+    {la:'Amen.', ph:'Amen.', pt:'Amém.'}
+  ]},
+  anjo:{ title:'Oração do Anjo (Fátima)', group:'finais', phrases:[
+    {la:'Deus meus, credo, adoro, spero et amo Te.', ph:'Deus meus, kredo, adoro, spero ét amo Te.', pt:'Meu Deus, eu creio, adoro, espero e amo-Vos.'},
+    {la:'Peto veniam pro iis qui non credunt, non adorant, non sperant, non amant Te.', ph:'Peto veniam pro iis kui non kredunt, non adorant, non sperant, non amant Te.', pt:'Peço-Vos perdão para os que não creem, não adoram, não esperam e não Vos amam.'}
+  ]},
+  trindade:{ title:'Oração à Santíssima Trindade', group:'finais', phrases:[
+    {la:'Sanctissima Trinitas, Pater, Fili et Spiritus Sancte, profunde Te adoro, ac offero Tibi pretiosissimum Corpus, Sanguinem, Animam et Divinitatem Iesu Christi, in omnibus tabernaculis terrae praesentis, in reparationem iniuriarum, sacrilegiorum et indifferentiae quibus ipse offenditur.', ph:'Sanktissima Trinitas, Pater, Fili ét Spiritus Sankte, profunde Te adoro, ak offero Tibi pretsiosissimum Korpus, Sanguinem, Animam ét Divinitatem Yesu Kristi, in omnibus tabernakulis terrae praesentis, in reparatsionem iniuriarum, sakriledjiorum ét indifferentsiae kuibus ipse offenditur.', pt:'Santíssima Trindade, Pai, Filho e Espírito Santo, adoro-Vos profundamente e ofereço-Vos o preciosíssimo Corpo, Sangue, Alma e Divindade de Jesus Cristo, presente em todos os sacrários da terra, em reparação dos ultrajes, sacrilégios e indiferenças com que Ele mesmo é ofendido.'},
+    {la:'Et per merita infinita Sacratissimi Cordis eius et Immaculati Cordis Mariae, conversionem miserorum peccatorum a Te peto.', ph:'Ét per merita infinita Sakratissimi Kordis eius ét Immakulati Kordis Mariae, konversionem miserorum pekkatorum a Te peto.', pt:'E pelos méritos infinitos do Seu Santíssimo Coração e do Coração Imaculado de Maria, peço-Vos a conversão dos pobres pecadores.'}
+  ]},
+  comPai:{ title:'Pai Nosso', group:'finais', phrases:[
+    {la:'Praeceptis salutaribus moniti, et divina institutione formati, audemus dicere:', ph:'Praetcheptis salutaribus moniti, ét divina institutsione formati, audemus ditchere:', pt:'Obedientes à palavra do Salvador e formados por seu divino ensinamento, ousamos dizer:'},
+    {la:'Pater noster, qui es in caelis: sanctificetur nomen tuum; adveniat regnum tuum; fiat voluntas tua, sicut in caelo, et in terra.', ph:'Pater noster, kui es in kaelis: sanktifitchetur nomen tuum; adveniat renhum tuum; fiat voluntas tua, sikut in kaelo, ét in terra.', pt:'Pai nosso que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu.'},
+    {la:'Panem nostrum cotidianum da nobis hodie; et dimitte nobis debita nostra, sicut et nos dimittimus debitoribus nostris; et ne nos inducas in tentationem; sed libera nos a malo.', ph:'Panem nostrum kotidianum da nobis odie; ét dimitte nobis debita nostra, sikut ét nos dimittimus debitoribus nostris; ét ne nos indukas in tentatsionem; sed libera nos a malo.', pt:'O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal.'},
+    {la:'Libera nos, quaesumus, Domine, ab omnibus malis, da propitius pacem in diebus nostris, ut, ope misericordiae tuae adiuti, et a peccato simus semper liberi et ab omni perturbatione securi: exspectantes beatam spem et adventum Salvatoris nostri Iesu Christi.', ph:'Libera nos, kuaesumus, Domine, ab omnibus malis, da propitsius patchem in diebus nostris, ut, ope miserikordiae tuae adiuti, ét a pekkato simus semper liberi ét ab omni perturbatsione sekuri: eksspektantes beatam spem ét adventum Salvatoris nostri Yesu Kristi.', pt:'Livrai-nos de todos os males, ó Pai, e dai-nos hoje a vossa paz. Ajudados pela vossa misericórdia, sejamos sempre livres do pecado e protegidos de todos os perigos, enquanto, vivendo a esperança, aguardamos a vinda do Cristo Salvador.'},
+    {la:'Quia tuum est regnum, et potestas, et gloria in saecula.', ph:'Kuia tuum est renhum, ét potestas, ét gloria in saekula.', pt:'Vosso é o reino, o poder e a glória para sempre.'}
+  ]},
+  comPaz:{ title:'Rito da Paz', group:'finais', phrases:[
+    {la:'Domine Iesu Christe, qui dixisti Apostolis tuis: Pacem relinquo vobis, pacem meam do vobis: ne respicias peccata nostra, sed fidem Ecclesiae tuae; eamque secundum voluntatem tuam pacificare et coadunare digneris.', ph:'Domine Yesu Kriste, kui diksisti Apostolis tuis: Patchem relinkuo vobis, patchem meam do vobis: ne respitchias pekkata nostra, sed fidem Ekklesiae tuae; eamkue sekundum voluntatem tuam patchifikare ét koadunare dinheris.', pt:'Senhor Jesus Cristo, dissestes aos vossos Apóstolos: "Eu vos deixo a paz, eu vos dou a minha paz." Não olheis os nossos pecados, mas a fé que anima a vossa Igreja; dai-lhe, segundo o vosso desejo, a paz e a unidade.'},
+    {la:'Qui vivis et regnas in saecula saeculorum.', ph:'Kui vivis ét renhas in saekula saekulorum.', pt:'Vós que sois Deus, com o Pai e o Espírito Santo, pelos séculos dos séculos.'},
+    {la:'Amen.', ph:'Amen.', pt:'Amém.'},
+    {la:'Pax Domini sit semper vobiscum.', ph:'Paks Domini sit semper vobiskum.', pt:'A paz do Senhor esteja sempre convosco.'},
+    {la:'Et cum spiritu tuo.', ph:'Ét kum spiritu tuo.', pt:'O amor de Cristo nos uniu.'}
+  ]},
+  comCordeiro:{ title:'Cordeiro de Deus', group:'finais', phrases:[
+    {la:'Agnus Dei, qui tollis peccata mundi: miserere nobis.', ph:'Anhus Dei, kui tollis pekkata mundi: miserere nobis.', pt:'Cordeiro de Deus, que tirais o pecado do mundo, tende piedade de nós.'},
+    {la:'Agnus Dei, qui tollis peccata mundi: miserere nobis.', ph:'Anhus Dei, kui tollis pekkata mundi: miserere nobis.', pt:'Cordeiro de Deus, que tirais o pecado do mundo, tende piedade de nós.'},
+    {la:'Agnus Dei, qui tollis peccata mundi: dona nobis pacem.', ph:'Anhus Dei, kui tollis pekkata mundi: dona nobis patchem.', pt:'Cordeiro de Deus, que tirais o pecado do mundo, dai-nos a paz.'}
+  ]},
+  comDigno:{ title:'Senhor, eu não sou digno', group:'finais', phrases:[
+    {la:'Beati qui ad cenam Agni vocati sunt.', ph:'Beati kui ad tchenam Anhi vokati sunt.', pt:'Felizes os convidados para a Ceia do Senhor.'},
+    {la:'Ecce Agnus Dei, ecce qui tollit peccata mundi.', ph:'Ektche Anhus Dei, ektche kui tollit pekkata mundi.', pt:'Eis o Cordeiro de Deus, que tira o pecado do mundo.'},
+    {la:'Domine, non sum dignus ut intres sub tectum meum, sed tantum dic verbo, et sanabitur anima mea.', ph:'Domine, non sum dinhus ut intres sub tektum meum, sed tantum dik verbo, ét sanabitur anima mea.', pt:'Senhor, eu não sou digno de que entreis em minha morada, mas dizei uma palavra e serei salvo.'}
+  ]},
+  purgLonga:{ title:'Pelas almas do purgatório', group:'finais', phrases:[
+    {la:'O Pater misericordiae, Deus infinitae bonitatis, humiliter te rogamus ut miserearis animabus sanctis quae in purgatorio patiuntur, praesertim parentum et benefactorum nostrorum.', ph:'O Pater miserikordiae, Deus infinitae bonitatis, umiliter te rogamus ut miserearis animabus sanktis kuae in purgatorio patsiuntur, praesertim parentum ét benefaktorum nostrorum.', pt:'Ó Pai de misericórdia, Deus de infinita bondade, humildemente vos rogamos tenhais piedade das almas santas que estão penando no purgatório, especialmente das dos nossos parentes e benfeitores.'},
+    {la:'Propitium super eas oculum iace et voca eas ad possessionem patriae caelestis.', ph:'Propitsium super eas okulum yatche ét voka eas ad possessionem patriae kaelestis.', pt:'Lançai um olhar propício sobre elas e chamai-as para a posse da pátria celestial.'},
+    {la:'Memento quod opera manuum tuarum sunt et pretium pretiosissimi sanguinis divini Filii tui Iesu.', ph:'Memento kuod opera manuum tuarum sunt ét pretsium pretsiosissimi sanguinis divini Filii tui Yesu.', pt:'Lembrai-vos que elas são obras de vossas mãos e o preço do sangue preciosíssimo de vosso divino Filho Jesus.'},
+    {la:'Dignare igitur erga eas infinita misericordia tua uti.', ph:'Dinhare idjitur erga eas infinita miserikordia tua uti.', pt:'Dignai-vos, pois, usar para com elas a vossa infinita misericórdia.'},
+    {la:'Exaudi, Domine, petitionem quam tibi cum omni fiducia facimus, per merita passionis et mortis Iesu, et fac ut consolentur, sine mora fruiturae illa gloria immortali quam praeparasti electis tuis.', ph:'Eksaudi, Domine, petitsionem kuam tibi kum omni fidutchia fatchimus, per merita passionis ét mortis Yesu, ét fak ut konsolentur, sine mora fruiturae illa gloria immortali kuam praeparasti elektis tuis.', pt:'Ouvi, Senhor, o pedido que vos fazemos com toda confiança, em vista dos merecimentos da paixão e morte de Jesus, e fazei que elas fiquem consoladas, indo gozar sem demora aquela glória imortal que tendes preparado para os vossos eleitos.'},
+    {la:'Misericors Domine, miserere benedictis animabus purgatorii.', ph:'Miserikors Domine, miserere benediktis animabus purgatorii.', pt:'Misericordioso Senhor, tende piedade das benditas almas do purgatório.'},
+    {la:'Requiem aeternam dona eis, Domine, et lux perpetua luceat eis.', ph:'Rekuiem aeternam dona eis, Domine, ét luks perpetua lutcheat eis.', pt:'Dai-lhes, Senhor, o eterno descanso.'},
+    {la:'Requiescant in pace.', ph:'Rekuieskant in patche.', pt:'E entre os resplendores da luz perpétua fazei que descansem em paz.'}
+  ]},
+  saopatricio:{ title:'Oração de São Patrício (A Couraça)', group:'finais', whole:true, phrases:[
+    {la:'Ad Temoriam hodie potentiam praepollentem invoco Trinitatis, credo in Trinitatem sub unitate numinis elementorum.  Apud Temoriam hodie virtutem nativitatis Christi cum ea ejus baptismi, virtutem crucifixionis cum ea ejus sepulturae, virtutem resurrectionis cum ea ascensionis, virtutem adventus ad judicium aeternum.  Apud Temoriam hodie virtutem amoris Seraphim in obsequio angelorum, in spe resurrectionis ad adipiscendum praemium, in orationibus nobilium Patrum, in praedictionibus prophetarum, in praedicationibus apostolorum, in fide confessorum, in castitate sanctarum virginum, in actis justorum virorum.  Apud Temoriam hodie potentiam coeli, lucem solis, candorem nivis, vim ignis, rapiditatem fulguris, velocitatem venti, profunditatem maris, stabilitatem terrae, duritiam petrarum.  Ad Temoriam hodie potentia Dei me dirigat, potestas Dei me conservet, sapientia Dei me edoceat, oculus Dei mihi provideat, auris Dei me exaudiat, verbum Dei me disertum faciat, manus Dei me protegat, via Dei mihi patefiat, scutum Dei me protegat, exercitus Dei me defendat, contra insidias daemonum, contra illecebras vitiorum, contra inclinationes animi, contra omnem hominem qui meditetur injuriam mihi, procul et prope, cum paucis et cum multis.  Posui circa me hodie omnes potentias has contra omnem potentiam hostilem saevam, contra incantamenta pseudo-vatum, contra nigras leges gentilitatis, contra pseudo-leges haereseos, contra dolum idololatriae, contra incantamenta mulierum et fabrorum ferrariorum et druidum, contra omnem scientiam quae occaecat animum hominis.  Christus me protegat hodie contra venenum, contra combustionem, contra demersionem, contra vulnera, donec meritus essem multum praemii.  Christus mecum, Christus ante me, Christus me pone, Christus in me, Christus infra me, Christus supra me, Christus ad dextram meam, Christus ad laevam meam, Christus hinc, Christus illinc, Christus a tergo, Christus in corde omnis hominis quem alloquar, Christus in ore cujusvis qui me loquatur, Christus in omni oculo qui me videat, Christus in omni aure qui me audiat.  Ad Temoriam hodie potentiam praepollentem invoco Trinitatis, credo in Trinitatem sub unitate numinis elementorum. Domini est salus, Domini est salus, Christi est salus; salus tua, Domine, sit semper nobiscum. Amen.', ph:'Ad Temoriam odie potentsiam praepollentem invoko Trinitatis, kredo in Trinitatem sub unitate numinis elementorum.  Apud Temoriam odie virtutem nativitatis Kristi kum ea eyus baptismi, virtutem krutchifiksionis kum ea eyus sepulturae, virtutem resurrektsionis kum ea astchensionis, virtutem adventus ad yuditchium aeternum.  Apud Temoriam odie virtutem amoris Serafim in obsekuio andjelorum, in spe resurrektsionis ad adipistchendum praemium, in oratsionibus nobilium Patrum, in praediktsionibus profetarum, in praedikatsionibus apostolorum, in fide konfessorum, in kastitate sanktarum virdjinum, in aktis yustorum virorum.  Apud Temoriam odie potentsiam koeli, lutchem solis, kandorem nivis, vim inhis, rapiditatem fulguris, velotchitatem venti, profunditatem maris, stabilitatem terrae, duritsiam petrarum.  Ad Temoriam odie potentsia Dei me dirigat, potestas Dei me konservet, sapientsia Dei me edotcheat, okulus Dei mii provideat, auris Dei me eksaudiat, verbum Dei me disertum fatchiat, manus Dei me protegat, via Dei mii patefiat, skutum Dei me protegat, eksertchitus Dei me defendat, kontra insidias daemonum, kontra illetchebras vitsiorum, kontra inklinatsiones animi, kontra omnem ominem kui meditetur inyuriam mii, prokul ét prope, kum pautchis ét kum multis.  Posui tchirka me odie omnes potentsias as kontra omnem potentsiam ostilem saevam, kontra inkantamenta pseudo-vatum, kontra nigras ledjes djentilitatis, kontra pseudo-ledjes aereseos, kontra dolum idololatriae, kontra inkantamenta mulierum ét fabrorum ferrariorum ét druidum, kontra omnem stchientsiam kuae okkaekat animum ominis.  Kristus me protegat odie kontra venenum, kontra kombustionem, kontra demersionem, kontra vulnera, donek meritus essem multum praemii.  Kristus mekum, Kristus ante me, Kristus me pone, Kristus in me, Kristus infra me, Kristus supra me, Kristus ad dekstram meam, Kristus ad laevam meam, Kristus ink, Kristus illink, Kristus a tergo, Kristus in korde omnis ominis kuem allokuar, Kristus in ore kuyusvis kui me lokuatur, Kristus in omni okulo kui me videat, Kristus in omni aure kui me audiat.  Ad Temoriam odie potentsiam praepollentem invoko Trinitatis, kredo in Trinitatem sub unitate numinis elementorum. Domini est salus, Domini est salus, Kristi est salus; salus tua, Domine, sit semper nobiskum. Amen.', pt:'Hoje me levanto com poderosa força e invoco à Santíssima Trindade com trinitária fé professando a unidade do Criador e da criatura.  Hoje me levanto com a força do nascimento de Cristo, com a graça do seu batismo, com a força de sua crucificação e morte, com a força de sua ressurreição e ascensão, com a força de seu retorno no dia do juízo.  Hoje me levanto com a força do amor do Querubim, obediente aos anjos, a serviço dos arcanjos, na esperança da ressurreição para encontrar consolo com as orações dos patriarcas, as predições dos profetas, os ensinamentos dos apóstolos, a fé dos confessores, a inocência das santas virgens, os feitos dos homens de bem.  Hoje me levanto com a força dos céus: a luz do sol, o brilho da lua, o esplendor do fogo, a velocidade do trovão, a rapidez do vento, a profundidade dos mares, a permanência da terra, a firmeza da rocha.  Hoje me levanto com a força de Deus que me guia: sua grandeza que me apoia, sua sabedoria que me guia, seu olho que me cuida, seu ouvido que me escuta, sua palavra que me fala, sua mão que me defende, seu caminho para segui-lo, seu escudo para proteger-me, sua Eucaristia para livrar-me das armadilhas do demônio, da tentação dos vícios, daqueles que me desejam o mal, longe ou perto, só ou acompanhado.  Invoco hoje estes poderes para que se levantem entre mim e estes males, contra todos e cruéis infames poderes que desejam o mal, para meu corpo, contra as invocações dos falsos profetas, contra as nefastas leis da pagania, contra as falsas leis da heresia, contra as artes da idolatria, contra os feitiços das bruxas, quiromantes e feiticeiros, contra todo conhecimento que corrompe o corpo e a alma.  Cristo que me protege hoje contra o veneno, contra o fogo, contra morrer afogado, contra ser ferido, para que assim venha a mim abundante consolo.  Cristo comigo, Cristo à minha frente, Cristo atrás de mim, Cristo em mim, Cristo abaixo de mim, Cristo sobre mim, Cristo à minha direita, Cristo à minha esquerda, Cristo quando me deito, Cristo quando me sento, Cristo quando me levanto, Cristo no coração de todo homem que pensa em mim, Cristo na boca de quem fale de mim, Cristo em todo olho que me vê, Cristo em todo ouvido que me ouve.  Hoje me levanto com poderosa força e invoco à Santíssima Trindade com trinitária fé professando a unidade do Criador e da criatura. Amém.'}
+  ]},
+  jacMariaConceb:{ title:'Ó Maria concebida sem pecado, rogai por nós que recorremos a Vós.', group:'jac', whole:true, phrases:[
     {la:'O Maria sine labe concepta, ora pro nobis qui confugimus ad te.', ph:'O Maria sine labe kontchepta, ora pro nobis kui konfudjimus ad te.', pt:'Ó Maria concebida sem pecado, rogai por nós que recorremos a Vós.'}
   ]},
-  jacJoseCast:{ title:'São José Castíssimo, rogai por nós.', group:'jac', phrases:[
+  jacJoseCast:{ title:'São José Castíssimo, rogai por nós.', group:'jac', whole:true, phrases:[
     {la:'Sancte Ioseph castissime, ora pro nobis.', ph:'Sankte Yosef kastissime, ora pro nobis.', pt:'São José Castíssimo, rogai por nós.'}
   ]},
-  jacMiguelArc:{ title:'São Miguel Arcanjo, protegei-nos no combate.', group:'jac', phrases:[
+  jacMiguelArc:{ title:'São Miguel Arcanjo, protegei-nos no combate.', group:'jac', whole:true, phrases:[
     {la:'Sancte Michael Archangele, defende nos in proelio.', ph:'Sankte Mikael Arkandjele, defende nos in proelio.', pt:'São Miguel Arcanjo, protegei-nos no combate.'}
   ]},
-  jacJesusManso:{ title:'Ó Jesus, manso e humilde de coração, fazei o nosso coração semelhante ao vosso.', group:'jac', phrases:[
+  jacJesusManso:{ title:'Ó Jesus, manso e humilde de coração, fazei o nosso coração semelhante ao vosso.', group:'jac', whole:true, phrases:[
     {la:'Cor Iesu, mitis et humilis corde, fac cor nostrum secundum cor tuum.', ph:'Kor Yesu, mitis ét umilis korde, fak kor nostrum sekundum kor tuum.', pt:'Ó Jesus, manso e humilde de coração, fazei o nosso coração semelhante ao vosso.'}
   ]},
-  jacConfio:{ title:'Jesus, em Vós confio.', group:'jac', phrases:[
+  jacConfio:{ title:'Jesus, em Vós confio.', group:'jac', whole:true, phrases:[
     {la:'Iesu, in Te confido.', ph:'Yesu, in Te konfido.', pt:'Jesus, em Vós confio.'}
   ]},
-  jacMiseric:{ title:'Meu Jesus, misericórdia!', group:'jac', phrases:[
+  jacMiseric:{ title:'Meu Jesus, misericórdia!', group:'jac', whole:true, phrases:[
     {la:'Iesu mi, misericordia!', ph:'Yesu mi, miserikordia!', pt:'Meu Jesus, misericórdia!'}
   ]},
-  jacSCJ:{ title:'Sagrado Coração de Jesus, tende piedade de nós.', group:'jac', phrases:[
+  jacSCJ:{ title:'Sagrado Coração de Jesus, tende piedade de nós.', group:'jac', whole:true, phrases:[
     {la:'Sacratissimum Cor Iesu, miserere nobis.', ph:'Sakratissimum Kor Yesu, miserere nobis.', pt:'Sagrado Coração de Jesus, tende piedade de nós.'}
   ]},
-  jacICM:{ title:'Imaculado Coração de Maria, rogai por nós.', group:'jac', phrases:[
+  jacICM:{ title:'Imaculado Coração de Maria, rogai por nós.', group:'jac', whole:true, phrases:[
     {la:'Cor Immaculatum Mariae, ora pro nobis.', ph:'Kor Immakulatum Mariae, ora pro nobis.', pt:'Imaculado Coração de Maria, rogai por nós.'}
   ]},
-  jacJMJ:{ title:'Jesus, Maria e José, eu Vos amo, salvai almas.', group:'jac', phrases:[
+  jacJMJ:{ title:'Jesus, Maria e José, eu Vos amo, salvai almas.', group:'jac', whole:true, phrases:[
     {la:'Iesu, Maria, Ioseph, vos amo, salvate animas.', ph:'Yesu, Maria, Yosef, vos amo, salvate animas.', pt:'Jesus, Maria e José, eu Vos amo, salvai almas.'}
   ]},
-  jacAgonia:{ title:'Jesus, José e Maria, assisti-me na última agonia.', group:'jac', phrases:[
+  jacAgonia:{ title:'Jesus, José e Maria, assisti-me na última agonia.', group:'jac', whole:true, phrases:[
     {la:'Iesu, Maria, Ioseph, in agone extremo succurrite mihi.', ph:'Yesu, Maria, Yosef, in agone ekstremo sukkurrite mii.', pt:'Jesus, José e Maria, assisti-me na última agonia.'}
   ]},
-  jacLouvado:{ title:'Louvado seja Nosso Senhor Jesus Cristo! Para sempre seja louvado!', group:'jac', phrases:[
+  jacLouvado:{ title:'Louvado seja Nosso Senhor Jesus Cristo! Para sempre seja louvado!', group:'jac', whole:true, phrases:[
     {la:'Laudetur Iesus Christus! In aeternum. Amen.', ph:'Laudetur Yesus Kristus! In aeternum. Amen.', pt:'Louvado seja Nosso Senhor Jesus Cristo! Para sempre seja louvado!'}
   ]},
-  jacFe:{ title:'Senhor, aumentai a nossa fé.', group:'jac', phrases:[
+  jacFe:{ title:'Senhor, aumentai a nossa fé.', group:'jac', whole:true, phrases:[
     {la:'Domine, adauge nobis fidem.', ph:'Domine, adaudje nobis fidem.', pt:'Senhor, aumentai a nossa fé.'}
   ]},
-  jacDavi:{ title:'Jesus, Filho de Davi, tende compaixão de mim.', group:'jac', phrases:[
+  jacDavi:{ title:'Jesus, Filho de Davi, tende compaixão de mim.', group:'jac', whole:true, phrases:[
     {la:'Iesu, Fili David, miserere mei.', ph:'Yesu, Fili David, miserere mei.', pt:'Jesus, Filho de Davi, tende compaixão de mim.'}
   ]},
-  jacSangue:{ title:'Ó Sangue e Água, que jorrastes do Coração de Jesus, eu confio em Vós.', group:'jac', phrases:[
+  jacSangue:{ title:'Ó Sangue e Água, que jorrastes do Coração de Jesus, eu confio em Vós.', group:'jac', whole:true, phrases:[
     {la:'O Sanguis et Aqua, qui ex Corde Iesu scaturisti, in Te confido.', ph:'O Sanguis ét Akua, kui eks Korde Yesu skaturisti, in Te konfido.', pt:'Ó Sangue e Água, que jorrastes do Coração de Jesus, eu confio em Vós.'}
   ]},
-  jacRosario:{ title:'Rainha do Santíssimo Rosário, rogai por nós.', group:'jac', phrases:[
+  jacRosario:{ title:'Rainha do Santíssimo Rosário, rogai por nós.', group:'jac', whole:true, phrases:[
     {la:'Regina Sacratissimi Rosarii, ora pro nobis.', ph:'Redjina Sakratissimi Rosarii, ora pro nobis.', pt:'Rainha do Santíssimo Rosário, rogai por nós.'}
   ]},
-  jacFatima:{ title:'Nossa Senhora de Fátima, rogai por nós.', group:'jac', phrases:[
+  jacFatima:{ title:'Nossa Senhora de Fátima, rogai por nós.', group:'jac', whole:true, phrases:[
     {la:'Nostra Domina de Fatima, ora pro nobis.', ph:'Nostra Domina de Fatima, ora pro nobis.', pt:'Nossa Senhora de Fátima, rogai por nós.'}
   ]},
-  jacDoceCor:{ title:'Doce Coração de Maria, sede a minha salvação.', group:'jac', phrases:[
+  jacDoceCor:{ title:'Doce Coração de Maria, sede a minha salvação.', group:'jac', whole:true, phrases:[
     {la:'Dulce Cor Mariae, esto salus mea.', ph:'Dultche Kor Mariae, esto salus mea.', pt:'Doce Coração de Maria, sede a minha salvação.'}
   ]},
-  jacEucar:{ title:'Coração Eucarístico de Jesus, tende piedade de nós.', group:'jac', phrases:[
+  jacEucar:{ title:'Coração Eucarístico de Jesus, tende piedade de nós.', group:'jac', whole:true, phrases:[
     {la:'Cor Eucharisticum Iesu, miserere nobis.', ph:'Kor Eukaristikum Yesu, miserere nobis.', pt:'Coração Eucarístico de Jesus, tende piedade de nós.'}
   ]},
-  jacAnjo:{ title:'Santo Anjo da Guarda, rogai por nós.', group:'jac', phrases:[
+  jacAnjo:{ title:'Santo Anjo da Guarda, rogai por nós.', group:'jac', whole:true, phrases:[
     {la:'Sancte Angele Custos, ora pro nobis.', ph:'Sankte Andjele Kustos, ora pro nobis.', pt:'Santo Anjo da Guarda, rogai por nós.'}
   ]},
-  jacMaeConf:{ title:'Minha Mãe, minha confiança.', group:'jac', phrases:[
+  jacMaeConf:{ title:'Minha Mãe, minha confiança.', group:'jac', whole:true, phrases:[
     {la:'Mater mea, fiducia mea.', ph:'Mater mea, fidutchia mea.', pt:'Minha Mãe, minha confiança.'}
   ]},
-  jacVindeJ:{ title:'Vinde, Senhor Jesus!', group:'jac', phrases:[
+  jacVindeJ:{ title:'Vinde, Senhor Jesus!', group:'jac', whole:true, phrases:[
     {la:'Veni, Domine Iesu!', ph:'veni, Domine Yesu!', pt:'Vinde, Senhor Jesus!'}
   ]},
-  jacReino:{ title:'Cristo Rei, venha a nós o Vosso Reino.', group:'jac', phrases:[
+  jacReino:{ title:'Cristo Rei, venha a nós o Vosso Reino.', group:'jac', whole:true, phrases:[
     {la:'Christe Rex, adveniat regnum tuum.', ph:'Kriste Reks, adveniat renhum tuum.', pt:'Cristo Rei, venha a nós o Vosso Reino.'}
   ]},
-  jacEspirito:{ title:'Vinde, Espírito Santo!', group:'jac', phrases:[
+  jacEspirito:{ title:'Vinde, Espírito Santo!', group:'jac', whole:true, phrases:[
     {la:'Veni, Sancte Spiritus!', ph:'veni, Sankte Spiritus!', pt:'Vinde, Espírito Santo!'}
   ]},
-  jacVirgem:{ title:'Santíssima Virgem Maria, rogai por nós.', group:'jac', phrases:[
+  jacVirgem:{ title:'Santíssima Virgem Maria, rogai por nós.', group:'jac', whole:true, phrases:[
     {la:'Sanctissima Virgo Maria, ora pro nobis.', ph:'Sanktissima virgo Maria, ora pro nobis.', pt:'Santíssima Virgem Maria, rogai por nós.'}
   ]},
-  jacReiMiseric:{ title:'Ó Jesus, Rei de Misericórdia, em Vós confiamos.', group:'jac', phrases:[
+  jacReiMiseric:{ title:'Ó Jesus, Rei de Misericórdia, em Vós confiamos.', group:'jac', whole:true, phrases:[
     {la:'O Iesu, Rex misericordiae, in Te confidimus.', ph:'O Yesu, Reks miserikordiae, in Te konfidimus.', pt:'Ó Jesus, Rei de Misericórdia, em Vós confiamos.'}
   ]},
-  jacMisericMundo:{ title:'Jesus Misericordioso, tende piedade de nós e do mundo inteiro.', group:'jac', phrases:[
+  jacMisericMundo:{ title:'Jesus Misericordioso, tende piedade de nós e do mundo inteiro.', group:'jac', whole:true, phrases:[
     {la:'Iesu misericors, miserere nobis et totius mundi.', ph:'Yesu miserikors, miserere nobis ét totsius mundi.', pt:'Jesus Misericordioso, tende piedade de nós e do mundo inteiro.'}
   ]},
-  jacPedroPaulo:{ title:'São Pedro e São Paulo, colunas da Igreja, rogai por nós.', group:'jac', phrases:[
+  jacPedroPaulo:{ title:'São Pedro e São Paulo, colunas da Igreja, rogai por nós.', group:'jac', whole:true, phrases:[
     {la:'Sancti Petre et Paule, orate pro nobis.', ph:'Sankti Petre ét Paule, orate pro nobis.', pt:'São Pedro e São Paulo, colunas da Igreja, rogai por nós.'}
   ]},
-  jacJoao:{ title:'São João, apóstolo e evangelista, rogai por nós.', group:'jac', phrases:[
+  jacJoao:{ title:'São João, apóstolo e evangelista, rogai por nós.', group:'jac', whole:true, phrases:[
     {la:'Sancte Ioannes, ora pro nobis.', ph:'Sankte Yoannes, ora pro nobis.', pt:'São João, apóstolo e evangelista, rogai por nós.'}
   ]},
-  jacAndre:{ title:'Santo André, apóstolo, rogai por nós.', group:'jac', phrases:[
+  jacAndre:{ title:'Santo André, apóstolo, rogai por nós.', group:'jac', whole:true, phrases:[
     {la:'Sancte Andrea, ora pro nobis.', ph:'Sankte Andrea, ora pro nobis.', pt:'Santo André, apóstolo, rogai por nós.'}
   ]},
-  jacTiago:{ title:'São Tiago, apóstolo, rogai por nós.', group:'jac', phrases:[
+  jacTiago:{ title:'São Tiago, apóstolo, rogai por nós.', group:'jac', whole:true, phrases:[
     {la:'Sancte Iacobe, ora pro nobis.', ph:'Sankte Yakobe, ora pro nobis.', pt:'São Tiago, apóstolo, rogai por nós.'}
   ]},
-  jacTome:{ title:'São Tomé, apóstolo, rogai por nós.', group:'jac', phrases:[
+  jacTome:{ title:'São Tomé, apóstolo, rogai por nós.', group:'jac', whole:true, phrases:[
     {la:'Sancte Thoma, ora pro nobis.', ph:'Sankte Toma, ora pro nobis.', pt:'São Tomé, apóstolo, rogai por nós.'}
   ]},
-  jacJorge:{ title:'São Jorge, rogai por nós.', group:'jac', phrases:[
+  jacJorge:{ title:'São Jorge, rogai por nós.', group:'jac', whole:true, phrases:[
     {la:'Sancte Georgi, ora pro nobis.', ph:'Sankte Djeordji, ora pro nobis.', pt:'São Jorge, rogai por nós.'}
   ]},
-  jacBarbara:{ title:'Santa Bárbara, rogai por nós.', group:'jac', phrases:[
+  jacBarbara:{ title:'Santa Bárbara, rogai por nós.', group:'jac', whole:true, phrases:[
     {la:'Sancta Barbara, ora pro nobis.', ph:'Sankta Barbara, ora pro nobis.', pt:'Santa Bárbara, rogai por nós.'}
   ]},
-  jacCristovao:{ title:'São Cristóvão, rogai por nós.', group:'jac', phrases:[
+  jacCristovao:{ title:'São Cristóvão, rogai por nós.', group:'jac', whole:true, phrases:[
     {la:'Sancte Christophore, ora pro nobis.', ph:'Sankte Kristofore, ora pro nobis.', pt:'São Cristóvão, rogai por nós.'}
   ]},
-  jacBras:{ title:'São Brás, rogai por nós.', group:'jac', phrases:[
+  jacBras:{ title:'São Brás, rogai por nós.', group:'jac', whole:true, phrases:[
     {la:'Sancte Blasi, ora pro nobis.', ph:'Sankte Blasi, ora pro nobis.', pt:'São Brás, rogai por nós.'}
   ]},
-  jacCatarina:{ title:'Santa Catarina, rogai por nós.', group:'jac', phrases:[
+  jacCatarina:{ title:'Santa Catarina, rogai por nós.', group:'jac', whole:true, phrases:[
     {la:'Sancta Catharina, ora pro nobis.', ph:'Sankta Katarina, ora pro nobis.', pt:'Santa Catarina, rogai por nós.'}
   ]},
-  jacSagFamilia:{ title:'Sagrada Família de Nazaré, protegei a nossa família.', group:'jac', phrases:[
+  jacSagFamilia:{ title:'Sagrada Família de Nazaré, protegei a nossa família.', group:'jac', whole:true, phrases:[
     {la:'Sacra Familia Nazarena, protege familiam nostram.', ph:'Sakra Familia Nazarena, protedje familiam nostram.', pt:'Sagrada Família de Nazaré, protegei a nossa família.'}
   ]},
-  jacBoaMorte:{ title:'São José, padroeiro da boa morte, rogai por nós.', group:'jac', phrases:[
+  jacBoaMorte:{ title:'São José, padroeiro da boa morte, rogai por nós.', group:'jac', whole:true, phrases:[
     {la:'Sancte Ioseph, patrone bonae mortis, ora pro nobis.', ph:'Sankte Yosef, patrone bonae mortis, ora pro nobis.', pt:'São José, padroeiro da boa morte, rogai por nós.'}
   ]},
-  jacMaeAgonizantes:{ title:'Maria, Mãe dos agonizantes, rogai por nós.', group:'jac', phrases:[
+  jacMaeAgonizantes:{ title:'Maria, Mãe dos agonizantes, rogai por nós.', group:'jac', whole:true, phrases:[
     {la:'Maria, Mater agonizantium, ora pro nobis.', ph:'Maria, Mater agonizantsium, ora pro nobis.', pt:'Maria, Mãe dos agonizantes, rogai por nós.'}
   ]},
 };
 var LAUD=null, MR=null, RECURL={}, recActive=false;
-function learnClip(set,i){ return set.indexOf('jac')===0 ? 'audio/la/'+set+'.mp3' : 'audio/la/learn/'+set+'/'+i+'.mp3'; }
+function learnClip(set,i){ return (LEARN[set]&&LEARN[set].whole) ? 'audio/la/'+set+'.mp3' : 'audio/la/learn/'+set+'/'+i+'.mp3'; }
 function lrefEl(){ if(!LAUD){ LAUD=new Audio(); LAUD.preload='auto'; LAUD.setAttribute('playsinline',''); } return LAUD; }
 function lbtnWire(a,btn){ if(!btn) return;
   function clr(){ btn.classList.remove('busy','playing'); btn.style.removeProperty('--ap'); }
