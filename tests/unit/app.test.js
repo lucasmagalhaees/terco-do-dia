@@ -649,7 +649,7 @@ test('Rito da Comunhão: toggle adiciona 4 passos em pt; invocações ganham a 4
   const com = st.filter(s => /^com(Pai|Paz|Cordeiro|Digno)$/.test(s.k)).map(s => s.k).join(',');
   assert.strictEqual(com, 'comPai,comPaz,comCordeiro,comDigno');
   ['comPai','comPaz','comCordeiro','comDigno'].forEach(k => {
-    w.S.lang = 'la'; assert.strictEqual(w.clipUrl(k), 'audio/m/' + k + '.mp3', k + ' toca pt mesmo no latim');
+    w.S.lang = 'la'; assert.strictEqual(w.clipUrl(k), 'audio/la/' + k + '.mp3', k + ' toca latim no modo latim');
   });
   assert.ok(/manso e humilde de coração/.test(w.PRAYERS.invocacoes.pt), 'invocações pt têm Ó Jesus manso');
   assert.ok(/Cor Iesu/.test(w.PRAYERS.invocacoes.la), 'invocações la têm Cor Iesu');
@@ -680,10 +680,10 @@ test('Trindade (Anjo de Fátima) e purgatório longo: toggles opcionais no lugar
   assert.ok(iP >= 0 && ks[iP - 1] === 'trindade', 'purgatório longo logo após a Trindade (Requiem curta escondida)');
   // com a longa ligada, a Requiem curta não aparece (evita repetição)
   assert.ok(!ks.includes('defuntos'), 'Requiem curta escondida com a longa ligada');
-  // Trindade bilíngue; purgatório longo em pt
+  // Trindade e purgatório longo agora bilíngues (latim no modo latim)
   w.S.lang = 'la';
   assert.strictEqual(w.clipUrl('trindade'), 'audio/la/trindade.mp3');
-  assert.strictEqual(w.clipUrl('purgLonga'), 'audio/m/purgLonga.mp3');
+  assert.strictEqual(w.clipUrl('purgLonga'), 'audio/la/purgLonga.mp3');
 });
 
 test('Jaculatórias: entram uma por dezena na ordem da lista, após o Ó meu Jesus', () => {
