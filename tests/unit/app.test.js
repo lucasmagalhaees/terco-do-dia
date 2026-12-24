@@ -729,3 +729,17 @@ test('Kits de jaculatórias: aplicam 5 jaculatórias, uma por dezena, e todos os
   [0,1,2,3,4].forEach(d => assert.strictEqual(perDec[d], kit.ids[d], 'dezena ' + d));
   assert.ok(w.jacSameSel(w.S.jacs, kit.ids), 'kit detectado como ativo');
 });
+
+test('Comunhão espiritual (enxuta): só Cordeiro + não sou digno, exclusiva com o Rito completo', () => {
+  const w = freshWindow();
+  w.S.set = 'gozosos';
+  w.S.finals.comunhaoEnxuta = true;
+  let ks = w.build().map(s => s.k);
+  assert.ok(ks.includes('comCordeiro') && ks.includes('comDigno'), 'tem Cordeiro e não sou digno');
+  assert.ok(!ks.includes('comPai') && !ks.includes('comPaz'), 'sem Pai Nosso nem Rito da Paz');
+  // ligar o Rito completo não duplica os trechos
+  w.S.finals.comunhao = true;
+  ks = w.build().map(s => s.k);
+  assert.ok(ks.includes('comPai'), 'Rito completo entra');
+  assert.strictEqual(ks.filter(k => k === 'comCordeiro').length, 1, 'sem duplicar Cordeiro');
+});
