@@ -1098,7 +1098,7 @@ var KEY = 'terco-do-dia-v1';
 var now = new Date();
 var todayKey = now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
 var todaySet = BY_DAY[now.getDay()];
-var S = { lang:'pt', set:todaySet, view:'home', i:0, c:0, day:todayKey, started:false, auto:false, notif:false, voice:'m', say:false, vrate:1, theme:'auto', remTime:'20:10', timeLock:true, pace:1.2, log:[], setsDone:{}, rosDone:false, santos:{}, mode:'terco', learnSet:'ave', li:0, missas:[], calYM:null, nudgeHid:null, fontScale:1, intentions:{}, finals:{ladainha:false, miguel:false, patricio:false, comunhao:false, trindade:false, purgLonga:false}, jacs:[], family:false, devo:null, novena:null, setDays:{}, haptic:true, tint:'auto', achSeen:[], rite:'atual' };
+var S = { lang:'pt', set:todaySet, view:'home', i:0, c:0, day:todayKey, started:false, auto:false, notif:false, voice:'m', say:false, vrate:1, theme:'auto', remTime:'20:10', timeLock:true, pace:1.2, log:[], setsDone:{}, rosDone:false, santos:{}, mode:'terco', learnSet:'ave', li:0, missas:[], calYM:null, nudgeHid:null, fontScale:1, intentions:{}, finals:{ladainha:false, miguel:false, patricio:false, comunhao:false, comunhaoEnxuta:false, trindade:false, purgLonga:false}, jacs:[], family:false, devo:null, novena:null, setDays:{}, haptic:true, tint:'auto', achSeen:[], rite:'atual' };
 var PENDING_ACH=[];
 function confetti(){
   if(RM) return;
@@ -1136,7 +1136,7 @@ function load(){
     if(o.mode) S.mode = o.mode;
     if(o.fontScale) S.fontScale = o.fontScale;
     if(o.intentions) S.intentions = o.intentions;
-    if(o.finals){ S.finals.ladainha=!!o.finals.ladainha; S.finals.miguel=!!o.finals.miguel; S.finals.patricio=!!o.finals.patricio; S.finals.comunhao=!!o.finals.comunhao; S.finals.trindade=!!o.finals.trindade; S.finals.purgLonga=!!o.finals.purgLonga; }
+    if(o.finals){ S.finals.ladainha=!!o.finals.ladainha; S.finals.miguel=!!o.finals.miguel; S.finals.patricio=!!o.finals.patricio; S.finals.comunhao=!!o.finals.comunhao; S.finals.comunhaoEnxuta=!!o.finals.comunhaoEnxuta; S.finals.trindade=!!o.finals.trindade; S.finals.purgLonga=!!o.finals.purgLonga; }
     if(Array.isArray(o.jacs)) S.jacs = o.jacs.filter(function(id){ return PRAYERS[id]; }).slice(0,5);
     if(typeof o.family==='boolean') S.family = o.family;
     if(o.novena) S.novena = o.novena;
@@ -1187,6 +1187,7 @@ function build(){
   if(!(S.finals && S.finals.purgLonga)) st.push({k:'defuntos',phase:'Final'});
   if(S.finals && S.finals.purgLonga) st.push({k:'purgLonga',phase:'Final'});
   if(S.finals && S.finals.comunhao){ ['comPai','comPaz','comCordeiro','comDigno'].forEach(function(k){ st.push({k:k,phase:'Final'}); }); }
+  else if(S.finals && S.finals.comunhaoEnxuta){ ['comCordeiro','comDigno'].forEach(function(k){ st.push({k:k,phase:'Final'}); }); }
   if(S.finals && S.finals.patricio) st.push({k:'saopatricio',phase:'Final'});
   st.push({k:'sinal',phase:'Final',end:true});
   return st;
@@ -2213,6 +2214,7 @@ function settingsView(){
     '<p class="eyebrow label">Orações finais (depois do terço)</p>'+
     '<div class="stack">'+
       '<button class="btn ghost'+(S.finals.comunhao?' on':'')+'" data-act="tg-comunhao">Rito da Comunhão (sem a Eucaristia): '+(S.finals.comunhao?'sim':'não')+'</button>'+
+      '<button class="btn ghost'+(S.finals.comunhaoEnxuta?' on':'')+'" data-act="tg-comunhao-enxuta">Comunhão espiritual (Cordeiro + não sou digno): '+(S.finals.comunhaoEnxuta?'sim':'não')+'</button>'+
       '<button class="btn ghost'+(S.finals.trindade?' on':'')+'" data-act="tg-trindade">Oração à Santíssima Trindade (Anjo de Fátima): '+(S.finals.trindade?'sim':'não')+'</button>'+
       '<button class="btn ghost'+(S.finals.purgLonga?' on':'')+'" data-act="tg-purglonga">Oração longa pelas almas do purgatório: '+(S.finals.purgLonga?'sim':'não')+'</button>'+
       '<button class="btn ghost'+(S.finals.patricio?' on':'')+'" data-act="tg-patricio">Oração de São Patrício: '+(S.finals.patricio?'sim':'não')+'</button>'+
@@ -2706,7 +2708,8 @@ app.addEventListener('click', function(e){
   if(a==='lit-say'){ litSpeakSection(t.dataset.k); return; }
   if(a==='go-devocoes'){ S.view='devocoes'; render(); return; }
   if(a==='go-historico'){ S.view='historico'; render(); return; }
-  if(a==='tg-comunhao'){ S.finals.comunhao=!S.finals.comunhao; save(); settingsView(); return; }
+  if(a==='tg-comunhao'){ S.finals.comunhao=!S.finals.comunhao; if(S.finals.comunhao) S.finals.comunhaoEnxuta=false; save(); settingsView(); return; }
+  if(a==='tg-comunhao-enxuta'){ S.finals.comunhaoEnxuta=!S.finals.comunhaoEnxuta; if(S.finals.comunhaoEnxuta) S.finals.comunhao=false; save(); settingsView(); return; }
   if(a==='tg-trindade'){ S.finals.trindade=!S.finals.trindade; save(); settingsView(); return; }
   if(a==='tg-purglonga'){ S.finals.purgLonga=!S.finals.purgLonga; save(); settingsView(); return; }
   if(a.indexOf('jackit-')===0){ var kid=a.slice(7); var kit=JAC_KITS.filter(function(k){ return k.id===kid; })[0]; if(kit){ S.jacs = jacSameSel(S.jacs,kit.ids) ? [] : kit.ids.slice(); save(); settingsView(); } return; }
