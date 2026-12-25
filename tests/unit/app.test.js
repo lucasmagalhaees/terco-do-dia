@@ -121,6 +121,22 @@ test('delayFor escala com o ritmo (pace)', () => {
   w.S.pace = 2; assert.strictEqual(w.delayFor(), base * 2);
 });
 
+test('stepStd: essencial x opcional no terço padrão', () => {
+  const w = freshWindow();
+  w.S.devo = null; w.S.mode = 'terco'; w.S.set = 'gozosos'; w.STEPS = w.build();
+  const by = k => w.STEPS.find(s => s.k === k);
+  const dezAve = w.STEPS.find(s => s.k === 'ave' && typeof s.dec === 'number');
+  assert.strictEqual(w.stepStd(by('pelosinal')), 'core');
+  assert.strictEqual(w.stepStd(dezAve), 'core');
+  assert.strictEqual(w.stepStd(by('salve')), 'core');
+  assert.strictEqual(w.stepStd(by('oferecimento')), 'opc');
+  const fatimaDez = w.STEPS.find(s => s.k === 'fatima' && typeof s.dec === 'number');
+  assert.strictEqual(w.stepStd(fatimaDez), 'opc');
+  // devoções não recebem legenda
+  w.S.devo = 'misericordia';
+  assert.strictEqual(w.stepStd(by('pelosinal')), null);
+});
+
 test('streak conta dias seguidos, recorde e total', () => {
   const w = freshWindow();
   const iso = x => x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
