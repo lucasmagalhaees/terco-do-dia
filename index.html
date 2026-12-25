@@ -45,6 +45,9 @@ h1,h2{font-family:var(--display);font-weight:600;margin:0;text-wrap:balance;lett
 h1{font-size:clamp(1.9rem,8vw,2.6rem);line-height:1.12}
 h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .rule{height:3px;width:56px;background:var(--accent);border-radius:2px;margin:14px 0 18px}
+.optag{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;margin:0 0 12px;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.optag svg{width:17px;height:17px}
+.optag.core{background:var(--accent)}
 
 /* segmented control */
 .seg{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
@@ -2264,6 +2267,14 @@ function playModeSeg(){
     return '<button data-pmode="'+x[0]+'" aria-pressed="'+(cur===x[0])+'">'+label+prog+'</button>';
   }).join('')+'</div>';
 }
+/* classifica a oração no terço padrão: essencial (core) x opcional (opc); null = não é terço padrão */
+function stepStd(st){
+  if(S.devo) return null;            /* só o terço/rosário, não as devoções */
+  var k=st.k;
+  if(k==='pelosinal'||k==='credo'||k==='salve'||k==='sinal') return 'core';
+  if((k==='pai'||k==='ave'||k==='gloria') && (typeof st.dec==='number' || st.phase==='Início')) return 'core';
+  return 'opc';                      /* oferecimento, Fátima, jaculatórias, graças, anjo, finais... */
+}
 function pray(){
   var st=STEPS[S.i];
   var p = st.salut ? {name:{pt:'Saudação ao coro angélico',la:'Salutatio'}, pt:st.salut, la:st.salut}
@@ -2300,6 +2311,8 @@ function pray(){
     }
   }
   var title = '<p class="eyebrow" style="margin-bottom:8px">'+(S.lang==='pt'?p.name.pt:(S.lang==='la'?p.name.la:p.name.la+' · '+p.name.pt))+'</p>';
+  var _icCore='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4 10-11"/></svg>';
+  var legend = (stepStd(st)==='core') ? '<span class="optag core" role="img" title="Parte do terço" aria-label="Parte do terço">'+_icCore+'</span>' : '';
   var noteObj = st.note || (p && p.note);
   var note = noteObj ? '<p class="note">'+(S.lang==='la'?noteObj.la:(S.lang==='both'?noteObj.pt:noteObj.pt))+'</p>' : '';
   if(st.phase==='Início' && st.k==='ave' && st.count===3){ note='<p class="note">'+(S.lang==='la'?VINT_LA:VINT)[S.c]+'…</p>'; }
@@ -2328,7 +2341,7 @@ function pray(){
     '</div>'+
     '<div class="scroll prayscroll">'+
       (intToday()?'<div class="intchip"><span class="ib">Intenção</span><p>'+esc(intToday())+'</p></div>':'')+
-      head+title+note+(st.k==='ladainha'?ladainhaHTML():prayerBlock(st,p))+
+      head+title+legend+note+(st.k==='ladainha'?ladainhaHTML():prayerBlock(st,p))+
       ((S.family&&st.k==='ave')?'<p class="famnote">Quem puxa reza até "…Jesus"; o grupo responde o trecho destacado.</p>':'')+
     '</div>'+
     count+
