@@ -121,6 +121,20 @@ test('delayFor escala com o ritmo (pace)', () => {
   w.S.pace = 2; assert.strictEqual(w.delayFor(), base * 2);
 });
 
+test('liturgia: 22 passagens, grupos AT/NT e lookup por id', () => {
+  const w = freshWindow();
+  assert.strictEqual(w.LITURGIA.length, 22);
+  assert.strictEqual(w.LITURGIA.filter(x => x.g === 'at').length, 5);
+  assert.strictEqual(w.LITURGIA.filter(x => x.g === 'nt').length, 17);
+  // toda passagem tem latim e tradução e ref
+  w.LITURGIA.forEach(x => { assert.ok(x.la && x.la.length > 20, x.id + ' sem latim'); assert.ok(x.pt && x.pt.length > 20, x.id + ' sem pt'); assert.ok(x.ref && x.tit, x.id + ' sem ref/tit'); });
+  assert.strictEqual(w.litById('cor13').tit, 'Hino à caridade');
+  assert.strictEqual(w.litById('inexistente'), null);
+  // ids únicos
+  const ids = w.LITURGIA.map(x => x.id);
+  assert.strictEqual(new Set(ids).size, ids.length);
+});
+
 test('stepStd: essencial x opcional no terço padrão', () => {
   const w = freshWindow();
   w.S.devo = null; w.S.mode = 'terco'; w.S.set = 'gozosos'; w.STEPS = w.build();
@@ -562,7 +576,8 @@ test('ajustes no topo: engrenagem no relógio abre ajustes; sem aba na navbar', 
   assert.ok(w.document.querySelector('.clkgear[data-act="go-settings"]'), 'engrenagem no topo');
   const labels = [...w.document.querySelectorAll('.navitem')].map(n=>n.getAttribute('aria-label'));
   assert.ok(!labels.some(l=>/Ajustes/.test(l)), 'Ajustes não é mais aba');
-  assert.strictEqual(w.document.querySelectorAll('.navitem').length, 5);
+  assert.strictEqual(w.document.querySelectorAll('.navitem').length, 6);
+  assert.ok(labels.some(l=>/Liturgia|Bíblia/.test(l)), 'Liturgia é aba');
 });
 
 test('santo API: sucesso mostra foto + extrato e cacheia', async () => {

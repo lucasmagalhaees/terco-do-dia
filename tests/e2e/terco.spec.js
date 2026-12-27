@@ -239,12 +239,30 @@ test('devoções: começa o Exame de Consciência', async ({ page }) => {
   expect(await page.evaluate(() => window.STEPS.length)).toBe(10);
 });
 
-test('navegação: 5 abas, sem Missal', async ({ page }) => {
+test('navegação: 6 abas, sem Missal', async ({ page }) => {
   await page.goto(url);
-  await expect(page.locator('.navitem')).toHaveCount(5);
+  await expect(page.locator('.navitem')).toHaveCount(6);
   await expect(page.locator('.navitem[aria-label="Ordinário da Missa"]')).toHaveCount(0);
   const labels = await page.locator('.navitem .nlbl').allTextContents();
-  expect(labels).toEqual(['Terço', 'Devoções', 'Santos', 'Calendário', 'Aprender']);
+  expect(labels).toEqual(['Terço', 'Devoções', 'Liturgia', 'Santos', 'Calendário', 'Aprender']);
+});
+
+test('liturgia: abre a aba, lista 22 passagens e lê uma com áudio', async ({ page }) => {
+  await page.goto(url);
+  await page.locator('.navitem[aria-label="Passagens da Bíblia em latim"]').click();
+  await expect(page.locator('.litcard')).toHaveCount(22);
+  await page.locator('.litcard', { hasText: 'Hino à caridade' }).click();
+  await expect(page.locator('.litname')).toHaveText('Hino à caridade');
+  await expect(page.locator('.litla')).toContainText('caritatem');
+  await expect(page.locator('#litplayBtn')).toBeVisible();
+  // áudio local existe e carrega
+  const dur = await page.evaluate(() => new Promise(res => {
+    const a = new Audio('audio/lit/cor13.mp3');
+    a.addEventListener('loadedmetadata', () => res(a.duration));
+    a.addEventListener('error', () => res(-1));
+    a.load(); setTimeout(() => res(0), 4000);
+  }));
+  expect(dur).toBeGreaterThan(5);
 });
 
 test('reza: swipe para a esquerda avança a oração', async ({ page }) => {
