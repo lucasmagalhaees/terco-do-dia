@@ -247,18 +247,20 @@ test('navegação: 6 abas, sem Missal', async ({ page }) => {
   expect(labels).toEqual(['Terço', 'Devoções', 'Liturgia', 'Santos', 'Calendário', 'Aprender']);
 });
 
-test('liturgia: abre a aba, lista 22 passagens e lê uma com áudio', async ({ page }) => {
+test('liturgia: abre a aba, lista 49 passagens e lê uma com áudio', async ({ page }) => {
   await page.goto(url);
   await page.locator('.navitem[aria-label="Passagens da Bíblia em latim"]').click();
-  await expect(page.locator('.litcard')).toHaveCount(35);
+  await expect(page.locator('.litcard')).toHaveCount(49);
   await expect(page.locator('.litgrp', { hasText: 'Parábolas' })).toHaveCount(1);
-  await page.locator('.litcard', { hasText: 'Hino à caridade' }).click();
-  await expect(page.locator('.litname')).toHaveText('Hino à caridade');
-  await expect(page.locator('.litla')).toContainText('caritatem');
+  await expect(page.locator('.litgrp', { hasText: 'Heróis do Antigo Testamento' })).toHaveCount(1);
+  await expect(page.locator('.litgrp', { hasText: 'Atos dos Apóstolos' })).toHaveCount(1);
+  await page.locator('.litcard', { hasText: 'Daniel na cova dos leões' }).click();
+  await expect(page.locator('.litname')).toHaveText('Daniel na cova dos leões');
+  await expect(page.locator('.litla')).toContainText('leonum');
   await expect(page.locator('#litplayBtn')).toBeVisible();
   // áudio local existe e carrega
   const dur = await page.evaluate(() => new Promise(res => {
-    const a = new Audio('audio/lit/cor13.mp3');
+    const a = new Audio('audio/lit/daniel.mp3');
     a.addEventListener('loadedmetadata', () => res(a.duration));
     a.addEventListener('error', () => res(-1));
     a.load(); setTimeout(() => res(0), 4000);
