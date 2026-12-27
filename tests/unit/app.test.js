@@ -121,24 +121,28 @@ test('delayFor escala com o ritmo (pace)', () => {
   w.S.pace = 2; assert.strictEqual(w.delayFor(), base * 2);
 });
 
-test('liturgia: 35 passagens, seções temáticas e lookup por id', () => {
+test('liturgia: 49 passagens, seções temáticas e lookup por id', () => {
   const w = freshWindow();
-  assert.strictEqual(w.LITURGIA.length, 35);
+  assert.strictEqual(w.LITURGIA.length, 49);
   // toda passagem tem latim e tradução e ref
   w.LITURGIA.forEach(x => { assert.ok(x.la && x.la.length > 20, x.id + ' sem latim'); assert.ok(x.pt && x.pt.length > 20, x.id + ' sem pt'); assert.ok(x.ref && x.tit, x.id + ' sem ref/tit'); });
   assert.strictEqual(w.litById('cor13').tit, 'Hino à caridade');
   assert.strictEqual(w.litById('prodigo').tit, 'O filho pródigo');
+  assert.strictEqual(w.litById('davigolias').tit, 'Davi e Golias');
+  assert.strictEqual(w.litById('pentecostes').tit, 'Pentecostes');
   assert.strictEqual(w.litById('inexistente'), null);
   // ids únicos
   const ids = w.LITURGIA.map(x => x.id);
   assert.strictEqual(new Set(ids).size, ids.length);
   // LITORDER cobre exatamente todas as passagens, sem fantasmas nem órfãs
   const inOrder = [].concat(...w.LITORDER.map(s => s.ids));
-  assert.strictEqual(inOrder.length, 35);
-  assert.strictEqual(new Set(inOrder).size, 35);
+  assert.strictEqual(inOrder.length, 49);
+  assert.strictEqual(new Set(inOrder).size, 49);
   inOrder.forEach(id => assert.ok(w.litById(id), 'LITORDER id inexistente: ' + id));
   ids.forEach(id => assert.ok(inOrder.indexOf(id) >= 0, 'passagem fora de LITORDER: ' + id));
   assert.ok(w.LITORDER.some(s => s.lbl === 'Parábolas'));
+  assert.ok(w.LITORDER.some(s => s.lbl === 'Heróis do Antigo Testamento'));
+  assert.ok(w.LITORDER.some(s => s.lbl === 'Atos dos Apóstolos'));
 });
 
 test('stepStd: essencial x opcional no terço padrão', () => {
