@@ -121,9 +121,9 @@ test('delayFor escala com o ritmo (pace)', () => {
   w.S.pace = 2; assert.strictEqual(w.delayFor(), base * 2);
 });
 
-test('liturgia: 60 passagens, seções temáticas e lookup por id', () => {
+test('liturgia: 90 passagens, seções temáticas e lookup por id', () => {
   const w = freshWindow();
-  assert.strictEqual(w.LITURGIA.length, 60);
+  assert.strictEqual(w.LITURGIA.length, 90);
   // toda passagem tem latim e tradução e ref
   w.LITURGIA.forEach(x => { assert.ok(x.la && x.la.length > 20, x.id + ' sem latim'); assert.ok(x.pt && x.pt.length > 20, x.id + ' sem pt'); assert.ok(x.ref && x.tit, x.id + ' sem ref/tit'); });
   assert.strictEqual(w.litById('cor13').tit, 'Hino à caridade');
@@ -132,21 +132,59 @@ test('liturgia: 60 passagens, seções temáticas e lookup por id', () => {
   assert.strictEqual(w.litById('pentecostes').tit, 'Pentecostes');
   assert.strictEqual(w.litById('mandamentos').tit, 'Os Dez Mandamentos');
   assert.strictEqual(w.litById('jose').tit, 'José e seus irmãos');
-  // seção dos heróis começa pelo Gênesis (ordem cronológica)
-  assert.strictEqual(w.LITORDER.find(s => s.lbl === 'Heróis do Antigo Testamento').ids[0], 'queda');
+  // passagens novas do lote (plano de 1 ano)
+  assert.strictEqual(w.litById('salmo50').tit, 'Miserere: o salmo do coração contrito');
+  assert.strictEqual(w.litById('magnificat').tit, 'Magnificat: o cântico de Maria');
+  assert.strictEqual(w.litById('calvario').tit, 'Junto à cruz: está consumado');
+  assert.strictEqual(w.litById('joao4').tit, 'Deus é amor');
+  // seção de Gênesis começa pela Criação (ordem cronológica)
+  assert.strictEqual(w.LITORDER.find(s => s.lbl === 'Gênesis: origens e patriarcas').ids[0], 'genesis');
   assert.strictEqual(w.litById('inexistente'), null);
   // ids únicos
   const ids = w.LITURGIA.map(x => x.id);
   assert.strictEqual(new Set(ids).size, ids.length);
   // LITORDER cobre exatamente todas as passagens, sem fantasmas nem órfãs
   const inOrder = [].concat(...w.LITORDER.map(s => s.ids));
-  assert.strictEqual(inOrder.length, 60);
-  assert.strictEqual(new Set(inOrder).size, 60);
+  assert.strictEqual(inOrder.length, 90);
+  assert.strictEqual(new Set(inOrder).size, 90);
   inOrder.forEach(id => assert.ok(w.litById(id), 'LITORDER id inexistente: ' + id));
   ids.forEach(id => assert.ok(inOrder.indexOf(id) >= 0, 'passagem fora de LITORDER: ' + id));
+  // nenhuma seção ultrapassa 10 passagens
+  w.LITORDER.forEach(s => assert.ok(s.ids.length <= 10, 'seção grande demais: ' + s.lbl));
   assert.ok(w.LITORDER.some(s => s.lbl === 'Parábolas'));
-  assert.ok(w.LITORDER.some(s => s.lbl === 'Heróis do Antigo Testamento'));
+  assert.ok(w.LITORDER.some(s => s.lbl === 'Gênesis: origens e patriarcas'));
+  assert.ok(w.LITORDER.some(s => s.lbl === 'Êxodo e a conquista'));
+  assert.ok(w.LITORDER.some(s => s.lbl === 'Juízes, reis e profetas'));
+  assert.ok(w.LITORDER.some(s => s.lbl === 'Salmos e sabedoria'));
+  assert.ok(w.LITORDER.some(s => s.lbl === 'Vozes dos profetas'));
+  assert.ok(w.LITORDER.some(s => s.lbl === 'Paixão e Ressurreição'));
   assert.ok(w.LITORDER.some(s => s.lbl === 'Atos dos Apóstolos'));
+});
+
+test('plano de 1 ano: 52 semanas cobrem todo o acervo e progresso persiste', () => {
+  const w = freshWindow();
+  assert.strictEqual(w.WEEKS.length, 52);
+  w.WEEKS.forEach((wk, i) => {
+    assert.strictEqual(wk.n, i + 1, 'semana numerada errada');
+    assert.ok(wk.t && wk.t.length > 2, 'semana sem tema');
+    assert.ok(wk.ids.length >= 1, 'semana sem passagens');
+    wk.ids.forEach(id => assert.ok(w.litById(id), 'semana aponta p/ id inexistente: ' + id));
+  });
+  // o plano percorre exatamente as 90 passagens, cada uma uma vez
+  const all = [].concat(...w.WEEKS.map(wk => wk.ids));
+  assert.strictEqual(all.length, 90);
+  assert.strictEqual(new Set(all).size, 90);
+  w.LITURGIA.forEach(x => assert.ok(all.indexOf(x.id) >= 0, 'passagem fora do plano: ' + x.id));
+  // progresso: planSet/planGet via localStorage
+  w.planSet(5, [1, 2, 3]);
+  const ps = w.planGet();
+  assert.strictEqual(ps.w, 5);
+  assert.strictEqual(JSON.stringify(ps.f), JSON.stringify([1, 2, 3]));
+  // semana fora do intervalo é normalizada
+  w.localStorage.setItem('terco_plano_sem', '999');
+  assert.strictEqual(w.planGet().w, 52);
+  w.localStorage.setItem('terco_plano_sem', '0');
+  assert.strictEqual(w.planGet().w, 1);
 });
 
 test('stepStd: essencial x opcional no terço padrão', () => {

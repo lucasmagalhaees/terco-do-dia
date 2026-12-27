@@ -247,13 +247,19 @@ test('navegação: 6 abas, sem Missal', async ({ page }) => {
   expect(labels).toEqual(['Terço', 'Devoções', 'Liturgia', 'Santos', 'Calendário', 'Aprender']);
 });
 
-test('liturgia: abre a aba, lista 60 passagens e lê uma com áudio', async ({ page }) => {
+test('liturgia: abre a aba, lista 90 passagens e lê uma com áudio', async ({ page }) => {
   await page.goto(url);
   await page.locator('.navitem[aria-label="Passagens da Bíblia em latim"]').click();
-  await expect(page.locator('.litcard')).toHaveCount(60);
+  // cards de navegação = total menos os cards da semana atual no box do plano
+  const total = await page.locator('.litcard').count();
+  const inPlano = await page.locator('.planobox .litcard').count();
+  expect(total - inPlano).toBe(90);
   await expect(page.locator('.litgrp', { hasText: 'Parábolas' })).toHaveCount(1);
-  await expect(page.locator('.litgrp', { hasText: 'Heróis do Antigo Testamento' })).toHaveCount(1);
+  await expect(page.locator('.litgrp', { hasText: 'Gênesis: origens e patriarcas' })).toHaveCount(1);
+  await expect(page.locator('.litgrp', { hasText: 'Vozes dos profetas' })).toHaveCount(1);
+  await expect(page.locator('.litgrp', { hasText: 'Paixão e Ressurreição' })).toHaveCount(1);
   await expect(page.locator('.litgrp', { hasText: 'Atos dos Apóstolos' })).toHaveCount(1);
+  await page.locator('.litgrp', { hasText: 'Juízes, reis e profetas' });
   await page.locator('.litcard', { hasText: 'Daniel na cova dos leões' }).click();
   await expect(page.locator('.litname')).toHaveText('Daniel na cova dos leões');
   await expect(page.locator('.litla')).toContainText('leonum');
@@ -266,6 +272,44 @@ test('liturgia: abre a aba, lista 60 passagens e lê uma com áudio', async ({ p
     a.load(); setTimeout(() => res(0), 4000);
   }));
   expect(dur).toBeGreaterThan(5);
+});
+
+test('liturgia: lê uma passagem nova do plano (Miserere) com áudio', async ({ page }) => {
+  await page.goto(url);
+  await page.locator('.navitem[aria-label="Passagens da Bíblia em latim"]').click();
+  await page.locator('.litgrp', { hasText: 'Salmos e sabedoria' }).scrollIntoViewIfNeeded();
+  await page.locator('.litcard', { hasText: 'Miserere' }).first().click();
+  await expect(page.locator('.litla')).toContainText('Miserere mei');
+  const dur = await page.evaluate(() => new Promise(res => {
+    const a = new Audio('audio/lit/salmo50.mp3');
+    a.addEventListener('loadedmetadata', () => res(a.duration));
+    a.addEventListener('error', () => res(-1));
+    a.load(); setTimeout(() => res(0), 4000);
+  }));
+  expect(dur).toBeGreaterThan(5);
+});
+
+test('plano de 1 ano: box no topo, marcar semana avança e salva progresso', async ({ page }) => {
+  await page.goto(url);
+  await page.locator('.navitem[aria-label="Passagens da Bíblia em latim"]').click();
+  await expect(page.locator('.planobox')).toBeVisible();
+  await expect(page.locator('.planoh')).toHaveText('Semana 1 de 52');
+  await expect(page.locator('.planoprog')).toContainText('0 de 52');
+  // marcar semana como lida -> avança para a semana 2
+  await page.locator('[data-act="plan-mark"]').click();
+  await expect(page.locator('.planoh')).toHaveText('Semana 2 de 52');
+  await expect(page.locator('.planoprog')).toContainText('1 de 52');
+  // ver todas e saltar para uma semana
+  await page.locator('[data-act="plan-all"]').click();
+  await page.locator('.planowk', { hasText: 'A Ressurreição' }).click();
+  await expect(page.locator('.planoh')).toHaveText('Semana 44 de 52');
+  // progresso gravado no localStorage (semana atual 44, semana 1 marcada como lida)
+  const salvo = await page.evaluate(() => ({
+    sem: localStorage.getItem('terco_plano_sem'),
+    feitas: localStorage.getItem('terco_plano_feitas'),
+  }));
+  expect(salvo.sem).toBe('44');
+  expect(JSON.parse(salvo.feitas)).toContain(1);
 });
 
 test('reza: swipe para a esquerda avança a oração', async ({ page }) => {

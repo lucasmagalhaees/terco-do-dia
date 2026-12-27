@@ -281,6 +281,23 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .litintro{margin:2px 0 16px}
 .litgrp{margin:16px 0 8px}
 .litgrp.first{margin-top:4px}
+.planobox{margin:4px 0 20px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.planohd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.planoeye{margin:0 0 2px}
+.planoh{font-family:var(--display);font-size:20px;line-height:1.1}
+.planoall{flex:none;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12px;color:var(--ink);cursor:pointer}
+.planobar{height:6px;border-radius:999px;background:var(--line);overflow:hidden;margin:12px 0 6px}
+.planobar>i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .3s}
+.planoprog{font-size:12px;color:var(--muted);margin:0 0 10px}
+.planotema{font-family:var(--display);font-size:16px;margin:0 0 10px}
+.planolist{margin-top:12px;display:flex;flex-direction:column;gap:4px;max-height:320px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.planowk{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:none;border-radius:10px;padding:8px 10px;cursor:pointer;color:var(--ink)}
+.planowk:hover{background:var(--line)}
+.planowk.cur{background:var(--line)}
+.planowk.done{color:var(--muted)}
+.planowk .pwn{flex:none;width:24px;height:24px;border-radius:999px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:12px}
+.planowk.done .pwn{background:var(--accent);border-color:var(--accent);color:#fff}
+.planowk .pwt{font-size:14px}
 .litcard .dvt{font-family:var(--display)}
 .litref{color:var(--accent);margin:0 0 4px}
 .litname{font-family:var(--display);font-size:clamp(1.5rem,6.2vw,1.95rem);line-height:1.15;margin:0 0 16px}
@@ -1256,17 +1273,166 @@ var LITURGIA=[
    pt:'E, quando os sacerdotes tocaram as trombetas na sétima volta, Josué disse a todo o Israel: Gritai! Pois o Senhor vos entregou a cidade. Então, enquanto todo o povo gritava e as trombetas soavam, assim que a voz e o estrondo ressoaram aos ouvidos da multidão, os muros imediatamente ruíram; e cada um subiu pelo lugar que estava à sua frente, e tomaram a cidade.'},
   {id:'elias', g:'at', ref:'1 Reis 19, 11-13', tit:'Elias e a brisa suave',
    la:'Et ait ei: Egredere, et sta in monte coram Domino: et ecce Dominus transit. Et spiritus grandis et fortis subvertens montes, et conterens petras ante Dominum: non in spiritu Dominus. Et post spiritum commotio: non in commotione Dominus. Et post commotionem ignis: non in igne Dominus. Et post ignem sibilus auræ tenuis. Quod cum audisset Elias, operuit vultum suum pallio, et egressus stetit in ostio speluncæ. Et ecce vox ad eum dicens: Quid hic agis, Elia?',
-   pt:'E ele lhe disse: Sai e fica no monte diante do Senhor; e eis que o Senhor passa. E um vento grande e forte, que fendia os montes e quebrava as rochas, diante do Senhor; mas o Senhor não estava no vento. E depois do vento, um terremoto; mas o Senhor não estava no terremoto. E depois do terremoto, um fogo; mas o Senhor não estava no fogo. E depois do fogo, o sussurro de uma brisa suave. E, quando Elias o ouviu, cobriu o rosto com o manto e, saindo, pôs-se à entrada da caverna. E eis uma voz que lhe dizia: Que fazes aqui, Elias?'}
+   pt:'E ele lhe disse: Sai e fica no monte diante do Senhor; e eis que o Senhor passa. E um vento grande e forte, que fendia os montes e quebrava as rochas, diante do Senhor; mas o Senhor não estava no vento. E depois do vento, um terremoto; mas o Senhor não estava no terremoto. E depois do terremoto, um fogo; mas o Senhor não estava no fogo. E depois do fogo, o sussurro de uma brisa suave. E, quando Elias o ouviu, cobriu o rosto com o manto e, saindo, pôs-se à entrada da caverna. E eis uma voz que lhe dizia: Que fazes aqui, Elias?'},
+  {id:'salmo50', g:'at', ref:'Salmo 50 (51), 3-14', tit:'Miserere: o salmo do coração contrito',
+   la:'Miserere mei, Deus, secundum magnam misericordiam tuam; et secundum multitudinem miserationum tuarum, dele iniquitatem meam. Amplius lava me ab iniquitate mea, et a peccato meo munda me. Cor mundum crea in me, Deus, et spiritum rectum innova in visceribus meis. Ne projicias me a facie tua, et spiritum sanctum tuum ne auferas a me. Redde mihi lætitiam salutaris tui, et spiritu principali confirma me.',
+   pt:'Tende piedade de mim, ó Deus, segundo a vossa grande misericórdia; e segundo a multidão das vossas bondades, apagai a minha iniquidade. Lavai-me inteiramente da minha culpa, e purificai-me do meu pecado. Criai em mim, ó Deus, um coração puro, e renovai no meu íntimo um espírito reto. Não me afasteis da vossa face, e não retireis de mim o vosso santo espírito. Devolvei-me a alegria da vossa salvação, e sustentai-me com um espírito generoso.'},
+  {id:'salmo1', g:'at', ref:'Salmo 1, 1-3', tit:'Bem-aventurado o homem justo',
+   la:'Beatus vir qui non abiit in consilio impiorum, et in via peccatorum non stetit, et in cathedra pestilentiæ non sedit; sed in lege Domini voluntas ejus, et in lege ejus meditabitur die ac nocte. Et erit tamquam lignum quod plantatum est secus decursus aquarum, quod fructum suum dabit in tempore suo: et folium ejus non defluet; et omnia quæcumque faciet prosperabuntur.',
+   pt:'Feliz o homem que não segue o conselho dos ímpios, nem se detém no caminho dos pecadores, nem se assenta na roda dos escarnecedores; mas que põe o seu agrado na lei do Senhor, e medita a sua lei dia e noite. Ele é como a árvore plantada à beira das águas correntes, que dá o seu fruto no tempo devido, e cuja folha não murcha; e tudo quanto fizer há de prosperar.'},
+  {id:'salmo102', g:'at', ref:'Salmo 102 (103), 1-5', tit:'Bendize, ó minha alma, ao Senhor',
+   la:'Benedic, anima mea, Domino, et omnia quæ intra me sunt nomini sancto ejus. Benedic, anima mea, Domino, et noli oblivisci omnes retributiones ejus. Qui propitiatur omnibus iniquitatibus tuis; qui sanat omnes infirmitates tuas; qui redimit de interitu vitam tuam; qui coronat te in misericordia et miserationibus; qui replet in bonis desiderium tuum: renovabitur ut aquilæ juventus tua.',
+   pt:'Bendize, ó minha alma, ao Senhor, e todo o meu ser bendiga o seu santo nome. Bendize, ó minha alma, ao Senhor, e não esqueças nenhum dos seus benefícios. É ele que perdoa todas as tuas culpas, que cura todas as tuas enfermidades; que resgata da morte a tua vida, que te coroa de bondade e misericórdia; que sacia de bens a tua existência, e te renova a juventude como a da águia.'},
+  {id:'salmo120', g:'at', ref:'Salmo 120 (121)', tit:'O Senhor é o teu guardião',
+   la:'Levavi oculos meos in montes, unde veniet auxilium mihi. Auxilium meum a Domino, qui fecit cælum et terram. Non det in commotionem pedem tuum, neque dormitet qui custodit te. Ecce non dormitabit neque dormiet qui custodit Israël. Dominus custodit te; Dominus protectio tua super manum dexteram tuam. Dominus custodit introitum tuum et exitum tuum, ex hoc nunc et usque in sæculum.',
+   pt:'Levanto os meus olhos para os montes: de onde me virá o auxílio? O meu auxílio vem do Senhor, que fez o céu e a terra. Ele não permitirá que o teu pé vacile, nem dormirá aquele que te guarda. Eis que não dormita nem dorme o guardião de Israel. O Senhor te guarda, o Senhor é a tua proteção à tua direita. O Senhor guarda a tua entrada e a tua saída, agora e para sempre.'},
+  {id:'jo19', g:'at', ref:'Jó 19, 25-27', tit:'Eu sei que o meu redentor vive',
+   la:'Scio enim quod redemptor meus vivit, et in novissimo die de terra surrecturus sum; et rursum circumdabor pelle mea, et in carne mea videbo Deum meum: quem visurus sum ego ipse, et oculi mei conspecturi sunt, et non alius: reposita est hæc spes mea in sinu meo.',
+   pt:'Eu sei que o meu redentor vive, e que no último dia hei de ressurgir da terra; de novo serei revestido da minha pele, e na minha carne verei o meu Deus. Hei de vê-lo eu mesmo; os meus olhos o contemplarão, e não outro: é esta a esperança que repousa no meu peito.'},
+  {id:'sabedoria', g:'at', ref:'Sabedoria 3, 1-5', tit:'As almas dos justos estão nas mãos de Deus',
+   la:'Justorum autem animæ in manu Dei sunt, et non tanget illos tormentum mortis. Visi sunt oculis insipientium mori, et æstimata est afflictio exitus illorum, et quod a nobis est iter, exterminium: illi autem sunt in pace. Et si coram hominibus tormenta passi sunt, spes illorum immortalitate plena est. In paucis vexati, in multis bene disponentur, quoniam Deus tentavit eos, et invenit illos dignos se.',
+   pt:'As almas dos justos estão nas mãos de Deus, e nenhum tormento da morte os tocará. Aos olhos dos insensatos pareceram mortos; a sua partida foi tida por desgraça, e por ruína o afastar-se de nós; mas eles estão em paz. Ainda que aos olhos dos homens tenham sofrido castigos, a sua esperança está cheia de imortalidade. Após breve sofrimento, receberão grandes bens, porque Deus os provou e os achou dignos de si.'},
+  {id:'isaias7', g:'at', ref:'Isaías 7, 13-14', tit:'Eis que a virgem conceberá: o Emanuel',
+   la:'Et dixit: Audite ergo, domus David: Numquid parum vobis est molestos esse hominibus, quia molesti estis et Deo meo? Propter hoc dabit Dominus ipse vobis signum: Ecce virgo concipiet, et pariet filium, et vocabitur nomen ejus Emmanuel.',
+   pt:'E disse: Ouvi, então, ó casa de Davi: Não vos basta cansar os homens, para que canseis também o meu Deus? Por isso, o próprio Senhor vos dará um sinal: Eis que a virgem conceberá e dará à luz um filho, e o seu nome será Emanuel.'},
+  {id:'isaias9', g:'at', ref:'Isaías 9, 6-7', tit:'Um menino nos nasceu',
+   la:'Parvulus enim natus est nobis, et filius datus est nobis, et factus est principatus super humerum ejus: et vocabitur nomen ejus, Admirabilis, Consiliarius, Deus, Fortis, Pater futuri sæculi, Princeps pacis. Multiplicabitur ejus imperium, et pacis non erit finis: super solium David, et super regnum ejus sedebit.',
+   pt:'Pois um menino nos nasceu, um filho nos foi dado; sobre os seus ombros repousa o principado, e o seu nome será: Admirável, Conselheiro, Deus Forte, Pai do século futuro, Príncipe da paz. O seu império se estenderá, e a paz não terá fim; reinará sobre o trono de Davi e sobre o seu reino.'},
+  {id:'isaias40', g:'at', ref:'Isaías 40, 1-5', tit:'Consolai o meu povo',
+   la:'Consolamini, consolamini, popule meus, dicit Deus vester. Loquimini ad cor Jerusalem, et advocate eam. Vox clamantis in deserto: Parate viam Domini, rectas facite in solitudine semitas Dei nostri. Omnis vallis exaltabitur, et omnis mons et collis humiliabitur: et erunt prava in directa, et aspera in vias planas. Et revelabitur gloria Domini, et videbit omnis caro pariter quod os Domini locutum est.',
+   pt:'Consolai, consolai o meu povo, diz o vosso Deus. Falai ao coração de Jerusalém e chamai-a. Voz do que clama no deserto: Preparai o caminho do Senhor, endireitai na solidão as veredas do nosso Deus. Todo vale será elevado, todo monte e colina serão abaixados; o que é tortuoso se endireitará, e os caminhos ásperos se aplanarão. E a glória do Senhor se manifestará, e toda carne juntamente verá que a boca do Senhor falou.'},
+  {id:'isaias53', g:'at', ref:'Isaías 53, 3-5', tit:'O servo sofredor',
+   la:'Despectum et novissimum virorum, virum dolorum, et scientem infirmitatem; et quasi absconditus vultus ejus et despectus, unde nec reputavimus eum. Vere languores nostros ipse tulit, et dolores nostros ipse portavit; et nos putavimus eum quasi leprosum, et percussum a Deo, et humiliatum. Ipse autem vulneratus est propter iniquitates nostras; attritus est propter scelera nostra: disciplina pacis nostræ super eum, et livore ejus sanati sumus.',
+   pt:'Desprezado e o mais abjeto dos homens, homem de dores e experimentado no sofrimento; o seu rosto como que escondido e desprezado, por isso não fizemos caso dele. Na verdade, ele tomou sobre si as nossas enfermidades e carregou as nossas dores; e nós o reputávamos como leproso, ferido por Deus e humilhado. Mas ele foi ferido por causa das nossas iniquidades, esmagado por causa dos nossos crimes: o castigo que nos traz a paz caiu sobre ele, e pelas suas chagas fomos curados.'},
+  {id:'jeremias31', g:'at', ref:'Jeremias 31, 31-33', tit:'A nova aliança',
+   la:'Ecce dies venient, dicit Dominus, et feriam domui Israël et domui Juda fœdus novum, non secundum pactum quod pepigi cum patribus eorum in die qua apprehendi manum eorum ut educerem eos de terra Ægypti. Sed hoc erit pactum quod feriam cum domo Israël post dies illos, dicit Dominus: Dabo legem meam in visceribus eorum, et in corde eorum scribam eam: et ero eis in Deum, et ipsi erunt mihi in populum.',
+   pt:'Eis que virão dias, diz o Senhor, em que farei com a casa de Israel e com a casa de Judá uma nova aliança, não como a aliança que fiz com os seus pais no dia em que os tomei pela mão para tirá-los da terra do Egito. Mas esta será a aliança que farei com a casa de Israel depois daqueles dias, diz o Senhor: Porei a minha lei no seu íntimo e a escreverei no seu coração; e serei o seu Deus, e eles serão o meu povo.'},
+  {id:'ezequiel37', g:'at', ref:'Ezequiel 37, 1-6', tit:'Os ossos secos',
+   la:'Facta est super me manus Domini, et eduxit me in spiritu Domini, et dimisit me in medio campi qui erat plenus ossibus. Et dixit ad me: Fili hominis, putasne vivent ossa ista? Et dixi: Domine Deus, tu nosti. Et dixit ad me: Vaticinare de ossibus istis, et dices eis: Ossa arida, audite verbum Domini. Hæc dicit Dominus Deus ossibus his: Ecce ego intromittam in vos spiritum, et vivetis.',
+   pt:'A mão do Senhor veio sobre mim e me levou no espírito do Senhor, e me deixou no meio de um campo que estava cheio de ossos. E disse-me: Filho do homem, julgas que estes ossos poderão viver? E eu disse: Senhor Deus, tu o sabes. E disse-me: Profetiza sobre estes ossos, e dize-lhes: Ossos secos, ouvi a palavra do Senhor. Assim diz o Senhor Deus a estes ossos: Eis que farei entrar em vós o espírito, e vivereis.'},
+  {id:'miqueias5', g:'at', ref:'Miqueias 5, 2', tit:'De ti, Belém, sairá o Pastor',
+   la:'Et tu, Bethlehem Ephrata, parvulus es in millibus Juda: ex te mihi egredietur qui sit dominator in Israël, et egressus ejus ab initio, a diebus æternitatis.',
+   pt:'E tu, Belém Éfrata, és pequena entre os clãs de Judá; de ti sairá para mim aquele que há de reinar em Israel, e cujas origens vêm desde o princípio, desde os dias da eternidade.'},
+  {id:'magnificat', g:'nt', ref:'Lucas 1, 46-55', tit:'Magnificat: o cântico de Maria',
+   la:'Magnificat anima mea Dominum, et exsultavit spiritus meus in Deo salutari meo. Quia respexit humilitatem ancillæ suæ: ecce enim ex hoc beatam me dicent omnes generationes. Quia fecit mihi magna qui potens est, et sanctum nomen ejus. Et misericordia ejus a progenie in progenies timentibus eum. Deposuit potentes de sede, et exaltavit humiles. Esurientes implevit bonis, et divites dimisit inanes.',
+   pt:'A minha alma engrandece o Senhor, e o meu espírito exulta em Deus, meu Salvador. Porque olhou para a humildade da sua serva; eis que, desde agora, todas as gerações me chamarão bem-aventurada. Porque realizou em mim grandes coisas aquele que é poderoso, e santo é o seu nome. A sua misericórdia se estende de geração em geração sobre aqueles que o temem. Derrubou os poderosos de seus tronos e exaltou os humildes. Encheu de bens os famintos e despediu de mãos vazias os ricos.'},
+  {id:'batismo', g:'nt', ref:'Mateus 3, 16-17', tit:'O batismo de Jesus',
+   la:'Baptizatus autem Jesus, confestim ascendit de aqua, et ecce aperti sunt ei cæli: et vidit Spiritum Dei descendentem sicut columbam, et venientem super se. Et ecce vox de cælis dicens: Hic est Filius meus dilectus, in quo mihi complacui.',
+   pt:'Batizado Jesus, logo saiu da água, e eis que se abriram os céus para ele: e viu o Espírito de Deus descer como uma pomba e vir sobre ele. E eis uma voz do céu, dizendo: Este é o meu Filho amado, em quem pus toda a minha complacência.'},
+  {id:'tentacoes', g:'nt', ref:'Mateus 4, 1-4', tit:'As tentações no deserto',
+   la:'Tunc Jesus ductus est in desertum a Spiritu, ut tentaretur a diabolo. Et cum jejunasset quadraginta diebus et quadraginta noctibus, postea esuriit. Et accedens tentator dixit ei: Si Filius Dei es, dic ut lapides isti panes fiant. Qui respondens dixit: Scriptum est: Non in solo pane vivit homo, sed in omni verbo quod procedit de ore Dei.',
+   pt:'Então Jesus foi conduzido pelo Espírito ao deserto, para ser tentado pelo diabo. E, tendo jejuado quarenta dias e quarenta noites, depois teve fome. E, aproximando-se o tentador, disse-lhe: Se és Filho de Deus, manda que estas pedras se tornem pães. Ele, porém, respondeu: Está escrito: Nem só de pão vive o homem, mas de toda palavra que procede da boca de Deus.'},
+  {id:'bodas', g:'nt', ref:'João 2, 1-5', tit:'As bodas de Caná',
+   la:'Et die tertia nuptiæ factæ sunt in Cana Galilææ, et erat mater Jesu ibi. Vocatus est autem et Jesus, et discipuli ejus, ad nuptias. Et deficiente vino, dicit mater Jesu ad eum: Vinum non habent. Et dicit ei Jesus: Quid mihi et tibi est, mulier? nondum venit hora mea. Dicit mater ejus ministris: Quodcumque dixerit vobis, facite.',
+   pt:'Ao terceiro dia houve uma boda em Caná da Galileia, e estava ali a mãe de Jesus. Também Jesus foi convidado, com os seus discípulos, para a boda. E, faltando o vinho, a mãe de Jesus disse-lhe: Eles não têm vinho. E disse-lhe Jesus: Que temos nós com isso, mulher? Ainda não chegou a minha hora. Disse sua mãe aos serventes: Fazei tudo o que ele vos disser.'},
+  {id:'transfiguracao', g:'nt', ref:'Mateus 17, 1-5', tit:'A Transfiguração',
+   la:'Et post dies sex assumit Jesus Petrum, et Jacobum, et Joannem fratrem ejus, et ducit illos in montem excelsum seorsum: et transfiguratus est ante eos. Et resplenduit facies ejus sicut sol: vestimenta autem ejus facta sunt alba sicut nix. Et ecce apparuerunt illis Moyses et Elias cum eo loquentes. Respondens autem Petrus, dixit ad Jesum: Domine, bonum est nos hic esse: si vis, faciamus hic tria tabernacula, tibi unum, Moysi unum, et Eliæ unum. Adhuc eo loquente, ecce nubes lucida obumbravit eos. Et ecce vox de nube, dicens: Hic est Filius meus dilectus, in quo mihi bene complacui: ipsum audite.',
+   pt:'Seis dias depois, Jesus tomou consigo Pedro, Tiago e João, seu irmão, e os levou a um alto monte, à parte; e transfigurou-se diante deles. O seu rosto resplandeceu como o sol, e as suas vestes tornaram-se brancas como a neve. E eis que lhes apareceram Moisés e Elias, falando com ele. Então Pedro disse a Jesus: Senhor, é bom estarmos aqui; se queres, façamos aqui três tendas: uma para ti, uma para Moisés e uma para Elias. Enquanto ainda falava, eis que uma nuvem luminosa os cobriu. E dela uma voz dizia: Este é o meu Filho amado, em quem pus toda a minha complacência: escutai-o.'},
+  {id:'entrada', g:'nt', ref:'Mateus 21, 6-9', tit:'A entrada em Jerusalém',
+   la:'Euntes autem discipuli fecerunt sicut præcepit illis Jesus. Et adduxerunt asinam et pullum: et imposuerunt super eos vestimenta sua, et eum desuper sedere fecerunt. Plurima autem turba straverunt vestimenta sua in via: alii autem cædebant ramos de arboribus, et sternebant in via: turbæ autem, quæ præcedebant, et quæ sequebantur, clamabant, dicentes: Hosanna filio David: benedictus qui venit in nomine Domini: hosanna in altissimis.',
+   pt:'Os discípulos foram e fizeram como Jesus lhes ordenara. Trouxeram a jumenta e o jumentinho, puseram sobre eles os seus mantos, e o fizeram sentar-se em cima. A grande multidão estendia os seus mantos pelo caminho; outros cortavam ramos das árvores e os espalhavam pelo caminho. E as multidões que iam adiante e as que seguiam atrás aclamavam, dizendo: Hosana ao filho de Davi! Bendito o que vem em nome do Senhor! Hosana nas alturas!'},
+  {id:'ceia', g:'nt', ref:'Mateus 26, 26-28', tit:'A Última Ceia',
+   la:'Cœnantibus autem eis, accepit Jesus panem, et benedixit, ac fregit, deditque discipulis suis, et ait: Accipite, et comedite: hoc est corpus meum. Et accipiens calicem, gratias egit: et dedit illis, dicens: Bibite ex hoc omnes. Hic est enim sanguis meus novi testamenti, qui pro multis effundetur in remissionem peccatorum.',
+   pt:'Enquanto ceavam, Jesus tomou o pão, abençoou-o, partiu-o e deu-o aos seus discípulos, dizendo: Tomai e comei: isto é o meu corpo. Em seguida, tomou o cálice, deu graças e deu-lho, dizendo: Bebei dele todos. Este é o meu sangue, o sangue da nova aliança, que será derramado por muitos para a remissão dos pecados.'},
+  {id:'getsemani', g:'nt', ref:'Mateus 26, 38-42', tit:'A agonia no Getsêmani',
+   la:'Tunc ait illis: Tristis est anima mea usque ad mortem: sustinete hic, et vigilate mecum. Et progressus pusillum, procidit in faciem suam, orans, et dicens: Pater mi, si possibile est, transeat a me calix iste: verumtamen non sicut ego volo, sed sicut tu. Iterum secundo abiit, et oravit, dicens: Pater mi, si non potest hic calix transire nisi bibam illum, fiat voluntas tua.',
+   pt:'Então lhes disse: A minha alma está triste até à morte; ficai aqui e vigiai comigo. E, adiantando-se um pouco, prostrou-se com o rosto em terra, orando e dizendo: Meu Pai, se é possível, passe de mim este cálice; todavia, não se faça como eu quero, mas como tu queres. De novo, pela segunda vez, afastou-se e orou, dizendo: Meu Pai, se este cálice não pode passar sem que eu o beba, faça-se a tua vontade.'},
+  {id:'crucificacao', g:'nt', ref:'Lucas 23, 33-46', tit:'A crucificação',
+   la:'Et postquam venerunt in locum qui vocatur Calvariæ, ibi crucifixerunt eum: et latrones, unum a dextris, et alterum a sinistris. Jesus autem dicebat: Pater, dimitte illis: non enim sciunt quid faciunt. Erat autem fere hora sexta, et tenebræ factæ sunt in universam terram usque in horam nonam. Et clamans voce magna Jesus ait: Pater, in manus tuas commendo spiritum meum. Et hæc dicens, expiravit.',
+   pt:'E, quando chegaram ao lugar chamado Calvário, ali o crucificaram, e aos malfeitores, um à direita e outro à esquerda. E Jesus dizia: Pai, perdoa-lhes, porque não sabem o que fazem. Era já quase a hora sexta, e trevas cobriram toda a terra até à hora nona. E, clamando com voz forte, Jesus disse: Pai, nas tuas mãos entrego o meu espírito. E, dizendo isto, expirou.'},
+  {id:'calvario', g:'nt', ref:'João 19, 25-30', tit:'Junto à cruz: está consumado',
+   la:'Stabant autem juxta crucem Jesu mater ejus, et soror matris ejus, Maria Cleophæ, et Maria Magdalene. Cum vidisset ergo Jesus matrem, et discipulum stantem, quem diligebat, dicit matri suæ: Mulier, ecce filius tuus. Deinde dicit discipulo: Ecce mater tua. Et ex illa hora accepit eam discipulus in sua. Cum ergo accepisset Jesus acetum, dixit: Consummatum est. Et inclinato capite tradidit spiritum.',
+   pt:'Junto à cruz de Jesus estavam sua mãe, e a irmã de sua mãe, Maria de Cléofas, e Maria Madalena. Vendo Jesus sua mãe e, ao lado dela, o discípulo a quem amava, disse à sua mãe: Mulher, eis o teu filho. Depois disse ao discípulo: Eis a tua mãe. E, daquela hora em diante, o discípulo a recebeu como sua. Depois disto, tendo Jesus tomado o vinagre, disse: Está consumado. E, inclinando a cabeça, entregou o espírito.'},
+  {id:'ressurreicao', g:'nt', ref:'Mateus 28, 1-6', tit:'A Ressurreição',
+   la:'Vespere autem sabbati, quæ lucescit in prima sabbati, venit Maria Magdalene, et altera Maria videre sepulchrum. Et ecce terræmotus factus est magnus. Angelus enim Domini descendit de cælo: et accedens revolvit lapidem, et sedebat super eum. Respondens autem angelus dixit mulieribus: Nolite timere vos: scio enim quod Jesum, qui crucifixus est, quæritis. Non est hic: surrexit enim, sicut dixit. Venite, et videte locum ubi positus erat Dominus.',
+   pt:'No fim do sábado, ao amanhecer do primeiro dia da semana, Maria Madalena e a outra Maria foram ver o sepulcro. E eis que houve um grande terremoto, pois um anjo do Senhor desceu do céu e, aproximando-se, revolveu a pedra e sentou-se sobre ela. E o anjo disse às mulheres: Não temais; eu sei que buscais Jesus, que foi crucificado. Não está aqui, pois ressuscitou, como havia dito. Vinde e vede o lugar onde o Senhor fora posto.'},
+  {id:'emaus', g:'nt', ref:'Lucas 24, 28-31', tit:'Os discípulos de Emaús',
+   la:'Et appropinquaverunt castello quo ibant: et ipse se finxit longius ire. Et coegerunt illum, dicentes: Mane nobiscum, quoniam advesperascit, et inclinata est jam dies. Et intravit cum illis. Et factum est, dum recumberet cum eis, accepit panem, et benedixit, ac fregit, et porrigebat illis. Et aperti sunt oculi eorum, et cognoverunt eum: et ipse evanuit ex oculis eorum.',
+   pt:'Aproximaram-se da aldeia para onde iam, e ele fez como quem ia para mais longe. Mas eles o constrangeram, dizendo: Fica conosco, porque já é tarde e o dia declina. E entrou para ficar com eles. E aconteceu que, estando com eles à mesa, tomou o pão, abençoou-o, partiu-o e lho deu. Então se lhes abriram os olhos e o reconheceram; mas ele desapareceu de diante deles.'},
+  {id:'tome', g:'nt', ref:'João 20, 27-29', tit:'Tomé: Senhor meu e Deus meu',
+   la:'Deinde dicit Thomæ: Infer digitum tuum huc, et vide manus meas, et affer manum tuam, et mitte in latus meum: et noli esse incredulus, sed fidelis. Respondit Thomas, et dixit ei: Dominus meus et Deus meus. Dixit ei Jesus: Quia vidisti me, Thoma, credidisti: beati qui non viderunt, et crediderunt.',
+   pt:'Depois disse a Tomé: Põe aqui o teu dedo e vê as minhas mãos; estende a tua mão e mete-a no meu lado; e não sejas incrédulo, mas fiel. Respondeu Tomé e disse-lhe: Senhor meu e Deus meu! Disse-lhe Jesus: Porque me viste, Tomé, creste; bem-aventurados os que não viram e creram.'},
+  {id:'ascensao', g:'nt', ref:'Mateus 28, 18-20', tit:'Ide e ensinai todas as nações',
+   la:'Et accedens Jesus locutus est eis, dicens: Data est mihi omnis potestas in cælo et in terra. Euntes ergo docete omnes gentes: baptizantes eos in nomine Patris, et Filii, et Spiritus Sancti: docentes eos servare omnia quæcumque mandavi vobis. Et ecce ego vobiscum sum omnibus diebus, usque ad consummationem sæculi.',
+   pt:'E, aproximando-se, Jesus falou-lhes, dizendo: Foi-me dado todo o poder no céu e na terra. Ide, pois, e ensinai todas as nações, batizando-as em nome do Pai, do Filho e do Espírito Santo, ensinando-as a guardar tudo o que vos ordenei. E eis que eu estou convosco todos os dias, até à consumação dos séculos.'},
+  {id:'filipenses2', g:'nt', ref:'Filipenses 2, 6-11', tit:'O hino de Cristo',
+   la:'Qui cum in forma Dei esset, non rapinam arbitratus est esse se æqualem Deo: sed semetipsum exinanivit, formam servi accipiens, in similitudinem hominum factus, et habitu inventus ut homo. Humiliavit semetipsum factus obediens usque ad mortem, mortem autem crucis. Propter quod et Deus exaltavit illum, et donavit illi nomen, quod est super omne nomen: ut in nomine Jesu omne genu flectatur cælestium, terrestrium et infernorum, et omnis lingua confiteatur, quia Dominus Jesus Christus in gloria est Dei Patris.',
+   pt:'Ele, que era de condição divina, não considerou como usurpação ser igual a Deus; mas despojou-se de si mesmo, assumindo a condição de servo, tornando-se semelhante aos homens, e, em tudo reconhecido como homem. Humilhou-se a si mesmo, fazendo-se obediente até à morte, e morte de cruz. Por isso, Deus o exaltou soberanamente, e lhe deu o nome que está acima de todo nome; para que, ao nome de Jesus, todo joelho se dobre, no céu, na terra e nos abismos, e toda língua confesse que Jesus Cristo é o Senhor, para a glória de Deus Pai.'},
+  {id:'hebreus11', g:'nt', ref:'Hebreus 11, 1-6', tit:'A fé',
+   la:'Est autem fides sperandarum substantia rerum, argumentum non apparentium. In hac enim testimonium consecuti sunt senes. Fide intelligimus aptata esse sæcula verbo Dei: ut ex invisibilibus visibilia fierent. Sine fide autem impossibile est placere Deo. Credere enim oportet accedentem ad Deum quia est, et inquirentibus se remunerator sit.',
+   pt:'Ora, a fé é a garantia das coisas que se esperam, a prova das realidades que não se veem. Por ela os antigos receberam bom testemunho. Pela fé compreendemos que os mundos foram formados pela palavra de Deus, de modo que do invisível veio a existir o visível. Ora, sem a fé é impossível agradar a Deus. Pois é necessário que aquele que se aproxima de Deus creia que ele existe e que recompensa os que o buscam.'},
+  {id:'joao4', g:'nt', ref:'1 João 4, 7-11', tit:'Deus é amor',
+   la:'Carissimi, diligamus invicem: quoniam caritas ex Deo est. Et omnis qui diligit, ex Deo natus est, et cognoscit Deum. Qui non diligit, non novit Deum: quoniam Deus caritas est. In hoc apparuit caritas Dei in nobis, quoniam Filium suum unigenitum misit Deus in mundum, ut vivamus per eum. In hoc est caritas: non quasi nos dilexerimus Deum, sed quoniam ipse prior dilexit nos, et misit Filium suum propitiationem pro peccatis nostris. Carissimi, si sic Deus dilexit nos, et nos debemus alterutrum diligere.',
+   pt:'Caríssimos, amemo-nos uns aos outros, porque o amor vem de Deus. Todo aquele que ama é nascido de Deus e conhece a Deus. Aquele que não ama não conheceu a Deus, porque Deus é amor. Nisto se manifestou o amor de Deus para conosco: em que Deus enviou ao mundo o seu Filho unigênito, para que vivamos por ele. Nisto está o amor: não que nós tenhamos amado a Deus, mas que ele nos amou primeiro e enviou o seu Filho como propiciação pelos nossos pecados. Caríssimos, se Deus assim nos amou, também nós devemos amar-nos uns aos outros.'}
 ];
 var LITORDER=[
-  {lbl:'Antigo Testamento', ids:['genesis','salmo22','salmo90','salmo129','eclesiastes']},
-  {lbl:'Heróis do Antigo Testamento', ids:['queda','noe','babel','abraaochamado','abraao','jaco','jose','moises','pascoa','marvermelho','mandamentos','jerico','sansao','samuel','daviungido','davigolias','elias','daniel']},
+  {lbl:'Gênesis: origens e patriarcas', ids:['genesis','queda','noe','babel','abraaochamado','abraao','jaco','jose']},
+  {lbl:'Êxodo e a conquista', ids:['moises','pascoa','marvermelho','mandamentos','jerico']},
+  {lbl:'Juízes, reis e profetas', ids:['sansao','samuel','daviungido','davigolias','elias','daniel']},
+  {lbl:'Salmos e sabedoria', ids:['salmo1','salmo22','salmo50','salmo90','salmo102','salmo120','salmo129','eclesiastes','jo19','sabedoria']},
+  {lbl:'Vozes dos profetas', ids:['isaias7','isaias9','isaias40','isaias53','jeremias31','ezequiel37','miqueias5']},
+  {lbl:'Encarnação e infância', ids:['joao1','lc1','magnificat','lc2']},
+  {lbl:'Vida e ministério de Jesus', ids:['batismo','tentacoes','bodas','transfiguracao']},
   {lbl:'Sermão da Montanha', ids:['mt5','mt5sal','mt5inimigos','mt6','mt7','mt7julgar','mt7porta','mt7casa']},
   {lbl:'Parábolas', ids:['semeador','mostarda','tesouro','samaritano','ovelha','prodigo','publicano','rico']},
   {lbl:'Palavras de Jesus', ids:['mt11','mt22','mt25','joao3','joao11','joao13','joao14','joao15']},
-  {lbl:'Evangelho', ids:['lc1','lc2','joao1']},
+  {lbl:'Paixão e Ressurreição', ids:['entrada','ceia','getsemani','crucificacao','calvario','ressurreicao','emaus','tome','ascensao']},
   {lbl:'Atos dos Apóstolos', ids:['pentecostes','comunidade','coxo','estevao','saulo','paulosilas','areopago']},
-  {lbl:'Cartas e Apocalipse', ids:['romanos8','cor13','apo21']}
+  {lbl:'Cartas e Apocalipse', ids:['romanos8','filipenses2','hebreus11','cor13','joao4','apo21']}
+];
+var WEEKS=[
+  {n:1,t:'Criação e a queda',ids:['genesis','queda']},
+  {n:2,t:'Noé e Babel',ids:['noe','babel']},
+  {n:3,t:'O chamado de Abraão',ids:['abraaochamado','abraao']},
+  {n:4,t:'Jacó e José',ids:['jaco','jose']},
+  {n:5,t:'Moisés e a Páscoa',ids:['moises','pascoa']},
+  {n:6,t:'O Mar Vermelho e os Mandamentos',ids:['marvermelho','mandamentos']},
+  {n:7,t:'Jericó e Sansão',ids:['jerico','sansao']},
+  {n:8,t:'Samuel e Davi ungido',ids:['samuel','daviungido']},
+  {n:9,t:'Davi e Golias',ids:['davigolias']},
+  {n:10,t:'Elias e Daniel',ids:['elias','daniel']},
+  {n:11,t:'O justo e o bom pastor',ids:['salmo1','salmo22']},
+  {n:12,t:'Miserere e à sombra do Altíssimo',ids:['salmo50','salmo90']},
+  {n:13,t:'Bendize, ó minha alma',ids:['salmo102']},
+  {n:14,t:'Levanto os olhos e das profundezas',ids:['salmo120','salmo129']},
+  {n:15,t:'Tempo para tudo e o redentor vive',ids:['eclesiastes','jo19']},
+  {n:16,t:'As almas dos justos',ids:['sabedoria']},
+  {n:17,t:'O Emanuel e um menino nos nasceu',ids:['isaias7','isaias9']},
+  {n:18,t:'Consolai o meu povo',ids:['isaias40']},
+  {n:19,t:'O servo sofredor',ids:['isaias53']},
+  {n:20,t:'A nova aliança',ids:['jeremias31']},
+  {n:21,t:'Os ossos secos e de ti, Belém',ids:['ezequiel37','miqueias5']},
+  {n:22,t:'O Verbo se fez carne',ids:['joao1']},
+  {n:23,t:'A Anunciação e o Magnificat',ids:['lc1','magnificat']},
+  {n:24,t:'O Natal',ids:['lc2']},
+  {n:25,t:'Batismo e tentações',ids:['batismo','tentacoes']},
+  {n:26,t:'Caná e a Transfiguração',ids:['bodas','transfiguracao']},
+  {n:27,t:'As bem-aventuranças',ids:['mt5','mt5sal']},
+  {n:28,t:'Amai os inimigos',ids:['mt5inimigos']},
+  {n:29,t:'O Pai-Nosso',ids:['mt6']},
+  {n:30,t:'Pedi e recebereis',ids:['mt7','mt7julgar']},
+  {n:31,t:'A porta estreita e a casa na rocha',ids:['mt7porta','mt7casa']},
+  {n:32,t:'O semeador e a mostarda',ids:['semeador','mostarda']},
+  {n:33,t:'O tesouro e o bom samaritano',ids:['tesouro','samaritano']},
+  {n:34,t:'A ovelha perdida e o filho pródigo',ids:['ovelha','prodigo']},
+  {n:35,t:'O publicano e o rico insensato',ids:['publicano','rico']},
+  {n:36,t:'Vinde a mim e o maior mandamento',ids:['mt11','mt22']},
+  {n:37,t:'O juízo final',ids:['mt25']},
+  {n:38,t:'Nascer de novo e Lázaro',ids:['joao3','joao11']},
+  {n:39,t:'O lava-pés e eu sou o caminho',ids:['joao13','joao14']},
+  {n:40,t:'A videira verdadeira',ids:['joao15']},
+  {n:41,t:'Entrada em Jerusalém e a Última Ceia',ids:['entrada','ceia']},
+  {n:42,t:'Getsêmani e a crucificação',ids:['getsemani','crucificacao']},
+  {n:43,t:'Junto à cruz: está consumado',ids:['calvario']},
+  {n:44,t:'A Ressurreição',ids:['ressurreicao']},
+  {n:45,t:'Emaús e Tomé',ids:['emaus','tome']},
+  {n:46,t:'Ide e ensinai todas as nações',ids:['ascensao']},
+  {n:47,t:'Pentecostes',ids:['pentecostes']},
+  {n:48,t:'A Igreja nascente e o coxo curado',ids:['comunidade','coxo']},
+  {n:49,t:'Estêvão e a conversão de Saulo',ids:['estevao','saulo']},
+  {n:50,t:'Paulo: prisão e Areópago',ids:['paulosilas','areopago']},
+  {n:51,t:'Nada nos separa e o hino de Cristo',ids:['romanos8','filipenses2']},
+  {n:52,t:'A fé, o amor e a nova criação',ids:['hebreus11','cor13','joao4','apo21']},
 ];
 function litById(id){ for(var i=0;i<LITURGIA.length;i++){ if(LITURGIA[i].id===id) return LITURGIA[i]; } return null; }
 var NAVITEMS=[
@@ -1457,6 +1623,9 @@ function ladainhaHTML(){
     return '<p class="prayer" style="margin:.28em 0">'+inv+(r?' <span class="resp">'+r+'</span>':'')+'</p>';
   }).join('');
 }
+var planAll=false;
+function planGet(){ var w=1,f=[]; try{ var a=localStorage.getItem('terco_plano_sem'); if(a){ w=parseInt(a,10)||1; if(w<1)w=1; if(w>52)w=52; } var b=localStorage.getItem('terco_plano_feitas'); if(b){ f=JSON.parse(b)||[]; } }catch(e){} return {w:w,f:f}; }
+function planSet(w,f){ try{ localStorage.setItem('terco_plano_sem',String(w)); localStorage.setItem('terco_plano_feitas',JSON.stringify(f)); }catch(e){} }
 var litSel=null;
 function litPlay(){
   var a=lrefEl(), btn=document.getElementById('litplayBtn');
@@ -1493,8 +1662,26 @@ function liturgiaView(){
     if(!cards) return;
     secs+='<p class="eyebrow litgrp'+(si===0?' first':'')+'">'+esc(sec.lbl)+'</p><div class="devgrid">'+cards+'</div>';
   });
+  var ps=planGet();
+  var wk=WEEKS[ps.w-1]||WEEKS[0];
+  var feitas=(ps.f||[]).length, pct=Math.round(feitas/52*100);
+  var wkcards=wk.ids.map(function(id){ var x=litById(id); return x?card(x):''; }).join('');
+  var jaLida=(ps.f||[]).indexOf(ps.w)>=0;
+  var listaHtml='';
+  if(planAll){ listaHtml='<div class="planolist">'+WEEKS.map(function(w){ var d=(ps.f||[]).indexOf(w.n)>=0, cur=w.n===ps.w; return '<button class="planowk'+(cur?' cur':'')+(d?' done':'')+'" data-act="plan-week" data-k="'+w.n+'"><span class="pwn">'+(d?'✓':w.n)+'</span><span class="pwt">'+esc(w.t)+'</span></button>'; }).join('')+'</div>'; }
+  var plano='<section class="planobox">'+
+    '<div class="planohd"><div><p class="eyebrow planoeye">Plano de 1 ano</p><div class="planoh">Semana '+ps.w+' de 52</div></div>'+
+    '<button class="planoall" data-act="plan-all">'+(planAll?'Fechar':'Ver todas')+'</button></div>'+
+    '<div class="planobar"><i style="width:'+pct+'%"></i></div>'+
+    '<p class="planoprog">'+feitas+' de 52 semanas lidas</p>'+
+    '<p class="planotema">'+esc(wk.t)+'</p>'+
+    '<div class="devgrid">'+wkcards+'</div>'+
+    '<button class="btn'+(jaLida?' ghost':'')+'" data-act="plan-mark">'+(jaLida?'✓ Semana lida — ir para a próxima':'Marcar semana como lida')+'</button>'+
+    listaHtml+
+    '</section>';
   app.innerHTML='<div class="top"><button class="exit" data-act="home" aria-label="Voltar ao início">✕</button><p class="eyebrow" style="flex:1;align-self:center">Liturgia</p></div>'+
     '<div class="scroll">'+
+    plano+
     '<p class="note litintro">Passagens marcantes da Bíblia em latim (Vulgata) com tradução. Toque para ler e ouvir.</p>'+
     secs+
     '</div>';
@@ -2975,6 +3162,9 @@ app.addEventListener('click', function(e){
   if(a==='lit-sel'){ litSel=t.dataset.k; RSCROLL=0; render(); return; }
   if(a==='lit-back'){ litSel=null; RSCROLL=0; render(); return; }
   if(a==='litplay'){ litPlay(); return; }
+  if(a==='plan-all'){ planAll=!planAll; render(); return; }
+  if(a==='plan-week'){ var w=parseInt(t.dataset.k,10)||1; var ps=planGet(); planSet(w,ps.f); planAll=false; RSCROLL=0; render(); return; }
+  if(a==='plan-mark'){ var ps2=planGet(); var f=(ps2.f||[]).slice(); if(f.indexOf(ps2.w)<0) f.push(ps2.w); var nw=ps2.w; for(var pi=1;pi<=52;pi++){ var c=((ps2.w-1+pi)%52)+1; if(f.indexOf(c)<0){ nw=c; break; } } planSet(nw,f); render(); return; }
   if(a==='go-historico'){ S.view='historico'; render(); return; }
   if(a==='tg-comunhao'){ S.finals.comunhao=!S.finals.comunhao; if(S.finals.comunhao) S.finals.comunhaoEnxuta=false; save(); settingsView(); return; }
   if(a==='tg-comunhao-enxuta'){ S.finals.comunhaoEnxuta=!S.finals.comunhaoEnxuta; if(S.finals.comunhaoEnxuta) S.finals.comunhao=false; save(); settingsView(); return; }
