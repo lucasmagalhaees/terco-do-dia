@@ -132,8 +132,8 @@ test('liturgia: 60 passagens, seções temáticas e lookup por id', () => {
   assert.strictEqual(w.litById('pentecostes').tit, 'Pentecostes');
   assert.strictEqual(w.litById('mandamentos').tit, 'Os Dez Mandamentos');
   assert.strictEqual(w.litById('jose').tit, 'José e seus irmãos');
-  // seção dos heróis começa pelo Gênesis (ordem cronológica)
-  assert.strictEqual(w.LITORDER.find(s => s.lbl === 'Heróis do Antigo Testamento').ids[0], 'queda');
+  // o AT narrativo abre com a queda, em ordem cronológica
+  assert.strictEqual(w.LITORDER.find(s => s.lbl === 'Gênesis: origens e patriarcas').ids[0], 'queda');
   assert.strictEqual(w.litById('inexistente'), null);
   // ids únicos
   const ids = w.LITURGIA.map(x => x.id);
@@ -145,8 +145,12 @@ test('liturgia: 60 passagens, seções temáticas e lookup por id', () => {
   inOrder.forEach(id => assert.ok(w.litById(id), 'LITORDER id inexistente: ' + id));
   ids.forEach(id => assert.ok(inOrder.indexOf(id) >= 0, 'passagem fora de LITORDER: ' + id));
   assert.ok(w.LITORDER.some(s => s.lbl === 'Parábolas'));
-  assert.ok(w.LITORDER.some(s => s.lbl === 'Heróis do Antigo Testamento'));
+  assert.ok(w.LITORDER.some(s => s.lbl === 'Gênesis: origens e patriarcas'));
+  assert.ok(w.LITORDER.some(s => s.lbl === 'Êxodo e a conquista'));
+  assert.ok(w.LITORDER.some(s => s.lbl === 'Juízes, reis e profetas'));
   assert.ok(w.LITORDER.some(s => s.lbl === 'Atos dos Apóstolos'));
+  // nenhuma seção fica grande demais (<= 10 passagens)
+  w.LITORDER.forEach(s => assert.ok(s.ids.length <= 10, 'seção muito cheia: ' + s.lbl));
 });
 
 test('stepStd: essencial x opcional no terço padrão', () => {

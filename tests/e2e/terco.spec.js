@@ -252,7 +252,9 @@ test('liturgia: abre a aba, lista 60 passagens e lê uma com áudio', async ({ p
   await page.locator('.navitem[aria-label="Passagens da Bíblia em latim"]').click();
   await expect(page.locator('.litcard')).toHaveCount(60);
   await expect(page.locator('.litgrp', { hasText: 'Parábolas' })).toHaveCount(1);
-  await expect(page.locator('.litgrp', { hasText: 'Heróis do Antigo Testamento' })).toHaveCount(1);
+  await expect(page.locator('.litgrp', { hasText: 'Gênesis: origens e patriarcas' })).toHaveCount(1);
+  await expect(page.locator('.litgrp', { hasText: 'Êxodo e a conquista' })).toHaveCount(1);
+  await expect(page.locator('.litgrp', { hasText: 'Juízes, reis e profetas' })).toHaveCount(1);
   await expect(page.locator('.litgrp', { hasText: 'Atos dos Apóstolos' })).toHaveCount(1);
   await page.locator('.litcard', { hasText: 'Daniel na cova dos leões' }).click();
   await expect(page.locator('.litname')).toHaveText('Daniel na cova dos leões');
