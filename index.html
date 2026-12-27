@@ -1445,7 +1445,9 @@ var NAVITEMS=[
 ];
 var NAVVIEWS={home:1,devocoes:1,liturgia:1,album:1,calendar:1,learn:1,settings:1};
 function navBar(){
-  return '<nav class="navbar" aria-label="Navegação principal">'+NAVITEMS.map(function(it){
+  return '<nav class="navbar" aria-label="Navegação principal">'+NAVITEMS.filter(function(it){
+    return it.v!=='devocoes' || S.showDevo;
+  }).map(function(it){
     var on=(S.view===it.v);
     return '<button class="navitem" data-act="'+it.act+'" aria-label="'+it.aria+'"'+(on?' aria-current="page"':'')+'>'+
       it.ic+'<span class="nlbl">'+it.lbl+'</span></button>';
@@ -1476,7 +1478,7 @@ var KEY = 'terco-do-dia-v1';
 var now = new Date();
 var todayKey = now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
 var todaySet = BY_DAY[now.getDay()];
-var S = { lang:'pt', set:todaySet, view:'home', i:0, c:0, day:todayKey, started:false, auto:false, notif:false, voice:'m', say:false, vrate:1, theme:'auto', remTime:'20:10', timeLock:true, pace:1.2, log:[], setsDone:{}, rosDone:false, santos:{}, mode:'terco', learnSet:'ave', li:0, missas:[], calYM:null, nudgeHid:null, fontScale:1, intentions:{}, finals:{ladainha:false, miguel:false, patricio:false, comunhao:false, comunhaoEnxuta:false, trindade:false, purgLonga:false}, jacs:[], family:false, devo:null, novena:null, setDays:{}, haptic:true, tint:'auto', achSeen:[], rite:'atual' };
+var S = { lang:'pt', set:todaySet, view:'home', i:0, c:0, day:todayKey, started:false, auto:false, notif:false, voice:'m', say:false, vrate:1, theme:'auto', remTime:'20:10', timeLock:true, pace:1.2, log:[], setsDone:{}, rosDone:false, santos:{}, mode:'terco', learnSet:'ave', li:0, missas:[], calYM:null, nudgeHid:null, fontScale:1, intentions:{}, finals:{ladainha:false, miguel:false, patricio:false, comunhao:false, comunhaoEnxuta:false, trindade:false, purgLonga:false}, jacs:[], family:false, devo:null, novena:null, setDays:{}, haptic:true, tint:'auto', achSeen:[], rite:'atual', showDevo:false };
 var PENDING_ACH=[];
 function confetti(){
   if(RM) return;
@@ -1519,6 +1521,7 @@ function load(){
     if(typeof o.family==='boolean') S.family = o.family;
     if(o.novena) S.novena = o.novena;
     if(o.rite==='tradicional'||o.rite==='atual') S.rite=o.rite;
+    if(typeof o.showDevo==='boolean') S.showDevo=o.showDevo;
     todaySet = byDayArr()[new Date().getDay()];  /* mistério do dia respeita o rito */
     if(o.day === todayKey && o.started && SETS[o.set]){
       S.set=o.set; S.i=o.i||0; S.c=o.c||0; S.started=true;
@@ -1528,7 +1531,7 @@ function load(){
   }catch(e){}
 }
 function save(){
-  try{ localStorage.setItem(KEY, JSON.stringify({lang:S.lang,theme:S.theme,notif:S.notif,voice:S.voice,say:S.say,vrate:S.vrate,remTime:S.remTime,timeLock:S.timeLock,pace:S.pace,log:S.log,missas:S.missas,nudgeHid:S.nudgeHid,setsDone:S.setsDone,rosDone:S.rosDone,santos:S.santos,mode:S.mode,set:S.set,i:S.i,c:S.c,day:S.day,started:S.started,fontScale:S.fontScale,intentions:S.intentions,finals:S.finals,jacs:S.jacs,family:S.family,novena:S.novena,setDays:S.setDays,haptic:S.haptic,tint:S.tint,achSeen:S.achSeen,rite:S.rite})); }catch(e){}
+  try{ localStorage.setItem(KEY, JSON.stringify({lang:S.lang,theme:S.theme,notif:S.notif,voice:S.voice,say:S.say,vrate:S.vrate,remTime:S.remTime,timeLock:S.timeLock,pace:S.pace,log:S.log,missas:S.missas,nudgeHid:S.nudgeHid,setsDone:S.setsDone,rosDone:S.rosDone,santos:S.santos,mode:S.mode,set:S.set,i:S.i,c:S.c,day:S.day,started:S.started,fontScale:S.fontScale,intentions:S.intentions,finals:S.finals,jacs:S.jacs,family:S.family,novena:S.novena,setDays:S.setDays,haptic:S.haptic,tint:S.tint,achSeen:S.achSeen,rite:S.rite,showDevo:S.showDevo})); }catch(e){}
 }
 
 var ROSARIO_FULL=['gozosos','luminosos','dolorosos','gloriosos'];
@@ -2666,6 +2669,9 @@ function settingsView(){
     '<p class="eyebrow label">Vibração nas contas</p>'+
     '<div class="stack"><button class="btn ghost'+(S.haptic?' on':'')+'" data-act="tg-haptic">Vibrar a cada Ave Maria: '+(S.haptic?'sim':'não')+'</button></div>'+
     '<p class="note" style="margin:6px 0 0;font-size:.85rem">Um toque curto a cada conta, pra rezar sem olhar. Funciona no Android; o iPhone não permite vibração em apps web.</p>'+
+    '<p class="eyebrow label">Abas</p>'+
+    '<div class="stack"><button class="btn ghost'+(S.showDevo?' on':'')+'" data-act="tg-devo">Mostrar a aba Devoções: '+(S.showDevo?'sim':'não')+'</button></div>'+
+    '<p class="note" style="margin:6px 0 0;font-size:.85rem">A novena e o terço de devoções. Desligada, some da barra de baixo pra dar mais espaço.</p>'+
     '<p class="eyebrow label">Lembrete diário</p>'+
     '<p class="note" style="margin:0 0 8px">Horário: ajuste no relógio do topo da tela.</p>'+
     '<div class="stack"><button class="btn ghost" data-act="ics">Adicionar ao calendário</button>'+
@@ -3085,7 +3091,7 @@ function render(){
   applyTheme();
   applyAccent();
   document.documentElement.style.setProperty('--fs', S.fontScale||1);
-  if(S.view==='home') home(); else if(S.view==='pray'){ pray(); schedule(); } else if(S.view==='angelus') angelusView(); else if(S.view==='album') albumView(); else if(S.view==='learn') learnView(); else if(S.view==='calendar') calendarView(); else if(S.view==='settings') settingsView(); else if(S.view==='devocoes') devocoesView(); else if(S.view==='liturgia') liturgiaView(); else if(S.view==='historico') historicoView(); else done();
+  if(S.view==='home') home(); else if(S.view==='pray'){ pray(); schedule(); } else if(S.view==='angelus') angelusView(); else if(S.view==='album') albumView(); else if(S.view==='learn') learnView(); else if(S.view==='calendar') calendarView(); else if(S.view==='settings') settingsView(); else if(S.view==='devocoes'){ if(S.showDevo) devocoesView(); else { S.view='home'; home(); } } else if(S.view==='liturgia') liturgiaView(); else if(S.view==='historico') historicoView(); else done();
   app.insertAdjacentHTML('afterbegin', clockBar());
   if(NAVVIEWS[S.view]) app.insertAdjacentHTML('beforeend', navBar());
   if(SHEET) renderSheet();
@@ -3169,6 +3175,7 @@ app.addEventListener('click', function(e){
   if(a==='tg-comunhao'){ S.finals.comunhao=!S.finals.comunhao; if(S.finals.comunhao) S.finals.comunhaoEnxuta=false; save(); settingsView(); return; }
   if(a==='tg-comunhao-enxuta'){ S.finals.comunhaoEnxuta=!S.finals.comunhaoEnxuta; if(S.finals.comunhaoEnxuta) S.finals.comunhao=false; save(); settingsView(); return; }
   if(a==='tg-trindade'){ S.finals.trindade=!S.finals.trindade; save(); settingsView(); return; }
+  if(a==='tg-devo'){ S.showDevo=!S.showDevo; if(!S.showDevo && S.view==='devocoes') S.view='home'; save(); settingsView(); return; }
   if(a==='tg-purglonga'){ S.finals.purgLonga=!S.finals.purgLonga; save(); settingsView(); return; }
   if(a.indexOf('jackit-')===0){ var kid=a.slice(7); var kit=JAC_KITS.filter(function(k){ return k.id===kid; })[0]; if(kit){ S.jacs = jacSameSel(S.jacs,kit.ids) ? [] : kit.ids.slice(); save(); settingsView(); } return; }
   if(a==='jac-toggle-list'){ jacListOpen=!jacListOpen; settingsView(); return; }

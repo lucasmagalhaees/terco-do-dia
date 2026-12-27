@@ -187,6 +187,18 @@ test('plano de 1 ano: 52 semanas cobrem todo o acervo e progresso persiste', () 
   assert.strictEqual(w.planGet().w, 1);
 });
 
+test('navbar: aba Devoções oculta por padrão e ativável por S.showDevo', () => {
+  const w = freshWindow();
+  assert.strictEqual(w.S.showDevo, false);
+  let nav = w.navBar();
+  assert.ok(nav.indexOf('go-devocoes') < 0, 'Devoções não deveria aparecer por padrão');
+  assert.ok((nav.match(/class="navitem"/g) || []).length === 5, 'deveria ter 5 abas por padrão');
+  w.S.showDevo = true;
+  nav = w.navBar();
+  assert.ok(nav.indexOf('go-devocoes') >= 0, 'Devoções deveria aparecer quando ligada');
+  assert.ok((nav.match(/class="navitem"/g) || []).length === 6, 'deveria ter 6 abas com Devoções');
+});
+
 test('stepStd: essencial x opcional no terço padrão', () => {
   const w = freshWindow();
   w.S.devo = null; w.S.mode = 'terco'; w.S.set = 'gozosos'; w.STEPS = w.build();
@@ -628,7 +640,8 @@ test('ajustes no topo: engrenagem no relógio abre ajustes; sem aba na navbar', 
   assert.ok(w.document.querySelector('.clkgear[data-act="go-settings"]'), 'engrenagem no topo');
   const labels = [...w.document.querySelectorAll('.navitem')].map(n=>n.getAttribute('aria-label'));
   assert.ok(!labels.some(l=>/Ajustes/.test(l)), 'Ajustes não é mais aba');
-  assert.strictEqual(w.document.querySelectorAll('.navitem').length, 6);
+  assert.strictEqual(w.document.querySelectorAll('.navitem').length, 5);
+  assert.ok(!labels.some(l=>/Devoções/.test(l)), 'Devoções oculta por padrão');
   assert.ok(labels.some(l=>/Liturgia|Bíblia/.test(l)), 'Liturgia é aba');
 });
 

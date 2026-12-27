@@ -199,6 +199,7 @@ test('ajustes: tamanho do texto maior aplica escala', async ({ page }) => {
 
 test('devoções: começa o Terço da Divina Misericórdia', async ({ page }) => {
   await page.goto(url);
+  await page.evaluate(() => { S.showDevo = true; render(); });
   await page.locator('.navitem[aria-label="Devoções"]').click();
   await page.getByRole('button', { name: /Divina Misericórdia/ }).click();
   expect(await page.evaluate(() => window.S.devo)).toBe('misericordia');
@@ -233,18 +234,44 @@ test('orações finais: kit Invocações distribui as invocações e São Patrí
 
 test('devoções: começa o Exame de Consciência', async ({ page }) => {
   await page.goto(url);
+  await page.evaluate(() => { S.showDevo = true; render(); });
   await page.locator('.navitem[aria-label="Devoções"]').click();
   await page.getByRole('button', { name: /Exame de Consciência/ }).click();
   expect(await page.evaluate(() => window.S.devo)).toBe('exame');
   expect(await page.evaluate(() => window.STEPS.length)).toBe(10);
 });
 
-test('navegação: 6 abas, sem Missal', async ({ page }) => {
+test('navegação: 5 abas por padrão, sem Missal', async ({ page }) => {
   await page.goto(url);
-  await expect(page.locator('.navitem')).toHaveCount(6);
+  await expect(page.locator('.navitem')).toHaveCount(5);
   await expect(page.locator('.navitem[aria-label="Ordinário da Missa"]')).toHaveCount(0);
   const labels = await page.locator('.navitem .nlbl').allTextContents();
-  expect(labels).toEqual(['Terço', 'Devoções', 'Liturgia', 'Santos', 'Calendário', 'Aprender']);
+  expect(labels).toEqual(['Terço', 'Liturgia', 'Santos', 'Calendário', 'Aprender']);
+});
+
+test('devoções: aba oculta por padrão, ativável nos ajustes', async ({ page }) => {
+  await page.goto(url);
+  // por padrão não aparece na barra
+  await expect(page.locator('.navitem .nlbl', { hasText: 'Devoções' })).toHaveCount(0);
+  // liga nos ajustes (a tela de ajustes não tem navbar; o botão alterna o rótulo)
+  await page.evaluate(() => { S.view = 'settings'; render(); });
+  await page.locator('[data-act="tg-devo"]').click();
+  await expect(page.locator('[data-act="tg-devo"]')).toContainText('sim');
+  // volta ao Terço: agora aparece a 6ª aba
+  await page.evaluate(() => { S.view = 'home'; render(); });
+  await expect(page.locator('.navitem')).toHaveCount(6);
+  await expect(page.locator('.navitem .nlbl', { hasText: 'Devoções' })).toHaveCount(1);
+  // abre a aba e funciona
+  await page.locator('.navitem[aria-label="Devoções"]').click();
+  await expect(page.locator('.top .eyebrow', { hasText: 'Devoções' })).toBeVisible();
+  // desliga de novo -> some e fica salvo no localStorage
+  await page.evaluate(() => { S.view = 'settings'; render(); });
+  await page.locator('[data-act="tg-devo"]').click();
+  await expect(page.locator('[data-act="tg-devo"]')).toContainText('não');
+  await page.evaluate(() => { S.view = 'home'; render(); });
+  await expect(page.locator('.navitem')).toHaveCount(5);
+  const salvo = await page.evaluate(() => JSON.parse(localStorage.getItem(KEY)).showDevo);
+  expect(salvo).toBe(false);
 });
 
 test('liturgia: abre a aba, lista 90 passagens e lê uma com áudio', async ({ page }) => {
