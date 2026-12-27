@@ -250,7 +250,8 @@ test('navegação: 6 abas, sem Missal', async ({ page }) => {
 test('liturgia: abre a aba, lista 22 passagens e lê uma com áudio', async ({ page }) => {
   await page.goto(url);
   await page.locator('.navitem[aria-label="Passagens da Bíblia em latim"]').click();
-  await expect(page.locator('.litcard')).toHaveCount(22);
+  await expect(page.locator('.litcard')).toHaveCount(35);
+  await expect(page.locator('.litgrp', { hasText: 'Parábolas' })).toHaveCount(1);
   await page.locator('.litcard', { hasText: 'Hino à caridade' }).click();
   await expect(page.locator('.litname')).toHaveText('Hino à caridade');
   await expect(page.locator('.litla')).toContainText('caritatem');
