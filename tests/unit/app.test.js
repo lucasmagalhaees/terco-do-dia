@@ -199,6 +199,47 @@ test('navbar: aba Devoções oculta por padrão e ativável por S.showDevo', () 
   assert.ok((nav.match(/class="navitem"/g) || []).length === 6, 'deveria ter 6 abas com Devoções');
 });
 
+test('Evangelho de João: 21 capítulos em latim, flags de áudio e lookup', () => {
+  const w = freshWindow();
+  assert.strictEqual(w.JOAO.length, 21);
+  w.JOAO.forEach((ch, i) => {
+    assert.strictEqual(ch.n, i + 1, 'capítulo numerado errado');
+    assert.ok(Array.isArray(ch.v) && ch.v.length >= 1, 'capítulo sem versículos: ' + ch.n);
+    ch.v.forEach(v => { assert.ok(v.length === 2 && typeof v[1] === 'string' && v[1].length > 3, 'versículo malformado em ' + ch.n); });
+    assert.ok(ch.a === 0 || ch.a === 1, 'flag de áudio inválida');
+  });
+  // totais de versículos conhecidos do Evangelho de João
+  assert.strictEqual(w.JOAO[0].v.length, 51); // cap 1
+  assert.strictEqual(w.JOAO[2].v.length, 36); // cap 3 (Nicodemos)
+  assert.strictEqual(w.JOAO.reduce((s, c) => s + c.v.length, 0), 879);
+  // primeiro versículo exato (Vulgata)
+  assert.strictEqual(w.JOAO[0].v[0][0], '1');
+  assert.ok(w.JOAO[0].v[0][1].indexOf('In principio erat Verbum') === 0);
+  // capítulos com áudio: 1-13 e 16-20 (18); sem áudio: 14, 15, 21
+  const comAudio = w.JOAO.filter(c => c.a === 1).map(c => c.n);
+  assert.strictEqual(comAudio.length, 18);
+  [14, 15, 21].forEach(n => assert.strictEqual(w.joaoChap(n).a, 0, 'cap ' + n + ' não deveria ter áudio'));
+  [1, 13, 16, 20].forEach(n => assert.strictEqual(w.joaoChap(n).a, 1, 'cap ' + n + ' deveria ter áudio'));
+  assert.strictEqual(w.joaoChap(99), null);
+});
+
+test('Evangelho de João: leitor renderiza lista, capítulo e botão de áudio', () => {
+  const w = freshWindow();
+  w.S.view = 'joao'; w.joaoSel = null; w.render();
+  assert.strictEqual(w.document.querySelectorAll('.joaocap').length, 21);
+  assert.strictEqual(w.document.querySelectorAll('.joadot').length, 18); // marcador de áudio
+  // capítulo com áudio mostra botão
+  w.joaoSel = 1; w.render();
+  assert.ok(w.document.getElementById('joaoplayBtn'), 'cap 1 deveria ter botão de áudio');
+  assert.ok(w.document.querySelector('.joabody').textContent.indexOf('In principio') >= 0);
+  // capítulo sem áudio não mostra botão
+  w.joaoSel = 15; w.render();
+  assert.ok(!w.document.getElementById('joaoplayBtn'), 'cap 15 não deveria ter botão de áudio');
+  // card de entrada aparece na aba Liturgia
+  w.S.view = 'liturgia'; w.joaoSel = null; w.render();
+  assert.strictEqual(w.document.querySelectorAll('.joaobox').length, 1);
+});
+
 test('stepStd: essencial x opcional no terço padrão', () => {
   const w = freshWindow();
   w.S.devo = null; w.S.mode = 'terco'; w.S.set = 'gozosos'; w.STEPS = w.build();

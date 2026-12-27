@@ -339,6 +339,32 @@ test('plano de 1 ano: box no topo, marcar semana avança e salva progresso', asy
   expect(JSON.parse(salvo.feitas)).toContain(1);
 });
 
+test('Evangelho de João: abre o leitor, lê um capítulo com áudio e um só-texto', async ({ page }) => {
+  await page.goto(url);
+  await page.locator('.navitem[aria-label="Passagens da Bíblia em latim"]').click();
+  await page.locator('.joaobox').click();
+  await expect(page.locator('.joaocap')).toHaveCount(21);
+  await expect(page.locator('.joadot')).toHaveCount(18);
+  // capítulo 1 (com áudio)
+  await page.getByText('João 1', { exact: true }).click();
+  await expect(page.locator('.litname')).toHaveText('Caput 1');
+  await expect(page.locator('.joabody')).toContainText('In principio erat Verbum');
+  await expect(page.locator('#joaoplayBtn')).toBeVisible();
+  const dur = await page.evaluate(() => new Promise(res => {
+    const a = new Audio('audio/lit/joao/joao1.mp3');
+    a.addEventListener('loadedmetadata', () => res(a.duration));
+    a.addEventListener('error', () => res(-1));
+    a.load(); setTimeout(() => res(0), 5000);
+  }));
+  expect(dur).toBeGreaterThan(60);
+  // volta e abre o capítulo 15 (só texto, sem botão de áudio)
+  await page.locator('[data-act="joao-back"]').click();
+  await page.getByText('João 15', { exact: true }).click();
+  await expect(page.locator('.litname')).toHaveText('Caput 15');
+  await expect(page.locator('.joabody')).toContainText('Ego sum vitis vera');
+  await expect(page.locator('#joaoplayBtn')).toHaveCount(0);
+});
+
 test('reza: swipe para a esquerda avança a oração', async ({ page }) => {
   await page.goto(url);
   await page.getByRole('button', { name: 'Começar o terço' }).click();
