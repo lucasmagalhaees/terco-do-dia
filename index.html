@@ -278,6 +278,18 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .litseclbl{font-family:var(--display);color:var(--liturgy);font-size:.92rem;margin:0 0 2px}
 .littit2{color:var(--muted);font-size:.85rem;font-style:italic;margin:0 0 6px}
 .litref2{color:var(--accent);font-style:italic;margin:0 0 6px}
+.litintro{margin:2px 0 16px}
+.litgrp{margin:16px 0 8px}
+.litgrp.first{margin-top:4px}
+.litcard .dvt{font-family:var(--display)}
+.litref{color:var(--accent);margin:0 0 4px}
+.litname{font-family:var(--display);font-size:clamp(1.5rem,6.2vw,1.95rem);line-height:1.15;margin:0 0 16px}
+.litouvir{display:inline-flex;width:auto;margin:0 0 20px}
+.litla{font-size:clamp(1.18rem,4.6vw,1.4rem);line-height:1.62;margin:0 0 2px;max-width:34rem}
+.litrule{height:1px;background:var(--line);margin:20px 0}
+.litptlbl{margin:0 0 6px}
+.litpt{color:var(--muted);font-size:clamp(1.02rem,4vw,1.16rem);line-height:1.64;max-width:34rem}
+.litsrc{color:var(--muted);font-size:.74rem;font-style:italic;margin:18px 0 0}
 .littexto{margin:0;line-height:1.6}
 .litsay{float:right;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-size:.78rem;color:var(--accent);min-height:32px}
 .litsay.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
@@ -377,10 +389,10 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .done-seal{animation:risein .5s .42s ease both}
 @media (prefers-reduced-motion: reduce){ #app.vin{animation:none} .btn:not(.ghost),.navbtn,.chip,.pbtn,.mini,.cnav,.seg button,.btn.ghost,.exit{transition:none} .ros .lit .bd,.done-emblem,.done-screen .eyebrow,.amen,.done-screen .rule,.done-screen .prayer,.done-seal{animation:none} .eq i{animation:none;transform:scaleY(.6)} }
 /* Barra de navegação inferior (tab bar) — some durante a reza */
-.navbar{display:flex;gap:4px;flex:0 0 auto;border-top:1px solid var(--line);margin:8px -4px 0;padding:9px 0 3px;background:var(--bg)}
-.navitem{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;border:0;background:none;border-radius:15px;padding:9px 2px;color:var(--muted);transition:color .18s ease,background .18s ease,transform .12s ease}
-.navitem svg{width:27px;height:27px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.navitem .nlbl{font-family:var(--display);font-size:11px;letter-spacing:.06em;text-transform:uppercase;line-height:1;white-space:nowrap}
+.navbar{display:flex;gap:1px;flex:0 0 auto;border-top:1px solid var(--line);margin:8px -6px 0;padding:9px 0 3px;background:var(--bg)}
+.navitem{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:60px;border:0;background:none;border-radius:13px;padding:8px 0;color:var(--muted);transition:color .18s ease,background .18s ease,transform .12s ease}
+.navitem svg{width:24px;height:24px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.navitem .nlbl{font-family:var(--display);font-size:9px;letter-spacing:.02em;text-transform:uppercase;line-height:1;white-space:nowrap}
 .navitem[aria-current="page"]{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .navitem[aria-current="page"] .nlbl{font-weight:600}
 .navitem:active{transform:scale(.93)}
@@ -1061,14 +1073,86 @@ var IC_LEARN='<svg viewBox="0 0 24 24"><path d="M12 7.2C10.3 5.7 7.7 5.2 4.6 5.7
 var IC_GEAR='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.4v2.3M12 18.3v2.3M4.4 7.6l2 1.15M17.6 15.25l2 1.15M4.4 16.4l2-1.15M17.6 8.75l2-1.15"/></svg>';
 var IC_MISSAL='<svg viewBox="0 0 24 24"><path d="M12 6.4C10.3 5.2 7.9 4.8 5 5.2v13c2.9-.4 5.3 0 7 1.2 1.7-1.2 4.1-1.6 7-1.2v-13c-2.9-.4-5.3 0-7 1.2Z"/><path d="M12 6.4V19.4M12 9.3v3M10.5 10.8h3"/></svg>';
 var IC_DEVO='<svg viewBox="0 0 24 24"><path d="M12 3c.9 2.5 2 3.9 3.3 5.4C16.6 9.9 17.5 11.5 17.5 13.5a5.5 5.5 0 0 1-11 0c0-1.7.7-3 1.8-4.1"/><path d="M12 13.3c1.1 0 1.9.8 1.9 1.9a1.9 1.9 0 0 1-3.8 0c0-.7.4-1.3 1-1.6"/></svg>';
+var IC_SCROLL='<svg viewBox="0 0 24 24"><path d="M6 3h9a2 2 0 0 1 2 2v13a3 3 0 0 0 3 3H9a3 3 0 0 1-3-3V3z"/><path d="M6 3a2 2 0 0 0-2 2v2h2"/><path d="M9.5 8h5M9.5 11h5M9.5 14h3"/></svg>';
+/* Passagens bíblicas em latim — Vulgata Clementina (domínio público). Tradução PT própria, fiel ao latim. */
+var LITURGIA=[
+  {id:'genesis', g:'at', ref:'Gênesis 1, 1-5', tit:'A Criação',
+   la:'In principio creavit Deus cælum et terram. Terra autem erat inanis et vacua, et tenebræ erant super faciem abyssi: et spiritus Dei ferebatur super aquas. Dixitque Deus: Fiat lux. Et facta est lux. Et vidit Deus lucem quod esset bona: et divisit lucem ac tenebras. Appellavitque lucem Diem, et tenebras Noctem: factumque est vespere et mane, dies unus.',
+   pt:'No princípio, Deus criou o céu e a terra. A terra, porém, estava informe e vazia, e as trevas cobriam a face do abismo; e o Espírito de Deus pairava sobre as águas. E Deus disse: Faça-se a luz. E a luz foi feita. E Deus viu que a luz era boa; e separou a luz das trevas. E chamou à luz Dia, e às trevas Noite; e do entardecer e do amanhecer se fez o dia primeiro.'},
+  {id:'salmo22', g:'at', ref:'Salmo 22 (23)', tit:'O Senhor é meu pastor',
+   la:'Dominus regit me, et nihil mihi deerit: in loco pascuæ ibi me collocavit. Super aquam refectionis educavit me; animam meam convertit. Deduxit me super semitas justitiæ, propter nomen suum. Nam etsi ambulavero in medio umbræ mortis, non timebo mala, quoniam tu mecum es. Virga tua, et baculus tuus, ipsa me consolata sunt. Parasti in conspectu meo mensam, adversus eos qui tribulant me. Impinguasti in oleo caput meum; et calix meus inebrians quam præclarus est! Et misericordia tua subsequetur me omnibus diebus vitæ meæ; et ut inhabitem in domo Domini in longitudinem dierum.',
+   pt:'O Senhor me governa, e nada me faltará: num lugar de pastagens ali me colocou. Conduziu-me junto às águas refrescantes, restaurou a minha alma. Guiou-me pelas sendas da justiça, por amor do seu nome. Ainda que eu caminhe pelo meio da sombra da morte, não temerei mal algum, porque tu estás comigo. A tua vara e o teu cajado, eles me consolaram. Preparaste diante de mim uma mesa, contra os que me atribulam. Ungiste com óleo a minha cabeça, e quão esplêndido é o meu cálice que me inebria! E a tua misericórdia me seguirá todos os dias da minha vida, para que eu habite na casa do Senhor por longos dias.'},
+  {id:'salmo90', g:'at', ref:'Salmo 90 (91), 1-6.11-12', tit:'À sombra do Altíssimo',
+   la:'Qui habitat in adjutorio Altissimi, in protectione Dei cæli commorabitur. Dicet Domino: Susceptor meus es tu, et refugium meum; Deus meus, sperabo in eum. Quoniam ipse liberavit me de laqueo venantium, et a verbo aspero. Scapulis suis obumbrabit tibi, et sub pennis ejus sperabis. Scuto circumdabit te veritas ejus: non timebis a timore nocturno, a sagitta volante in die, a negotio perambulante in tenebris, ab incursu, et dæmonio meridiano. Quoniam angelis suis mandavit de te, ut custodiant te in omnibus viis tuis. In manibus portabunt te, ne forte offendas ad lapidem pedem tuum.',
+   pt:'Aquele que habita sob o auxílio do Altíssimo permanecerá à proteção do Deus do céu. Dirá ao Senhor: Tu és o meu amparo e o meu refúgio; meu Deus, nele esperarei. Porque ele me livrou do laço dos caçadores e da palavra áspera. Com os seus ombros te fará sombra, e sob as suas asas esperarás. A sua verdade te cercará como um escudo: não temerás o terror noturno, nem a seta que voa de dia, nem o mal que anda nas trevas, nem o ataque do demônio do meio-dia. Porque deu ordens a seu respeito aos seus anjos, para que te guardem em todos os teus caminhos. Nas suas mãos te levarão, para que o teu pé não tropece em alguma pedra.'},
+  {id:'salmo129', g:'at', ref:'Salmo 129 (130)', tit:'Das profundezas',
+   la:'De profundis clamavi ad te, Domine; Domine, exaudi vocem meam. Fiant aures tuæ intendentes in vocem deprecationis meæ. Si iniquitates observaveris, Domine, Domine, quis sustinebit? Quia apud te propitiatio est; et propter legem tuam sustinui te, Domine. Sustinuit anima mea in verbo ejus: speravit anima mea in Domino. A custodia matutina usque ad noctem, speret Israel in Domino. Quia apud Dominum misericordia, et copiosa apud eum redemptio. Et ipse redimet Israel ex omnibus iniquitatibus ejus.',
+   pt:'Das profundezas clamei a ti, Senhor; Senhor, ouve a minha voz. Estejam atentos os teus ouvidos à voz da minha súplica. Se observares as iniquidades, Senhor, Senhor, quem subsistirá? Mas em ti está a clemência; e por causa da tua lei esperei em ti, Senhor. A minha alma confiou na sua palavra: esperou a minha alma no Senhor. Desde a vigília da manhã até à noite, espere Israel no Senhor. Porque no Senhor está a misericórdia, e nele há abundante redenção. E ele mesmo redimirá Israel de todas as suas iniquidades.'},
+  {id:'eclesiastes', g:'at', ref:'Eclesiastes 3, 1-8', tit:'Tempo para tudo',
+   la:'Omnia tempus habent, et suis spatiis transeunt universa sub cælo. Tempus nascendi, et tempus moriendi; tempus plantandi, et tempus evellendi quod plantatum est. Tempus occidendi, et tempus sanandi; tempus destruendi, et tempus ædificandi. Tempus flendi, et tempus ridendi; tempus plangendi, et tempus saltandi. Tempus spargendi lapides, et tempus colligendi; tempus amplexandi, et tempus longe fieri ab amplexibus. Tempus acquirendi, et tempus perdendi; tempus custodiendi, et tempus abjiciendi. Tempus scindendi, et tempus consuendi; tempus tacendi, et tempus loquendi. Tempus dilectionis, et tempus odii; tempus belli, et tempus pacis.',
+   pt:'Todas as coisas têm o seu tempo, e todas passam sob o céu nos seus devidos espaços. Há tempo de nascer e tempo de morrer; tempo de plantar e tempo de arrancar o que foi plantado. Tempo de matar e tempo de curar; tempo de destruir e tempo de edificar. Tempo de chorar e tempo de rir; tempo de prantear e tempo de dançar. Tempo de espalhar pedras e tempo de as ajuntar; tempo de abraçar e tempo de se afastar dos abraços. Tempo de adquirir e tempo de perder; tempo de guardar e tempo de lançar fora. Tempo de rasgar e tempo de coser; tempo de calar e tempo de falar. Tempo de amar e tempo de odiar; tempo de guerra e tempo de paz.'},
+  {id:'mt5', g:'nt', ref:'Mateus 5, 3-10', tit:'As Bem-aventuranças',
+   la:'Beati pauperes spiritu, quoniam ipsorum est regnum cælorum. Beati mites, quoniam ipsi possidebunt terram. Beati qui lugent, quoniam ipsi consolabuntur. Beati qui esuriunt et sitiunt justitiam, quoniam ipsi saturabuntur. Beati misericordes, quoniam ipsi misericordiam consequentur. Beati mundo corde, quoniam ipsi Deum videbunt. Beati pacifici, quoniam filii Dei vocabuntur. Beati qui persecutionem patiuntur propter justitiam, quoniam ipsorum est regnum cælorum.',
+   pt:'Bem-aventurados os pobres em espírito, porque deles é o reino dos céus. Bem-aventurados os mansos, porque possuirão a terra. Bem-aventurados os que choram, porque serão consolados. Bem-aventurados os que têm fome e sede de justiça, porque serão saciados. Bem-aventurados os misericordiosos, porque alcançarão misericórdia. Bem-aventurados os puros de coração, porque verão a Deus. Bem-aventurados os pacíficos, porque serão chamados filhos de Deus. Bem-aventurados os que sofrem perseguição por causa da justiça, porque deles é o reino dos céus.'},
+  {id:'mt6', g:'nt', ref:'Mateus 6, 25-33', tit:'Não andeis ansiosos',
+   la:'Ideo dico vobis, ne solliciti sitis animæ vestræ quid manducetis, neque corpori vestro quid induamini. Nonne anima plus est quam esca, et corpus plus quam vestimentum? Respicite volatilia cæli, quoniam non serunt, neque metunt, neque congregant in horrea: et Pater vester cælestis pascit illa. Nonne vos magis pluris estis illis? Quis autem vestrum cogitans potest adjicere ad staturam suam cubitum unum? Et de vestimento quid solliciti estis? Considerate lilia agri quomodo crescunt: non laborant, neque nent. Dico autem vobis, quoniam nec Salomon in omni gloria sua coopertus est sicut unum ex istis. Si autem fœnum agri, quod hodie est, et cras in clibanum mittitur, Deus sic vestit, quanto magis vos modicæ fidei? Nolite ergo solliciti esse, dicentes: Quid manducabimus, aut quid bibemus, aut quo operiemur? hæc enim omnia gentes inquirunt. Scit enim Pater vester, quia his omnibus indigetis. Quærite ergo primum regnum Dei, et justitiam ejus: et hæc omnia adjicientur vobis.',
+   pt:'Por isso vos digo: não andeis ansiosos pela vossa vida, pelo que haveis de comer, nem pelo vosso corpo, pelo que haveis de vestir. Não vale mais a vida do que o alimento, e o corpo mais do que a roupa? Olhai as aves do céu: não semeiam, nem ceifam, nem recolhem em celeiros; e vosso Pai celeste as alimenta. Não valeis vós muito mais do que elas? E quem de vós, por mais que se preocupe, pode acrescentar um só côvado à sua estatura? E por que vos preocupais com a roupa? Considerai como crescem os lírios do campo: não trabalham, nem fiam. Mas eu vos digo que nem Salomão, em toda a sua glória, se vestiu como um deles. Ora, se Deus assim veste a erva do campo, que hoje existe e amanhã é lançada ao forno, quanto mais a vós, homens de pouca fé? Não andeis, pois, ansiosos, dizendo: Que comeremos, ou que beberemos, ou com que nos vestiremos? Porque os pagãos é que andam à procura de todas estas coisas. Mas vosso Pai sabe que precisais de tudo isso. Buscai primeiro o reino de Deus e a sua justiça, e todas estas coisas vos serão acrescentadas.'},
+  {id:'mt7', g:'nt', ref:'Mateus 7, 7-12', tit:'Pedi e recebereis',
+   la:'Petite, et dabitur vobis: quærite, et invenietis: pulsate, et aperietur vobis. Omnis enim qui petit, accipit: et qui quærit, invenit: et pulsanti aperietur. Aut quis est ex vobis homo, quem si petierit filius suus panem, numquid lapidem porriget ei? Aut si piscem petierit, numquid serpentem porriget ei? Si ergo vos, cum sitis mali, nostis bona data dare filiis vestris: quanto magis Pater vester, qui in cælis est, dabit bona petentibus se? Omnia ergo quæcumque vultis ut faciant vobis homines, et vos facite illis. Hæc est enim lex, et prophetæ.',
+   pt:'Pedi, e vos será dado; buscai, e achareis; batei, e vos será aberto. Porque todo o que pede, recebe; e quem busca, encontra; e a quem bate, abrir-se-á. Ou qual de vós é o homem que, se o seu filho lhe pedir pão, lhe dará uma pedra? Ou se lhe pedir um peixe, lhe dará uma serpente? Se vós, pois, sendo maus, sabeis dar boas coisas aos vossos filhos, quanto mais vosso Pai, que está nos céus, dará boas coisas aos que lhe pedirem? Portanto, tudo quanto quereis que os homens vos façam, fazei-o também vós a eles; porque esta é a lei e os profetas.'},
+  {id:'mt11', g:'nt', ref:'Mateus 11, 28-30', tit:'Vinde a mim',
+   la:'Venite ad me omnes qui laboratis et onerati estis, et ego reficiam vos. Tollite jugum meum super vos, et discite a me, quia mitis sum et humilis corde: et invenietis requiem animabus vestris. Jugum enim meum suave est, et onus meum leve.',
+   pt:'Vinde a mim, todos vós que estais cansados e sobrecarregados, e eu vos aliviarei. Tomai sobre vós o meu jugo e aprendei de mim, que sou manso e humilde de coração; e achareis descanso para as vossas almas. Porque o meu jugo é suave e o meu peso é leve.'},
+  {id:'mt22', g:'nt', ref:'Mateus 22, 37-40', tit:'O maior mandamento',
+   la:'Ait illi Jesus: Diliges Dominum Deum tuum ex toto corde tuo, et in tota anima tua, et in tota mente tua. Hoc est maximum, et primum mandatum. Secundum autem simile est huic: Diliges proximum tuum sicut teipsum. In his duobus mandatis universa lex pendet, et prophetæ.',
+   pt:'Disse-lhe Jesus: Amarás o Senhor teu Deus de todo o teu coração, de toda a tua alma e de todo o teu entendimento. Este é o maior e o primeiro mandamento. E o segundo é semelhante a este: Amarás o teu próximo como a ti mesmo. Destes dois mandamentos dependem toda a lei e os profetas.'},
+  {id:'mt25', g:'nt', ref:'Mateus 25, 34-40', tit:'O que fizestes ao menor',
+   la:'Tunc dicet rex his qui a dextris ejus erunt: Venite benedicti Patris mei, possidete paratum vobis regnum a constitutione mundi: esurivi enim, et dedistis mihi manducare: sitivi, et dedistis mihi bibere: hospes eram, et collegistis me: nudus, et cooperuistis me: infirmus, et visitastis me: in carcere eram, et venistis ad me. Tunc respondebunt ei justi, dicentes: Domine, quando te vidimus esurientem, et pavimus te: sitientem, et dedimus tibi potum? quando autem te vidimus hospitem, et collegimus te: aut nudum, et cooperuimus te? aut quando te vidimus infirmum, aut in carcere, et venimus ad te? Et respondens rex, dicet illis: Amen dico vobis, quamdiu fecistis uni ex his fratribus meis minimis, mihi fecistis.',
+   pt:'Então o Rei dirá aos que estiverem à sua direita: Vinde, benditos de meu Pai, possuí o reino que vos está preparado desde a criação do mundo. Porque tive fome, e me destes de comer; tive sede, e me destes de beber; era peregrino, e me acolhestes; estava nu, e me vestistes; enfermo, e me visitastes; estava na prisão, e viestes a mim. Então os justos lhe responderão: Senhor, quando foi que te vimos com fome, e te demos de comer; ou com sede, e te demos de beber? Quando foi que te vimos peregrino, e te acolhemos; ou nu, e te vestimos? Ou quando foi que te vimos enfermo, ou na prisão, e fomos a ti? E o Rei lhes responderá: Em verdade vos digo: todas as vezes que o fizestes a um destes meus irmãos mais pequeninos, a mim o fizestes.'},
+  {id:'lc1', g:'nt', ref:'Lucas 1, 46-55', tit:'Magnificat',
+   la:'Magnificat anima mea Dominum: et exsultavit spiritus meus in Deo salutari meo. Quia respexit humilitatem ancillæ suæ: ecce enim ex hoc beatam me dicent omnes generationes. Quia fecit mihi magna qui potens est: et sanctum nomen ejus. Et misericordia ejus a progenie in progenies timentibus eum. Fecit potentiam in brachio suo: dispersit superbos mente cordis sui. Deposuit potentes de sede, et exaltavit humiles. Esurientes implevit bonis: et divites dimisit inanes. Suscepit Israel puerum suum, recordatus misericordiæ suæ: sicut locutus est ad patres nostros, Abraham et semini ejus in sæcula.',
+   pt:'A minha alma engrandece o Senhor, e o meu espírito exultou em Deus, meu Salvador. Porque olhou para a humildade da sua serva: eis que, desde agora, todas as gerações me chamarão bem-aventurada. Porque me fez grandes coisas aquele que é poderoso, e santo é o seu nome. E a sua misericórdia se estende de geração em geração sobre os que o temem. Manifestou o poder do seu braço: dispersou os soberbos no pensamento de seus corações. Depôs os poderosos do trono e exaltou os humildes. Encheu de bens os famintos e despediu vazios os ricos. Acolheu Israel, seu servo, lembrado da sua misericórdia, como havia prometido a nossos pais, a Abraão e à sua descendência para sempre.'},
+  {id:'lc2', g:'nt', ref:'Lucas 2, 10-14', tit:'O anúncio do Natal',
+   la:'Et dixit illis angelus: Nolite timere: ecce enim evangelizo vobis gaudium magnum, quod erit omni populo: quia natus est vobis hodie Salvator, qui est Christus Dominus, in civitate David. Et hoc vobis signum: invenietis infantem pannis involutum, et positum in præsepio. Et subito facta est cum angelo multitudo militiæ cælestis, laudantium Deum, et dicentium: Gloria in altissimis Deo, et in terra pax hominibus bonæ voluntatis.',
+   pt:'E o anjo lhes disse: Não temais: eis que vos anuncio uma grande alegria, que será para todo o povo: hoje vos nasceu, na cidade de David, o Salvador, que é Cristo Senhor. E isto vos servirá de sinal: encontrareis um menino envolto em panos e deitado numa manjedoura. E de repente juntou-se ao anjo uma multidão da milícia celeste, louvando a Deus e dizendo: Glória a Deus nas alturas, e paz na terra aos homens de boa vontade.'},
+  {id:'joao1', g:'nt', ref:'João 1, 1-14', tit:'O Verbo se fez carne',
+   la:'In principio erat Verbum, et Verbum erat apud Deum, et Deus erat Verbum. Hoc erat in principio apud Deum. Omnia per ipsum facta sunt: et sine ipso factum est nihil, quod factum est. In ipso vita erat, et vita erat lux hominum: et lux in tenebris lucet, et tenebræ eam non comprehenderunt. Fuit homo missus a Deo, cui nomen erat Joannes. Hic venit in testimonium, ut testimonium perhiberet de lumine, ut omnes crederent per illum. Non erat ille lux, sed ut testimonium perhiberet de lumine. Erat lux vera, quæ illuminat omnem hominem venientem in hunc mundum. In mundo erat, et mundus per ipsum factus est, et mundus eum non cognovit. In propria venit, et sui eum non receperunt. Quotquot autem receperunt eum, dedit eis potestatem filios Dei fieri, his qui credunt in nomine ejus: qui non ex sanguinibus, neque ex voluntate carnis, neque ex voluntate viri, sed ex Deo nati sunt. Et Verbum caro factum est, et habitavit in nobis: et vidimus gloriam ejus, gloriam quasi unigeniti a Patre, plenum gratiæ et veritatis.',
+   pt:'No princípio era o Verbo, e o Verbo estava junto de Deus, e o Verbo era Deus. Ele estava no princípio junto de Deus. Todas as coisas foram feitas por ele, e sem ele nada se fez do que foi feito. Nele estava a vida, e a vida era a luz dos homens; e a luz resplandece nas trevas, e as trevas não a compreenderam. Houve um homem enviado por Deus, cujo nome era João. Este veio como testemunha, para dar testemunho da luz, a fim de que todos cressem por meio dele. Não era ele a luz, mas veio para dar testemunho da luz. Era a luz verdadeira, que ilumina todo homem que vem a este mundo. Estava no mundo, e o mundo foi feito por ele, e o mundo não o conheceu. Veio para o que era seu, e os seus não o receberam. Mas a todos quantos o receberam, deu-lhes o poder de se tornarem filhos de Deus, àqueles que creem no seu nome; os quais não nasceram do sangue, nem da vontade da carne, nem da vontade do homem, mas de Deus. E o Verbo se fez carne e habitou entre nós; e vimos a sua glória, glória como do Unigênito do Pai, cheio de graça e de verdade.'},
+  {id:'joao3', g:'nt', ref:'João 3, 16-17', tit:'Deus amou o mundo',
+   la:'Sic enim Deus dilexit mundum, ut Filium suum unigenitum daret: ut omnis qui credit in eum non pereat, sed habeat vitam æternam. Non enim misit Deus Filium suum in mundum ut judicet mundum, sed ut salvetur mundus per ipsum.',
+   pt:'Porque de tal modo amou Deus o mundo, que lhe deu o seu Filho Unigênito, para que todo o que nele crê não pereça, mas tenha a vida eterna. Pois Deus não enviou o seu Filho ao mundo para julgar o mundo, mas para que o mundo seja salvo por ele.'},
+  {id:'joao11', g:'nt', ref:'João 11, 25-26', tit:'Eu sou a ressurreição',
+   la:'Dixit ei Jesus: Ego sum resurrectio et vita: qui credit in me, etiam si mortuus fuerit, vivet: et omnis qui vivit et credit in me, non morietur in æternum.',
+   pt:'Disse-lhe Jesus: Eu sou a ressurreição e a vida. Quem crê em mim, ainda que tenha morrido, viverá; e todo o que vive e crê em mim não morrerá para sempre.'},
+  {id:'joao13', g:'nt', ref:'João 13, 34-35', tit:'O mandamento novo',
+   la:'Mandatum novum do vobis: ut diligatis invicem: sicut dilexi vos, ut et vos diligatis invicem. In hoc cognoscent omnes quia discipuli mei estis, si dilectionem habueritis ad invicem.',
+   pt:'Um mandamento novo vos dou: que vos ameis uns aos outros; assim como eu vos amei, que também vos ameis uns aos outros. Nisto conhecerão todos que sois meus discípulos: se tiverdes amor uns aos outros.'},
+  {id:'joao14', g:'nt', ref:'João 14, 1-6', tit:'Eu sou o caminho',
+   la:'Non turbetur cor vestrum. Creditis in Deum, et in me credite. In domo Patris mei mansiones multæ sunt; si quominus dixissem vobis: quia vado parare vobis locum. Et si abiero, et præparavero vobis locum, iterum venio, et accipiam vos ad meipsum: ut ubi sum ego, et vos sitis. Et quo ego vado scitis, et viam scitis. Dicit ei Thomas: Domine, nescimus quo vadis: et quomodo possumus viam scire? Dicit ei Jesus: Ego sum via, et veritas, et vita. Nemo venit ad Patrem, nisi per me.',
+   pt:'Não se perturbe o vosso coração. Credes em Deus, crede também em mim. Na casa de meu Pai há muitas moradas; se assim não fosse, eu vo-lo teria dito, pois vou preparar-vos um lugar. E quando eu for e vos preparar um lugar, virei de novo e vos levarei comigo, para que, onde eu estou, estejais vós também. E para onde eu vou, vós o sabeis, e sabeis o caminho. Disse-lhe Tomé: Senhor, não sabemos para onde vais; e como podemos saber o caminho? Respondeu-lhe Jesus: Eu sou o caminho, a verdade e a vida. Ninguém vem ao Pai senão por mim.'},
+  {id:'joao15', g:'nt', ref:'João 15, 1-9', tit:'A videira verdadeira',
+   la:'Ego sum vitis vera, et Pater meus agricola est. Omnem palmitem in me non ferentem fructum, tollet eum, et omnem qui fert fructum, purgabit eum, ut fructum plus afferat. Jam vos mundi estis propter sermonem quem locutus sum vobis. Manete in me, et ego in vobis. Sicut palmes non potest ferre fructum a semetipso, nisi manserit in vite, sic nec vos, nisi in me manseritis. Ego sum vitis, vos palmites: qui manet in me, et ego in eo, hic fert fructum multum, quia sine me nihil potestis facere. Si quis in me non manserit, mittetur foras sicut palmes, et arescet, et colligent eum, et in ignem mittent, et ardet. Si manseritis in me, et verba mea in vobis manserint, quodcumque volueritis petetis, et fiet vobis. In hoc clarificatus est Pater meus, ut fructum plurimum afferatis, et efficiamini mei discipuli. Sicut dilexit me Pater, et ego dilexi vos. Manete in dilectione mea.',
+   pt:'Eu sou a videira verdadeira, e meu Pai é o agricultor. Todo ramo que, estando em mim, não dá fruto, ele o corta; e todo o que dá fruto, ele o poda, para que dê mais fruto ainda. Vós já estais limpos, pela palavra que vos tenho anunciado. Permanecei em mim, e eu em vós. Assim como o ramo não pode dar fruto por si mesmo, se não permanecer na videira, assim também vós, se não permanecerdes em mim. Eu sou a videira, vós os ramos. Quem permanece em mim, e eu nele, esse dá muito fruto; porque sem mim nada podeis fazer. Se alguém não permanecer em mim, será lançado fora, como o ramo, e secará; e o apanham, e o lançam ao fogo, e arde. Se permanecerdes em mim, e as minhas palavras permanecerem em vós, pedireis o que quiserdes, e ser-vos-á feito. Nisto é glorificado meu Pai: que deis muito fruto, e vos torneis meus discípulos. Assim como o Pai me amou, também eu vos amei. Permanecei no meu amor.'},
+  {id:'romanos8', g:'nt', ref:'Romanos 8, 35.37-39', tit:'Nada nos separa',
+   la:'Quis ergo nos separabit a caritate Christi? tribulatio? an angustia? an fames? an nuditas? an periculum? an persecutio? an gladius? Sed in his omnibus superamus propter eum qui dilexit nos. Certus sum enim quia neque mors, neque vita, neque angeli, neque principatus, neque virtutes, neque instantia, neque futura, neque fortitudo, neque altitudo, neque profundum, neque creatura alia poterit nos separare a caritate Dei, quæ est in Christo Jesu Domino nostro.',
+   pt:'Quem nos separará do amor de Cristo? A tribulação? A angústia? A fome? A nudez? O perigo? A perseguição? A espada? Mas em todas estas coisas vencemos, por aquele que nos amou. Porque estou certo de que nem a morte, nem a vida, nem os anjos, nem os principados, nem as virtudes, nem o presente, nem o futuro, nem a força, nem a altura, nem a profundidade, nem qualquer outra criatura nos poderá separar do amor de Deus, que está em Cristo Jesus, Senhor nosso.'},
+  {id:'cor13', g:'nt', ref:'1 Coríntios 13, 1-13', tit:'Hino à caridade',
+   la:'Si linguis hominum loquar, et angelorum, caritatem autem non habeam, factus sum velut æs sonans, aut cymbalum tinniens. Et si habuero prophetiam, et noverim mysteria omnia, et omnem scientiam: et si habuero omnem fidem ita ut montes transferam, caritatem autem non habuero, nihil sum. Et si distribuero in cibos pauperum omnes facultates meas, et si tradidero corpus meum ita ut ardeam, caritatem autem non habuero, nihil mihi prodest. Caritas patiens est, benigna est. Caritas non æmulatur, non agit perperam, non inflatur, non est ambitiosa, non quærit quæ sua sunt, non irritatur, non cogitat malum, non gaudet super iniquitate, congaudet autem veritati: omnia suffert, omnia credit, omnia sperat, omnia sustinet. Caritas numquam excidit: sive prophetiæ evacuabuntur, sive linguæ cessabunt, sive scientia destruetur. Ex parte enim cognoscimus, et ex parte prophetamus. Cum autem venerit quod perfectum est, evacuabitur quod ex parte est. Cum essem parvulus, loquebar ut parvulus, sapiebam ut parvulus, cogitabam ut parvulus. Quando autem factus sum vir, evacuavi quæ erant parvuli. Videmus nunc per speculum in ænigmate: tunc autem facie ad faciem. Nunc cognosco ex parte: tunc autem cognoscam sicut et cognitus sum. Nunc autem manent fides, spes, caritas, tria hæc: major autem horum est caritas.',
+   pt:'Ainda que eu fale as línguas dos homens e dos anjos, se não tiver caridade, sou como o bronze que soa ou como o címbalo que retine. E ainda que tenha o dom da profecia, e conheça todos os mistérios e toda a ciência; e ainda que tenha toda a fé, a ponto de transportar montanhas, se não tiver caridade, nada sou. E ainda que distribua todos os meus bens para sustento dos pobres, e ainda que entregue o meu corpo para ser queimado, se não tiver caridade, de nada me aproveita. A caridade é paciente, é benigna. A caridade não é invejosa, não procede com leviandade, não se incha de orgulho; não é ambiciosa, não busca os seus próprios interesses, não se irrita, não suspeita mal; não se alegra com a injustiça, mas regozija-se com a verdade; tudo sofre, tudo crê, tudo espera, tudo suporta. A caridade jamais acaba: ainda que as profecias desapareçam, que as línguas cessem, que a ciência se extinga. Porque em parte conhecemos e em parte profetizamos. Mas, quando vier o que é perfeito, desaparecerá o que é em parte. Quando eu era menino, falava como menino, sentia como menino, pensava como menino; mas, quando me fiz homem, deixei o que era de menino. Agora vemos como por um espelho, de modo confuso; mas então veremos face a face. Agora conheço em parte; mas então conhecerei como também sou conhecido. Agora permanecem estas três coisas: a fé, a esperança e a caridade; mas a maior delas é a caridade.'},
+  {id:'apo21', g:'nt', ref:'Apocalipse 21, 1-4', tit:'Novo céu e nova terra',
+   la:'Et vidi cælum novum et terram novam. Primum enim cælum, et prima terra abiit, et mare jam non est. Et ego Joannes vidi sanctam civitatem Jerusalem novam, descendentem de cælo a Deo, paratam sicut sponsam ornatam viro suo. Et audivi vocem magnam de throno dicentem: Ecce tabernaculum Dei cum hominibus, et habitabit cum eis. Et ipsi populus ejus erunt, et ipse Deus cum eis erit eorum Deus. Et absterget Deus omnem lacrimam ab oculis eorum: et mors ultra non erit, neque luctus, neque clamor, neque dolor erit ultra, quæ prima abierunt.',
+   pt:'E vi um novo céu e uma nova terra; pois o primeiro céu e a primeira terra passaram, e o mar já não existe. E eu, João, vi a cidade santa, a nova Jerusalém, que descia do céu, da parte de Deus, ataviada como uma esposa enfeitada para o seu marido. E ouvi uma grande voz do trono, que dizia: Eis o tabernáculo de Deus com os homens, e ele habitará com eles. E eles serão o seu povo, e o próprio Deus estará com eles, como seu Deus. E Deus enxugará dos seus olhos toda lágrima; e não haverá mais morte, nem luto, nem clamor, nem dor, porque as primeiras coisas passaram.'}
+];
+function litById(id){ for(var i=0;i<LITURGIA.length;i++){ if(LITURGIA[i].id===id) return LITURGIA[i]; } return null; }
 var NAVITEMS=[
   {v:'home',    act:'home',        lbl:'Terço',    aria:'Terço — início',              ic:IC_TERCO},
   {v:'devocoes',act:'go-devocoes', lbl:'Devoções', aria:'Devoções',                    ic:IC_DEVO},
+  {v:'liturgia',act:'go-liturgia', lbl:'Liturgia', aria:'Passagens da Bíblia em latim', ic:IC_SCROLL},
   {v:'album',   act:'album',       lbl:'Santos',   aria:'Álbum de santos',             ic:IC_SANTOS},
   {v:'calendar',act:'go-calendar', lbl:'Calendário',aria:'Calendário de terços e missas', ic:IC_MISSA},
   {v:'learn',   act:'learn',       lbl:'Aprender', aria:'Aprender a rezar em latim',   ic:IC_LEARN}
 ];
-var NAVVIEWS={home:1,devocoes:1,album:1,calendar:1,learn:1,settings:1};
+var NAVVIEWS={home:1,devocoes:1,liturgia:1,album:1,calendar:1,learn:1,settings:1};
 function navBar(){
   return '<nav class="navbar" aria-label="Navegação principal">'+NAVITEMS.map(function(it){
     var on=(S.view===it.v);
@@ -1247,6 +1331,44 @@ function ladainhaHTML(){
     var r = resp==='R' ? (la?'ora pro nobis':'rogai por nós') : resp;
     return '<p class="prayer" style="margin:.28em 0">'+inv+(r?' <span class="resp">'+r+'</span>':'')+'</p>';
   }).join('');
+}
+var litSel=null;
+function litPlay(){
+  var a=lrefEl(), btn=document.getElementById('litplayBtn');
+  a.onwaiting=a.onplaying=a.ontimeupdate=a.onended=a.onpause=a.onerror=null;
+  if(!a.paused && a._lit===litSel){ a.pause(); return; }
+  lbtnWire(a,btn);
+  if(btn){ btn.classList.remove('playing'); btn.classList.add('busy'); btn.style.removeProperty('--ap'); }
+  a._lit=litSel;
+  a.src='audio/lit/'+litSel+'.mp3';
+  try{ a.playbackRate=S.vrate||1; }catch(e){}
+  a.play().catch(function(){ if(btn) btn.classList.remove('busy','playing'); });
+}
+function liturgiaView(){
+  if(litSel){
+    var p=litById(litSel);
+    app.innerHTML='<div class="top"><button class="exit" data-act="lit-back" aria-label="Voltar à lista">‹</button><p class="eyebrow" style="flex:1;align-self:center">Liturgia</p></div>'+
+      '<div class="scroll">'+
+      '<p class="litref eyebrow">'+esc(p.ref)+'</p>'+
+      '<h2 class="litname">'+esc(p.tit)+'</h2>'+
+      '<button class="pbtn litouvir" data-act="litplay" id="litplayBtn">'+IC.play+'<span class="pblbl">Ouvir em latim</span><i class="aprog"></i></button>'+
+      '<p class="prayer litla">'+esc(p.la)+'</p>'+
+      '<div class="litrule"></div>'+
+      '<p class="eyebrow litptlbl">Português</p>'+
+      '<p class="litpt">'+esc(p.pt)+'</p>'+
+      '<p class="litsrc">Latim: Vulgata Clementina (domínio público). Tradução própria.</p>'+
+      '</div>';
+    return;
+  }
+  function card(x){ return '<button class="devcard litcard" data-act="lit-sel" data-k="'+x.id+'"><div><div class="dvt">'+esc(x.tit)+'</div><div class="dvs">'+esc(x.ref)+'</div></div></button>'; }
+  var at='', nt='';
+  LITURGIA.forEach(function(x){ if(x.g==='at') at+=card(x); else nt+=card(x); });
+  app.innerHTML='<div class="top"><button class="exit" data-act="home" aria-label="Voltar ao início">✕</button><p class="eyebrow" style="flex:1;align-self:center">Liturgia</p></div>'+
+    '<div class="scroll">'+
+    '<p class="note litintro">Passagens marcantes da Bíblia em latim (Vulgata) com tradução. Toque para ler e ouvir.</p>'+
+    '<p class="eyebrow litgrp first">Antigo Testamento</p><div class="devgrid">'+at+'</div>'+
+    '<p class="eyebrow litgrp">Novo Testamento</p><div class="devgrid">'+nt+'</div>'+
+    '</div>';
 }
 function devocoesView(){
   var nov;
@@ -2647,7 +2769,7 @@ function render(){
   applyTheme();
   applyAccent();
   document.documentElement.style.setProperty('--fs', S.fontScale||1);
-  if(S.view==='home') home(); else if(S.view==='pray'){ pray(); schedule(); } else if(S.view==='angelus') angelusView(); else if(S.view==='album') albumView(); else if(S.view==='learn') learnView(); else if(S.view==='calendar') calendarView(); else if(S.view==='settings') settingsView(); else if(S.view==='devocoes') devocoesView(); else if(S.view==='historico') historicoView(); else done();
+  if(S.view==='home') home(); else if(S.view==='pray'){ pray(); schedule(); } else if(S.view==='angelus') angelusView(); else if(S.view==='album') albumView(); else if(S.view==='learn') learnView(); else if(S.view==='calendar') calendarView(); else if(S.view==='settings') settingsView(); else if(S.view==='devocoes') devocoesView(); else if(S.view==='liturgia') liturgiaView(); else if(S.view==='historico') historicoView(); else done();
   app.insertAdjacentHTML('afterbegin', clockBar());
   if(NAVVIEWS[S.view]) app.insertAdjacentHTML('beforeend', navBar());
   if(SHEET) renderSheet();
@@ -2720,6 +2842,10 @@ app.addEventListener('click', function(e){
   if(a==='litsheet-close'){ litStopSpeak(); litSheet=false; renderLitSheet(); return; }
   if(a==='lit-say'){ litSpeakSection(t.dataset.k); return; }
   if(a==='go-devocoes'){ S.view='devocoes'; render(); return; }
+  if(a==='go-liturgia'){ litSel=null; S.view='liturgia'; render(); return; }
+  if(a==='lit-sel'){ litSel=t.dataset.k; RSCROLL=0; render(); return; }
+  if(a==='lit-back'){ litSel=null; RSCROLL=0; render(); return; }
+  if(a==='litplay'){ litPlay(); return; }
   if(a==='go-historico'){ S.view='historico'; render(); return; }
   if(a==='tg-comunhao'){ S.finals.comunhao=!S.finals.comunhao; if(S.finals.comunhao) S.finals.comunhaoEnxuta=false; save(); settingsView(); return; }
   if(a==='tg-comunhao-enxuta'){ S.finals.comunhaoEnxuta=!S.finals.comunhaoEnxuta; if(S.finals.comunhaoEnxuta) S.finals.comunhao=false; save(); settingsView(); return; }
