@@ -241,12 +241,12 @@ test('devoções: começa o Exame de Consciência', async ({ page }) => {
   expect(await page.evaluate(() => window.STEPS.length)).toBe(10);
 });
 
-test('navegação: 5 abas por padrão, sem Missal', async ({ page }) => {
+test('navegação: 6 abas por padrão (com Missa), sem Devoções', async ({ page }) => {
   await page.goto(url);
-  await expect(page.locator('.navitem')).toHaveCount(5);
-  await expect(page.locator('.navitem[aria-label="Ordinário da Missa"]')).toHaveCount(0);
+  await expect(page.locator('.navitem')).toHaveCount(6);
+  await expect(page.locator('.navitem[aria-label="Ordinário da Missa"]')).toHaveCount(1);
   const labels = await page.locator('.navitem .nlbl').allTextContents();
-  expect(labels).toEqual(['Terço', 'Liturgia', 'Santos', 'Calendário', 'Aprender']);
+  expect(labels).toEqual(['Terço', 'Liturgia', 'Missa', 'Santos', 'Calendário', 'Aprender']);
 });
 
 test('devoções: aba oculta por padrão, ativável nos ajustes', async ({ page }) => {
@@ -257,9 +257,9 @@ test('devoções: aba oculta por padrão, ativável nos ajustes', async ({ page 
   await page.evaluate(() => { S.view = 'settings'; render(); });
   await page.locator('[data-act="tg-devo"]').click();
   await expect(page.locator('[data-act="tg-devo"]')).toContainText('sim');
-  // volta ao Terço: agora aparece a 6ª aba
+  // volta ao Terço: agora aparece a aba extra (7 no total, com Missa + Devoções)
   await page.evaluate(() => { S.view = 'home'; render(); });
-  await expect(page.locator('.navitem')).toHaveCount(6);
+  await expect(page.locator('.navitem')).toHaveCount(7);
   await expect(page.locator('.navitem .nlbl', { hasText: 'Devoções' })).toHaveCount(1);
   // abre a aba e funciona
   await page.locator('.navitem[aria-label="Devoções"]').click();
@@ -269,7 +269,7 @@ test('devoções: aba oculta por padrão, ativável nos ajustes', async ({ page 
   await page.locator('[data-act="tg-devo"]').click();
   await expect(page.locator('[data-act="tg-devo"]')).toContainText('não');
   await page.evaluate(() => { S.view = 'home'; render(); });
-  await expect(page.locator('.navitem')).toHaveCount(5);
+  await expect(page.locator('.navitem')).toHaveCount(6);
   const salvo = await page.evaluate(() => JSON.parse(localStorage.getItem(KEY)).showDevo);
   expect(salvo).toBe(false);
 });
@@ -371,10 +371,9 @@ test('Evangelho de João: abre o leitor, lê um capítulo com áudio e um só-te
   await expect(page.locator('#joaoplayBtn')).toHaveCount(0);
 });
 
-test('Ordinário da Missa em latim: abre pelo card e mostra o Cânon Romano', async ({ page }) => {
+test('Ordinário da Missa em latim: abre pela aba Missa e mostra o Cânon Romano', async ({ page }) => {
   await page.goto(url);
-  await page.locator('.navitem[aria-label="Passagens da Bíblia em latim"]').click();
-  await page.locator('.joaobox', { hasText: 'Ordinário da Missa' }).click();
+  await page.locator('.navitem[aria-label="Ordinário da Missa"]').click();
   await expect(page.locator('.litname')).toHaveText('Ordinário da Missa');
   await expect(page.locator('.ordosec', { hasText: 'Liturgia da Eucaristia' })).toHaveCount(1);
   await expect(page.locator('.ordolap', { hasText: 'HOC EST ENIM CORPUS MEUM' })).toHaveCount(1);
@@ -387,8 +386,12 @@ test('auto-avanço: Tocar a Liturgia da Palavra encadeia 1ª → Salmo → 2ª �
   // semana 1: 1ª leitura = A Criação, Salmo = Bem-aventurado o homem justo, 2ª = Pentecostes, Evangelho = João 1
   await page.locator('[data-act="missa-play"]').click();
   await expect(page.locator('.litname')).toHaveText('A Criação');
-  // simula o fim de cada áudio para avançar a playlist
-  const fireEnded = () => page.evaluate(() => LAUD && LAUD.dispatchEvent(new Event('ended')));
+  // simula o fim de cada áudio para avançar a playlist.
+  // espera o onended estar fiado (missaPlayNow roda num setTimeout após o render) antes de disparar.
+  const fireEnded = async () => {
+    await page.waitForFunction(() => typeof LAUD !== 'undefined' && LAUD && typeof LAUD.onended === 'function');
+    await page.evaluate(() => LAUD.dispatchEvent(new Event('ended')));
+  };
   await fireEnded();
   await expect(page.locator('.litname')).toHaveText('Bem-aventurado o homem justo');
   await fireEnded();
