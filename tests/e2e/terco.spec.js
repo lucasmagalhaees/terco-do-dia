@@ -326,9 +326,15 @@ test('plano de 1 ano: box no topo, marcar semana avança e salva progresso', asy
   await page.locator('[data-act="plan-mark"]').click();
   await expect(page.locator('.planoh')).toHaveText('Semana 2 de 52');
   await expect(page.locator('.planoprog')).toContainText('1 de 52');
-  // ver todas e saltar para uma semana
+  // os quatro encaixes da Liturgia da Palavra aparecem rotulados
+  await expect(page.locator('.missslot')).toHaveCount(4);
+  const labels = (await page.locator('.missslot .misslbl').allInnerTexts()).map(s => s.toLowerCase());
+  expect(labels).toEqual(['1ª leitura', 'salmo', '2ª leitura', 'evangelho']);
+  // botão de auto-avanço presente
+  await expect(page.locator('[data-act="missa-play"]')).toBeVisible();
+  // ver todas e saltar para a semana 44
   await page.locator('[data-act="plan-all"]').click();
-  await page.locator('.planowk', { hasText: 'A Ressurreição' }).click();
+  await page.locator('.planowk').nth(43).click();
   await expect(page.locator('.planoh')).toHaveText('Semana 44 de 52');
   // progresso gravado no localStorage (semana atual 44, semana 1 marcada como lida)
   const salvo = await page.evaluate(() => ({
@@ -342,7 +348,7 @@ test('plano de 1 ano: box no topo, marcar semana avança e salva progresso', asy
 test('Evangelho de João: abre o leitor, lê um capítulo com áudio e um só-texto', async ({ page }) => {
   await page.goto(url);
   await page.locator('.navitem[aria-label="Passagens da Bíblia em latim"]').click();
-  await page.locator('.joaobox').click();
+  await page.locator('.joaobox', { hasText: 'São João, em latim' }).click();
   await expect(page.locator('.joaocap')).toHaveCount(21);
   await expect(page.locator('.joadot')).toHaveCount(18);
   // capítulo 1 (com áudio)
@@ -363,6 +369,37 @@ test('Evangelho de João: abre o leitor, lê um capítulo com áudio e um só-te
   await expect(page.locator('.litname')).toHaveText('Caput 15');
   await expect(page.locator('.joabody')).toContainText('Ego sum vitis vera');
   await expect(page.locator('#joaoplayBtn')).toHaveCount(0);
+});
+
+test('Ordinário da Missa em latim: abre pelo card e mostra o Cânon Romano', async ({ page }) => {
+  await page.goto(url);
+  await page.locator('.navitem[aria-label="Passagens da Bíblia em latim"]').click();
+  await page.locator('.joaobox', { hasText: 'Ordinário da Missa' }).click();
+  await expect(page.locator('.litname')).toHaveText('Ordinário da Missa');
+  await expect(page.locator('.ordosec', { hasText: 'Liturgia da Eucaristia' })).toHaveCount(1);
+  await expect(page.locator('.ordolap', { hasText: 'HOC EST ENIM CORPUS MEUM' })).toHaveCount(1);
+  await expect(page.locator('.ordolap', { hasText: 'Confíteor Deo omnipoténti' })).toHaveCount(1);
+});
+
+test('auto-avanço: Tocar a Liturgia da Palavra encadeia 1ª → Salmo → 2ª → Evangelho', async ({ page }) => {
+  await page.goto(url);
+  await page.locator('.navitem[aria-label="Passagens da Bíblia em latim"]').click();
+  // semana 1: 1ª leitura = A Criação, Salmo = Bem-aventurado o homem justo, 2ª = Pentecostes, Evangelho = João 1
+  await page.locator('[data-act="missa-play"]').click();
+  await expect(page.locator('.litname')).toHaveText('A Criação');
+  // simula o fim de cada áudio para avançar a playlist
+  const fireEnded = () => page.evaluate(() => LAUD && LAUD.dispatchEvent(new Event('ended')));
+  await fireEnded();
+  await expect(page.locator('.litname')).toHaveText('Bem-aventurado o homem justo');
+  await fireEnded();
+  await expect(page.locator('.litname')).toHaveText('Pentecostes');
+  await fireEnded();
+  await expect(page.locator('.litname')).toHaveText('Caput 1'); // Evangelho: João capítulo 1
+  // fim do último: a playlist encerra e a view permanece no Evangelho
+  await fireEnded();
+  await expect(page.locator('.litname')).toHaveText('Caput 1');
+  const mq = await page.evaluate(() => (typeof MQ === 'undefined' ? 'undef' : MQ));
+  expect(mq).toBeNull();
 });
 
 test('reza: swipe para a esquerda avança a oração', async ({ page }) => {
