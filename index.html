@@ -1092,7 +1092,7 @@ function ordoLaView(){
       body+='<p class="prayer litla ordolap">'+esc(it.p).replace(/\n/g,'<br>')+'</p>';
     });
   });
-  app.innerHTML='<div class="top"><button class="exit" data-act="go-liturgia" aria-label="Voltar à Liturgia">‹</button><p class="eyebrow" style="flex:1;align-self:center">Ordinário da Missa</p></div>'+
+  app.innerHTML='<div class="top"><button class="exit" data-act="home" aria-label="Voltar ao início">✕</button><p class="eyebrow" style="flex:1;align-self:center">Ordinário da Missa</p></div>'+
     '<div class="scroll">'+
     '<p class="litref eyebrow">Ordo Missæ · latim</p>'+
     '<h2 class="litname">Ordinário da Missa</h2>'+
@@ -1195,6 +1195,7 @@ var IC_GEAR='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M1
 var IC_MISSAL='<svg viewBox="0 0 24 24"><path d="M12 6.4C10.3 5.2 7.9 4.8 5 5.2v13c2.9-.4 5.3 0 7 1.2 1.7-1.2 4.1-1.6 7-1.2v-13c-2.9-.4-5.3 0-7 1.2Z"/><path d="M12 6.4V19.4M12 9.3v3M10.5 10.8h3"/></svg>';
 var IC_DEVO='<svg viewBox="0 0 24 24"><path d="M12 3c.9 2.5 2 3.9 3.3 5.4C16.6 9.9 17.5 11.5 17.5 13.5a5.5 5.5 0 0 1-11 0c0-1.7.7-3 1.8-4.1"/><path d="M12 13.3c1.1 0 1.9.8 1.9 1.9a1.9 1.9 0 0 1-3.8 0c0-.7.4-1.3 1-1.6"/></svg>';
 var IC_SCROLL='<svg viewBox="0 0 24 24"><path d="M6 3h9a2 2 0 0 1 2 2v13a3 3 0 0 0 3 3H9a3 3 0 0 1-3-3V3z"/><path d="M6 3a2 2 0 0 0-2 2v2h2"/><path d="M9.5 8h5M9.5 11h5M9.5 14h3"/></svg>';
+var IC_ORDO='<svg viewBox="0 0 24 24"><circle cx="12" cy="8.6" r="3.3"/><path d="M12 2.1v1.6M12 13.5v1.6M4.9 8.6h1.6M17.5 8.6h1.6M7 3.6l1.1 1.1M16.1 3.6l-1.1 1.1M7 13.6l1.1-1.1M16.1 13.6l-1.1-1.1"/><path d="M12 15.1v4.3M9 20.6h6"/></svg>';
 /* Passagens bíblicas em latim — Vulgata Clementina (domínio público). Tradução PT própria, fiel ao latim. */
 var LITURGIA=[
   {id:'genesis', g:'at', ref:'Gênesis 1, 1-5', tit:'A Criação',
@@ -1544,11 +1545,12 @@ var NAVITEMS=[
   {v:'home',    act:'home',        lbl:'Terço',    aria:'Terço — início',              ic:IC_TERCO},
   {v:'devocoes',act:'go-devocoes', lbl:'Devoções', aria:'Devoções',                    ic:IC_DEVO},
   {v:'liturgia',act:'go-liturgia', lbl:'Liturgia', aria:'Passagens da Bíblia em latim', ic:IC_SCROLL},
+  {v:'ordo',    act:'go-ordo',     lbl:'Missa',    aria:'Ordinário da Missa',          ic:IC_ORDO},
   {v:'album',   act:'album',       lbl:'Santos',   aria:'Álbum de santos',             ic:IC_SANTOS},
   {v:'calendar',act:'go-calendar', lbl:'Calendário',aria:'Calendário de terços e missas', ic:IC_MISSA},
   {v:'learn',   act:'learn',       lbl:'Aprender', aria:'Aprender a rezar em latim',   ic:IC_LEARN}
 ];
-var NAVVIEWS={home:1,devocoes:1,liturgia:1,album:1,calendar:1,learn:1,settings:1};
+var NAVVIEWS={home:1,devocoes:1,liturgia:1,ordo:1,album:1,calendar:1,learn:1,settings:1};
 function navBar(){
   return '<nav class="navbar" aria-label="Navegação principal">'+NAVITEMS.filter(function(it){
     return it.v!=='devocoes' || S.showDevo;
@@ -1871,7 +1873,6 @@ function liturgiaView(){
     '<div class="scroll">'+
     plano+
     '<button class="joaobox" data-act="go-joao"><div class="joaotxt"><p class="eyebrow planoeye">Evangelho completo</p><div class="joaoh">São João, em latim</div><p class="joadesc">Os 21 capítulos da Vulgata — ler e ouvir.</p></div><span class="joaoarrow">›</span></button>'+
-    '<button class="joaobox" data-act="go-ordo"><div class="joaotxt"><p class="eyebrow planoeye">Liturgia da Eucaristia</p><div class="joaoh">Ordinário da Missa</div><p class="joadesc">As partes fixas da Missa em latim de domínio público — inclui o Cânon Romano.</p></div><span class="joaoarrow">›</span></button>'+
     '<p class="note litintro">Passagens marcantes da Bíblia em latim (Vulgata) com tradução. Toque para ler e ouvir.</p>'+
     secs+
     '</div>';
