@@ -339,12 +339,12 @@ test('plano de 1 ano: box no topo, marcar semana avança e salva progresso', asy
   expect(JSON.parse(salvo.feitas)).toContain(1);
 });
 
-test('Evangelho de João: abre o leitor, lê um capítulo com áudio e um só-texto', async ({ page }) => {
+test('Evangelho de João: abre o leitor, lê capítulos com áudio (todos os 21)', async ({ page }) => {
   await page.goto(url);
   await page.locator('.navitem[aria-label="Passagens da Bíblia em latim"]').click();
-  await page.locator('.joaobox').click();
+  await page.locator('[data-act="go-joao"]').click();
   await expect(page.locator('.joaocap')).toHaveCount(21);
-  await expect(page.locator('.joadot')).toHaveCount(18);
+  await expect(page.locator('.joadot')).toHaveCount(21);
   // capítulo 1 (com áudio)
   await page.getByText('João 1', { exact: true }).click();
   await expect(page.locator('.litname')).toHaveText('Caput 1');
@@ -357,12 +357,38 @@ test('Evangelho de João: abre o leitor, lê um capítulo com áudio e um só-te
     a.load(); setTimeout(() => res(0), 5000);
   }));
   expect(dur).toBeGreaterThan(60);
-  // volta e abre o capítulo 15 (só texto, sem botão de áudio)
+  // volta e abre o capítulo 15 (agora com áudio, antes só texto)
   await page.locator('[data-act="joao-back"]').click();
   await page.getByText('João 15', { exact: true }).click();
   await expect(page.locator('.litname')).toHaveText('Caput 15');
   await expect(page.locator('.joabody')).toContainText('Ego sum vitis vera');
-  await expect(page.locator('#joaoplayBtn')).toHaveCount(0);
+  await expect(page.locator('#joaoplayBtn')).toBeVisible();
+});
+
+test('Atos dos Apóstolos: abre o leitor, lê um capítulo com áudio', async ({ page }) => {
+  await page.goto(url);
+  await page.locator('.navitem[aria-label="Passagens da Bíblia em latim"]').click();
+  await page.locator('[data-act="go-atos"]').click();
+  await expect(page.locator('.joaocap')).toHaveCount(28);
+  await expect(page.locator('.joadot')).toHaveCount(28);
+  // capítulo 1 (com áudio) — correspondência exata evita casar "Atos 1" com "Atos 15..."
+  await page.getByText('Atos 1', { exact: true }).click();
+  await expect(page.locator('.litname')).toHaveText('Caput 1');
+  await expect(page.locator('.litref')).toContainText('Actus Apostolorum');
+  await expect(page.locator('.joabody')).toContainText('Primum quidem sermonem feci');
+  await expect(page.locator('#atosplayBtn')).toBeVisible();
+  const dur = await page.evaluate(() => new Promise(res => {
+    const a = new Audio('audio/lit/atos/atos1.mp3');
+    a.addEventListener('loadedmetadata', () => res(a.duration));
+    a.addEventListener('error', () => res(-1));
+    a.load(); setTimeout(() => res(0), 5000);
+  }));
+  expect(dur).toBeGreaterThan(60);
+  // volta à lista e confirma último capítulo
+  await page.locator('[data-act="atos-back"]').click();
+  await page.getByText('Atos 28', { exact: true }).click();
+  await expect(page.locator('.litname')).toHaveText('Caput 28');
+  await expect(page.locator('#atosplayBtn')).toBeVisible();
 });
 
 test('reza: swipe para a esquerda avança a oração', async ({ page }) => {
