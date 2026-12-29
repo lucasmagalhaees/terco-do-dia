@@ -161,20 +161,27 @@ test('liturgia: 90 passagens, seções temáticas e lookup por id', () => {
   assert.ok(w.LITORDER.some(s => s.lbl === 'Atos dos Apóstolos'));
 });
 
-test('plano de 1 ano: 52 semanas cobrem todo o acervo e progresso persiste', () => {
+test('plano de 1 ano (formato Missa): 52 semanas com 4 encaixes e progresso persiste', () => {
   const w = freshWindow();
   assert.strictEqual(w.WEEKS.length, 52);
+  const salmos = new Set(['salmo1', 'salmo22', 'salmo50', 'salmo90', 'salmo102', 'salmo120', 'salmo129']);
+  const evSet = new Set();
   w.WEEKS.forEach((wk, i) => {
     assert.strictEqual(wk.n, i + 1, 'semana numerada errada');
     assert.ok(wk.t && wk.t.length > 2, 'semana sem tema');
-    assert.ok(wk.ids.length >= 1, 'semana sem passagens');
-    wk.ids.forEach(id => assert.ok(w.litById(id), 'semana aponta p/ id inexistente: ' + id));
+    // 1ª leitura: passagem do Antigo Testamento (não salmo)
+    const pri = w.litById(wk.pri);
+    assert.ok(pri && pri.g === 'at' && !salmos.has(wk.pri), 'semana ' + wk.n + ': 1ª leitura inválida');
+    // Salmo responsorial
+    assert.ok(salmos.has(wk.sal), 'semana ' + wk.n + ': salmo inválido');
+    // 2ª leitura: carta ou Atos — existe no acervo
+    assert.ok(w.litById(wk.sec), 'semana ' + wk.n + ': 2ª leitura inexistente');
+    // Evangelho: um capítulo de João (1..21) girando a cada semana
+    assert.ok(wk.ev >= 1 && wk.ev <= 21 && w.joaoChap(wk.ev), 'semana ' + wk.n + ': evangelho inválido');
+    evSet.add(wk.ev);
   });
-  // o plano percorre exatamente as 90 passagens, cada uma uma vez
-  const all = [].concat(...w.WEEKS.map(wk => wk.ids));
-  assert.strictEqual(all.length, 90);
-  assert.strictEqual(new Set(all).size, 90);
-  w.LITURGIA.forEach(x => assert.ok(all.indexOf(x.id) >= 0, 'passagem fora do plano: ' + x.id));
+  // o Evangelho percorre todos os 21 capítulos de João ao longo do ano
+  assert.strictEqual(evSet.size, 21);
   // progresso: planSet/planGet via localStorage
   w.planSet(5, [1, 2, 3]);
   const ps = w.planGet();
@@ -187,16 +194,40 @@ test('plano de 1 ano: 52 semanas cobrem todo o acervo e progresso persiste', () 
   assert.strictEqual(w.planGet().w, 1);
 });
 
+test('Ordinário da Missa (latim): seções do rito e Cânon Romano presentes', () => {
+  const w = freshWindow();
+  assert.ok(Array.isArray(w.ORDOLA) && w.ORDOLA.length === 5, 'ORDOLA deveria ter 5 seções');
+  const titles = w.ORDOLA.map(s => s.t);
+  ['Ritos Iniciais', 'Liturgia da Palavra', 'Liturgia da Eucaristia', 'Rito da Comunhão', 'Ritos Finais']
+    .forEach(t => assert.ok(titles.includes(t), 'falta seção ' + t));
+  const allText = w.ORDOLA.map(s => s.items.map(it => it.p || it.h || it.n || '').join(' ')).join(' ');
+  // narrativa da instituição (consagração) em latim de domínio público
+  assert.ok(allText.includes('Qui prídie quam paterétur'), 'falta o Qui pridie');
+  assert.ok(allText.includes('HOC EST ENIM CORPUS MEUM'), 'falta a consagração do pão');
+  assert.ok(allText.includes('HIC EST ENIM CALIX SÁNGUINIS MEI'), 'falta a consagração do cálice');
+  // textos fixos conhecidos
+  assert.ok(allText.includes('Confíteor Deo omnipoténti'), 'falta o Confiteor');
+  assert.ok(allText.includes('Credo in unum Deum'), 'falta o Credo');
+  assert.ok(allText.includes('Sanctus, Sanctus, Sanctus'), 'falta o Sanctus');
+  assert.ok(allText.includes('Pater noster'), 'falta o Pater noster');
+  assert.ok(allText.includes('Agnus Dei'), 'falta o Agnus Dei');
+  // o leitor renderiza o Ordinário
+  w.S.view = 'ordo'; w.render();
+  assert.strictEqual(w.document.querySelector('.litname').textContent, 'Ordinário da Missa');
+  assert.ok(w.document.body.innerHTML.includes('HOC EST ENIM CORPUS MEUM'), 'reader sem a consagração');
+});
+
 test('navbar: aba Devoções oculta por padrão e ativável por S.showDevo', () => {
   const w = freshWindow();
   assert.strictEqual(w.S.showDevo, false);
   let nav = w.navBar();
   assert.ok(nav.indexOf('go-devocoes') < 0, 'Devoções não deveria aparecer por padrão');
-  assert.ok((nav.match(/class="navitem"/g) || []).length === 5, 'deveria ter 5 abas por padrão');
+  assert.ok(nav.indexOf('go-ordo') >= 0, 'aba Missa (Ordinário) deveria aparecer por padrão');
+  assert.ok((nav.match(/class="navitem"/g) || []).length === 6, 'deveria ter 6 abas por padrão');
   w.S.showDevo = true;
   nav = w.navBar();
   assert.ok(nav.indexOf('go-devocoes') >= 0, 'Devoções deveria aparecer quando ligada');
-  assert.ok((nav.match(/class="navitem"/g) || []).length === 6, 'deveria ter 6 abas com Devoções');
+  assert.ok((nav.match(/class="navitem"/g) || []).length === 7, 'deveria ter 7 abas com Devoções');
 });
 
 test('Evangelho de João: 21 capítulos em latim, flags de áudio e lookup', () => {
@@ -234,9 +265,13 @@ test('Evangelho de João: leitor renderiza lista, capítulo e botão de áudio',
   // capítulo 15 agora também tem áudio
   w.joaoSel = 15; w.render();
   assert.ok(w.document.getElementById('joaoplayBtn'), 'cap 15 agora deveria ter botão de áudio');
-  // cards de entrada (João e Atos) aparecem na aba Liturgia
+  // cards de entrada (João e Atos) aparecem na aba Liturgia (o Ordinário virou aba própria)
   w.S.view = 'liturgia'; w.joaoSel = null; w.render();
-  assert.strictEqual(w.document.querySelectorAll('.joaobox').length, 2);
+  const boxes = [...w.document.querySelectorAll('.joaobox')].map(b => b.textContent);
+  assert.strictEqual(boxes.length, 2);
+  assert.ok(boxes[0].indexOf('São João, em latim') >= 0, 'falta o card do Evangelho');
+  // o Ordinário é acessível pela aba Missa na navbar
+  assert.ok(w.navBar().indexOf('Ordinário da Missa') >= 0, 'falta a aba Missa');
 });
 
 test('Atos dos Apóstolos: 28 capítulos em latim, flags de áudio e lookup', () => {
@@ -715,7 +750,7 @@ test('ajustes no topo: engrenagem no relógio abre ajustes; sem aba na navbar', 
   assert.ok(w.document.querySelector('.clkgear[data-act="go-settings"]'), 'engrenagem no topo');
   const labels = [...w.document.querySelectorAll('.navitem')].map(n=>n.getAttribute('aria-label'));
   assert.ok(!labels.some(l=>/Ajustes/.test(l)), 'Ajustes não é mais aba');
-  assert.strictEqual(w.document.querySelectorAll('.navitem').length, 5);
+  assert.strictEqual(w.document.querySelectorAll('.navitem').length, 6);
   assert.ok(!labels.some(l=>/Devoções/.test(l)), 'Devoções oculta por padrão');
   assert.ok(labels.some(l=>/Liturgia|Bíblia/.test(l)), 'Liturgia é aba');
 });
