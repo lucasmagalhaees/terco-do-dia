@@ -217,6 +217,55 @@ test('Ordinário da Missa (latim): seções do rito e Cânon Romano presentes', 
   assert.ok(w.document.body.innerHTML.includes('HOC EST ENIM CORPUS MEUM'), 'reader sem a consagração');
 });
 
+test('Ordinário: todo trecho (p) tem áudio próprio e botão de play', () => {
+  const w = freshWindow();
+  const pItems = [].concat(...w.ORDOLA.map(s => s.items)).filter(it => it.p);
+  // todo trecho de oração tem um id (= arquivo de áudio audio/la/ordo/<id>.mp3)
+  pItems.forEach(it => assert.ok(it.id && /^[a-z]+$/.test(it.id), 'trecho sem id de áudio: ' + (it.p || '').slice(0, 30)));
+  const ids = pItems.map(it => it.id);
+  assert.strictEqual(new Set(ids).size, ids.length, 'ids de áudio duplicados');
+  assert.ok(ids.length >= 20, 'poucos trechos com áudio');
+  // o leitor renderiza um botão de play por trecho
+  w.S.view = 'ordo'; w.render();
+  assert.strictEqual(w.document.querySelectorAll('.ordoaud').length, ids.length);
+  assert.ok(typeof w.ordoPlay === 'function', 'falta ordoPlay');
+});
+
+test('Oração de São Bento: latim + português e leitor com áudio', () => {
+  const w = freshWindow();
+  assert.ok(w.BENTO && w.BENTO.la && w.BENTO.pt, 'falta BENTO');
+  assert.ok(w.BENTO.la.includes('Crux sacra sit mihi lux'), 'latim errado');
+  assert.ok(w.BENTO.la.includes('Vade retro'), 'falta Vade retro');
+  assert.ok(w.BENTO.pt.length > 20, 'falta tradução');
+  w.S.view = 'bento'; w.render();
+  assert.strictEqual(w.document.querySelector('.litname').textContent, 'Oração de São Bento');
+  assert.ok(w.document.getElementById('bentoplayBtn'), 'falta botão de áudio');
+  assert.ok(w.document.querySelector('.litpt').textContent.length > 20, 'falta PT no leitor');
+  // card de acesso na aba Liturgia
+  w.S.view = 'liturgia'; w.render();
+  assert.ok([...w.document.querySelectorAll('.joaobox')].some(b => b.textContent.includes('Oração de São Bento')), 'falta o card de São Bento');
+});
+
+test('Aprender: botão de avanço e botão de ouvir são separados (fim não vira "Ouvir tudo")', () => {
+  const w = freshWindow();
+  const setKey = Object.keys(w.LEARN)[0];
+  const n = w.LEARN[setKey].phrases.length;
+  w.S.view = 'learn'; w.S.learnSet = setKey;
+  // frase do meio (ou primeira): avançar e ouvir-tudo coexistem, avançar habilitado
+  w.S.li = 0; w.render();
+  const next0 = w.document.querySelector('[data-act="lnext"]');
+  const all0 = w.document.querySelector('[data-act="lall"]');
+  const play0 = w.document.querySelector('[data-act="lplay"]');
+  assert.ok(next0 && all0 && play0, 'avançar, ouvir-tudo e ouvir devem coexistir');
+  assert.ok(!next0.disabled, 'na 1ª frase o avançar fica habilitado');
+  // última frase: avançar continua existindo (desabilitado), ouvir-tudo segue separado
+  w.S.li = n - 1; w.render();
+  const nextL = w.document.querySelector('[data-act="lnext"]');
+  const allL = w.document.querySelector('[data-act="lall"]');
+  assert.ok(nextL && nextL.disabled, 'na última frase o avançar existe e fica desabilitado');
+  assert.ok(allL, 'ouvir-tudo continua sendo um botão separado na última frase');
+});
+
 test('navbar: aba Devoções oculta por padrão e ativável por S.showDevo', () => {
   const w = freshWindow();
   assert.strictEqual(w.S.showDevo, false);
@@ -266,11 +315,12 @@ test('Evangelho de João: leitor renderiza lista, capítulo e botão de áudio',
   // capítulo sem áudio não mostra botão
   w.joaoSel = 15; w.render();
   assert.ok(!w.document.getElementById('joaoplayBtn'), 'cap 15 não deveria ter botão de áudio');
-  // card de entrada do Evangelho aparece na aba Liturgia (o Ordinário virou aba própria)
+  // cards de entrada na aba Liturgia: Evangelho e Oração de São Bento (o Ordinário virou aba própria)
   w.S.view = 'liturgia'; w.joaoSel = null; w.render();
   const boxes = [...w.document.querySelectorAll('.joaobox')].map(b => b.textContent);
-  assert.strictEqual(boxes.length, 1);
-  assert.ok(boxes[0].indexOf('São João, em latim') >= 0, 'falta o card do Evangelho');
+  assert.strictEqual(boxes.length, 2);
+  assert.ok(boxes.some(t => t.indexOf('São João, em latim') >= 0), 'falta o card do Evangelho');
+  assert.ok(boxes.some(t => t.indexOf('Oração de São Bento') >= 0), 'falta o card de São Bento');
   // o Ordinário é acessível pela aba Missa na navbar
   assert.ok(w.navBar().indexOf('Ordinário da Missa') >= 0, 'falta a aba Missa');
 });

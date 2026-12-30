@@ -299,7 +299,11 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .ordosec{font-family:var(--display);font-size:19px;margin:22px 0 6px;color:var(--accent)}
 .ordolah{margin:16px 0 4px}
 .ordolan{font-style:italic;margin:6px 0}
-.ordolap{font-size:1.02rem;margin:0 0 12px}
+.ordolap{font-size:1.02rem;margin:0}
+.ordorow{display:flex;align-items:flex-start;gap:12px;margin:0 0 14px}
+.ordorow .ordolap{flex:1;min-width:0}
+.ordoaud{flex:0 0 44px;width:44px;min-height:44px;padding:0;margin-top:2px}
+.ordoaud svg{width:15px;height:15px}
 .planolist{margin-top:12px;display:flex;flex-direction:column;gap:4px;max-height:320px;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .planowk{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:none;border-radius:10px;padding:8px 10px;cursor:pointer;color:var(--ink)}
 .planowk:hover{background:var(--line)}
@@ -1025,59 +1029,59 @@ function ordoView(){
 var ORDOLA = [
   {t:'Ritos Iniciais', items:[
     {h:'Sinal da Cruz'},
-    {p:'In nómine Patris, et Fílii, et Spíritus Sancti. Amen.'},
+    {id:'sinal',p:'In nómine Patris, et Fílii, et Spíritus Sancti. Amen.'},
     {h:'Confissão (Confíteor)'},
-    {p:'Confíteor Deo omnipoténti, beátæ Maríæ semper Vírgini, beáto Michaéli Archángelo, beáto Joánni Baptístæ, sanctis Apóstolis Petro et Paulo, ómnibus Sanctis, et tibi, pater: quia peccávi nimis cogitatióne, verbo et ópere: mea culpa, mea culpa, mea máxima culpa. Ídeo precor beátam Maríam semper Vírginem, beátum Michaélem Archángelum, beátum Joánnem Baptístam, sanctos Apóstolos Petrum et Paulum, omnes Sanctos, et te, pater, oráre pro me ad Dóminum Deum nostrum.'},
-    {p:'Misereátur nostri omnípotens Deus, et, dimíssis peccátis nostris, perdúcat nos ad vitam ætérnam. Amen.'},
-    {p:'Indulgéntiam, absolutiónem et remissiónem peccatórum nostrórum tríbuat nobis omnípotens et miséricors Dóminus. Amen.'},
+    {id:'confiteor',p:'Confíteor Deo omnipoténti, beátæ Maríæ semper Vírgini, beáto Michaéli Archángelo, beáto Joánni Baptístæ, sanctis Apóstolis Petro et Paulo, ómnibus Sanctis, et tibi, pater: quia peccávi nimis cogitatióne, verbo et ópere: mea culpa, mea culpa, mea máxima culpa. Ídeo precor beátam Maríam semper Vírginem, beátum Michaélem Archángelum, beátum Joánnem Baptístam, sanctos Apóstolos Petrum et Paulum, omnes Sanctos, et te, pater, oráre pro me ad Dóminum Deum nostrum.'},
+    {id:'misereatur',p:'Misereátur nostri omnípotens Deus, et, dimíssis peccátis nostris, perdúcat nos ad vitam ætérnam. Amen.'},
+    {id:'indulgentiam',p:'Indulgéntiam, absolutiónem et remissiónem peccatórum nostrórum tríbuat nobis omnípotens et miséricors Dóminus. Amen.'},
     {h:'Senhor, tende piedade (Kýrie)'},
-    {p:'Kýrie, eléison. Kýrie, eléison. Kýrie, eléison.\nChriste, eléison. Christe, eléison. Christe, eléison.\nKýrie, eléison. Kýrie, eléison. Kýrie, eléison.'},
+    {id:'kyrie',p:'Kýrie, eléison. Kýrie, eléison. Kýrie, eléison.\nChriste, eléison. Christe, eléison. Christe, eléison.\nKýrie, eléison. Kýrie, eléison. Kýrie, eléison.'},
     {h:'Glória'},
-    {p:'Glória in excélsis Deo. Et in terra pax homínibus bonæ voluntátis. Laudámus te. Benedícimus te. Adorámus te. Glorificámus te. Grátias ágimus tibi propter magnam glóriam tuam. Dómine Deus, Rex cæléstis, Deus Pater omnípotens. Dómine Fili unigénite, Jesu Christe. Dómine Deus, Agnus Dei, Fílius Patris. Qui tollis peccáta mundi, miserére nobis. Qui tollis peccáta mundi, súscipe deprecatiónem nostram. Qui sedes ad déxteram Patris, miserére nobis. Quóniam tu solus Sanctus. Tu solus Dóminus. Tu solus Altíssimus, Jesu Christe. Cum Sancto Spíritu, in glória Dei Patris. Amen.'},
+    {id:'gloria',p:'Glória in excélsis Deo. Et in terra pax homínibus bonæ voluntátis. Laudámus te. Benedícimus te. Adorámus te. Glorificámus te. Grátias ágimus tibi propter magnam glóriam tuam. Dómine Deus, Rex cæléstis, Deus Pater omnípotens. Dómine Fili unigénite, Jesu Christe. Dómine Deus, Agnus Dei, Fílius Patris. Qui tollis peccáta mundi, miserére nobis. Qui tollis peccáta mundi, súscipe deprecatiónem nostram. Qui sedes ad déxteram Patris, miserére nobis. Quóniam tu solus Sanctus. Tu solus Dóminus. Tu solus Altíssimus, Jesu Christe. Cum Sancto Spíritu, in glória Dei Patris. Amen.'},
     {h:'Oração do dia (Coleta)'},
     {n:'Própria de cada dia — o sacerdote reza a oração do dia e todos respondem: Amen.'}
   ]},
   {t:'Liturgia da Palavra', items:[
     {n:'As leituras próprias (1ª leitura, Salmo, 2ª leitura e Evangelho) mudam a cada dia. No plano da semana deste app, elas estão montadas neste formato.'},
     {h:'Depois das leituras'},
-    {p:'℣. Verbum Dómini. ℟. Deo grátias.'},
+    {id:'verbumdomini',p:'℣. Verbum Dómini. ℟. Deo grátias.'},
     {h:'Antes do Evangelho'},
-    {p:'℣. Dóminus vobíscum. ℟. Et cum spíritu tuo.\n℣. Sequéntia sancti Evangélii secúndum N. ℟. Glória tibi, Dómine.'},
+    {id:'anteevangelho',p:'℣. Dóminus vobíscum. ℟. Et cum spíritu tuo.\n℣. Sequéntia sancti Evangélii secúndum N. ℟. Glória tibi, Dómine.'},
     {h:'Depois do Evangelho'},
-    {p:'℣. Verbum Dómini. ℟. Laus tibi, Christe.'},
+    {id:'posevangelho',p:'℣. Verbum Dómini. ℟. Laus tibi, Christe.'},
     {h:'Profissão de fé (Credo niceno)'},
-    {p:'Credo in unum Deum, Patrem omnipoténtem, factórem cæli et terræ, visibílium ómnium et invisibílium. Et in unum Dóminum Jesum Christum, Fílium Dei unigénitum. Et ex Patre natum ante ómnia sǽcula. Deum de Deo, lumen de lúmine, Deum verum de Deo vero. Génitum, non factum, consubstantiálem Patri: per quem ómnia facta sunt. Qui propter nos hómines et propter nostram salútem descéndit de cælis. Et incarnátus est de Spíritu Sancto ex María Vírgine: et homo factus est. Crucifíxus étiam pro nobis: sub Póntio Piláto passus, et sepúltus est. Et resurréxit tértia die, secúndum Scriptúras. Et ascéndit in cælum: sedet ad déxteram Patris. Et íterum ventúrus est cum glória judicáre vivos et mórtuos: cujus regni non erit finis. Et in Spíritum Sanctum, Dóminum et vivificántem: qui ex Patre Filióque procédit. Qui cum Patre et Fílio simul adorátur et conglorificátur: qui locútus est per prophétas. Et unam sanctam cathólicam et apostólicam Ecclésiam. Confíteor unum baptísma in remissiónem peccatórum. Et exspécto resurrectiónem mortuórum. Et vitam ventúri sǽculi. Amen.'}
+    {id:'credo',p:'Credo in unum Deum, Patrem omnipoténtem, factórem cæli et terræ, visibílium ómnium et invisibílium. Et in unum Dóminum Jesum Christum, Fílium Dei unigénitum. Et ex Patre natum ante ómnia sǽcula. Deum de Deo, lumen de lúmine, Deum verum de Deo vero. Génitum, non factum, consubstantiálem Patri: per quem ómnia facta sunt. Qui propter nos hómines et propter nostram salútem descéndit de cælis. Et incarnátus est de Spíritu Sancto ex María Vírgine: et homo factus est. Crucifíxus étiam pro nobis: sub Póntio Piláto passus, et sepúltus est. Et resurréxit tértia die, secúndum Scriptúras. Et ascéndit in cælum: sedet ad déxteram Patris. Et íterum ventúrus est cum glória judicáre vivos et mórtuos: cujus regni non erit finis. Et in Spíritum Sanctum, Dóminum et vivificántem: qui ex Patre Filióque procédit. Qui cum Patre et Fílio simul adorátur et conglorificátur: qui locútus est per prophétas. Et unam sanctam cathólicam et apostólicam Ecclésiam. Confíteor unum baptísma in remissiónem peccatórum. Et exspécto resurrectiónem mortuórum. Et vitam ventúri sǽculi. Amen.'}
   ]},
   {t:'Liturgia da Eucaristia', items:[
     {h:'Orai, irmãos (Oráte, fratres)'},
-    {p:'℣. Oráte, fratres: ut meum ac vestrum sacrifícium acceptábile fiat apud Deum Patrem omnipoténtem.\n℟. Suscípiat Dóminus sacrifícium de mánibus tuis ad laudem et glóriam nóminis sui, ad utilitátem quoque nostram, totiúsque Ecclésiæ suæ sanctæ.'},
+    {id:'orate',p:'℣. Oráte, fratres: ut meum ac vestrum sacrifícium acceptábile fiat apud Deum Patrem omnipoténtem.\n℟. Suscípiat Dóminus sacrifícium de mánibus tuis ad laudem et glóriam nóminis sui, ad utilitátem quoque nostram, totiúsque Ecclésiæ suæ sanctæ.'},
     {h:'Prefácio (diálogo)'},
-    {p:'℣. Dóminus vobíscum. ℟. Et cum spíritu tuo.\n℣. Sursum corda. ℟. Habémus ad Dóminum.\n℣. Grátias agámus Dómino Deo nostro. ℟. Dignum et justum est.'},
+    {id:'prefacio',p:'℣. Dóminus vobíscum. ℟. Et cum spíritu tuo.\n℣. Sursum corda. ℟. Habémus ad Dóminum.\n℣. Grátias agámus Dómino Deo nostro. ℟. Dignum et justum est.'},
     {h:'Santo (Sanctus)'},
-    {p:'Sanctus, Sanctus, Sanctus Dóminus Deus Sábaoth. Pleni sunt cæli et terra glória tua. Hosánna in excélsis. Benedíctus qui venit in nómine Dómini. Hosánna in excélsis.'},
+    {id:'sanctus',p:'Sanctus, Sanctus, Sanctus Dóminus Deus Sábaoth. Pleni sunt cæli et terra glória tua. Hosánna in excélsis. Benedíctus qui venit in nómine Dómini. Hosánna in excélsis.'},
     {h:'Cânon Romano — Narrativa da Instituição'},
     {n:'Coração da Missa. No rito tradicional, o sacerdote reza em voz baixa; estas são as palavras da consagração.'},
-    {p:'Qui prídie quam paterétur, accépit panem in sanctas ac venerábiles manus suas, et elevátis óculis in cælum ad te Deum Patrem suum omnipoténtem, tibi grátias agens, benedíxit, fregit, dedítque discípulis suis, dicens: Accípite, et manducáte ex hoc omnes:'},
-    {p:'HOC EST ENIM CORPUS MEUM.'},
-    {p:'Símili modo postquam cœnátum est, accípiens et hunc præclárum Cálicem in sanctas ac venerábiles manus suas: item tibi grátias agens, benedíxit, dedítque discípulis suis, dicens: Accípite, et bíbite ex eo omnes:'},
-    {p:'HIC EST ENIM CALIX SÁNGUINIS MEI, NOVI ET ÆTÉRNI TESTAMÉNTI: MYSTÉRIUM FÍDEI: QUI PRO VOBIS ET PRO MULTIS EFFUNDÉTUR IN REMISSIÓNEM PECCATÓRUM.'},
-    {p:'Hæc quotiescúmque fecéritis, in mei memóriam faciétis.'},
+    {id:'quipridie',p:'Qui prídie quam paterétur, accépit panem in sanctas ac venerábiles manus suas, et elevátis óculis in cælum ad te Deum Patrem suum omnipoténtem, tibi grátias agens, benedíxit, fregit, dedítque discípulis suis, dicens: Accípite, et manducáte ex hoc omnes:'},
+    {id:'corpus',p:'HOC EST ENIM CORPUS MEUM.'},
+    {id:'similimodo',p:'Símili modo postquam cœnátum est, accípiens et hunc præclárum Cálicem in sanctas ac venerábiles manus suas: item tibi grátias agens, benedíxit, dedítque discípulis suis, dicens: Accípite, et bíbite ex eo omnes:'},
+    {id:'sanguis',p:'HIC EST ENIM CALIX SÁNGUINIS MEI, NOVI ET ÆTÉRNI TESTAMÉNTI: MYSTÉRIUM FÍDEI: QUI PRO VOBIS ET PRO MULTIS EFFUNDÉTUR IN REMISSIÓNEM PECCATÓRUM.'},
+    {id:'memoriam',p:'Hæc quotiescúmque fecéritis, in mei memóriam faciétis.'},
     {h:'Doxologia final'},
-    {p:'Per ipsum, et cum ipso, et in ipso, est tibi Deo Patri omnipoténti, in unitáte Spíritus Sancti, omnis honor et glória. Per ómnia sǽcula sæculórum. Amen.'}
+    {id:'doxologia',p:'Per ipsum, et cum ipso, et in ipso, est tibi Deo Patri omnipoténti, in unitáte Spíritus Sancti, omnis honor et glória. Per ómnia sǽcula sæculórum. Amen.'}
   ]},
   {t:'Rito da Comunhão', items:[
     {h:'Pai-Nosso (Pater Noster)'},
-    {p:'Pater noster, qui es in cælis: sanctificétur nomen tuum: advéniat regnum tuum: fiat volúntas tua, sicut in cælo, et in terra. Panem nostrum quotidiánum da nobis hódie: et dimítte nobis débita nostra, sicut et nos dimíttimus debitóribus nostris. Et ne nos indúcas in tentatiónem: sed líbera nos a malo. Amen.'},
+    {id:'pater',p:'Pater noster, qui es in cælis: sanctificétur nomen tuum: advéniat regnum tuum: fiat volúntas tua, sicut in cælo, et in terra. Panem nostrum quotidiánum da nobis hódie: et dimítte nobis débita nostra, sicut et nos dimíttimus debitóribus nostris. Et ne nos indúcas in tentatiónem: sed líbera nos a malo. Amen.'},
     {h:'Cordeiro de Deus (Agnus Dei)'},
-    {p:'Agnus Dei, qui tollis peccáta mundi, miserére nobis. Agnus Dei, qui tollis peccáta mundi, miserére nobis. Agnus Dei, qui tollis peccáta mundi, dona nobis pacem.'},
+    {id:'agnus',p:'Agnus Dei, qui tollis peccáta mundi, miserére nobis. Agnus Dei, qui tollis peccáta mundi, miserére nobis. Agnus Dei, qui tollis peccáta mundi, dona nobis pacem.'},
     {h:'Antes da Comunhão'},
-    {p:'Dómine, non sum dignus ut intres sub tectum meum: sed tantum dic verbo, et sanábitur ánima mea. (três vezes)'}
+    {id:'dignus',p:'Dómine, non sum dignus ut intres sub tectum meum: sed tantum dic verbo, et sanábitur ánima mea. (três vezes)'}
   ]},
   {t:'Ritos Finais', items:[
     {h:'Bênção'},
-    {p:'℣. Dóminus vobíscum. ℟. Et cum spíritu tuo.\nBenedícat vos omnípotens Deus, Pater, et Fílius, et Spíritus Sanctus. Amen.'},
+    {id:'bencao',p:'℣. Dóminus vobíscum. ℟. Et cum spíritu tuo.\nBenedícat vos omnípotens Deus, Pater, et Fílius, et Spíritus Sanctus. Amen.'},
     {h:'Despedida'},
-    {p:'℣. Ite, missa est. ℟. Deo grátias.'},
+    {id:'ite',p:'℣. Ite, missa est. ℟. Deo grátias.'},
     {h:'Último Evangelho'},
     {n:'No rito tradicional, encerra-se com o prólogo de São João (João 1, 1-14), "In princípio erat Verbum" — disponível no leitor do Evangelho de João, capítulo 1.'}
   ]}
@@ -1089,7 +1093,8 @@ function ordoLaView(){
     sec.items.forEach(function(it){
       if(it.h){ body+='<p class="eyebrow label ordolah">'+esc(it.h)+'</p>'; return; }
       if(it.n){ body+='<p class="note ordolan">'+esc(it.n)+'</p>'; return; }
-      body+='<p class="prayer litla ordolap">'+esc(it.p).replace(/\n/g,'<br>')+'</p>';
+      var pbtn = it.id ? '<button class="pbtn ordoaud" data-act="ordoplay" data-k="'+it.id+'" id="ordo_'+it.id+'" aria-label="Ouvir em latim">'+IC.play+'<i class="aprog"></i></button>' : '';
+      body+='<div class="ordorow">'+pbtn+'<p class="prayer litla ordolap">'+esc(it.p).replace(/\n/g,'<br>')+'</p></div>';
     });
   });
   app.innerHTML='<div class="top"><button class="exit" data-act="home" aria-label="Voltar ao início">✕</button><p class="eyebrow" style="flex:1;align-self:center">Ordinário da Missa</p></div>'+
@@ -1100,6 +1105,37 @@ function ordoLaView(){
     body+
     '<p class="litsrc">Latim: Ordo Missæ e Cânon Romano (domínio público). Conferido em fontes do rito tradicional.</p>'+
     '</div>';
+}
+/* ---------- Oração de São Bento (medalha) ----------
+   Versos da medalha de São Bento, em latim de domínio público (fonte: Ordem de
+   São Bento, archive.osb.org). Tradução em português própria. */
+var BENTO={
+  la:'Crux sacra sit mihi lux! Nunquam draco sit mihi dux! Vade retro, Satana! Nunquam suade mihi vana! Sunt mala quæ libas. Ipse venena bibas!',
+  pt:'Que a santa cruz seja a minha luz! Que o dragão jamais seja o meu guia! Retira-te, Satanás! Nunca me aconselhes coisas vãs! É mau o que me ofereces; bebe tu mesmo o teu veneno!'
+};
+function bentoView(){
+  app.innerHTML='<div class="top"><button class="exit" data-act="go-liturgia" aria-label="Voltar à Liturgia">‹</button><p class="eyebrow" style="flex:1;align-self:center">Oração de São Bento</p></div>'+
+    '<div class="scroll">'+
+    '<p class="litref eyebrow">Medalha de São Bento · versos de proteção</p>'+
+    '<h2 class="litname">Oração de São Bento</h2>'+
+    '<button class="pbtn litouvir" data-act="bentoplay" id="bentoplayBtn">'+IC.play+'<span class="pblbl">Ouvir em latim</span><i class="aprog"></i></button>'+
+    '<p class="prayer litla">'+esc(BENTO.la)+'</p>'+
+    '<div class="litrule"></div>'+
+    '<p class="eyebrow litptlbl">Português</p>'+
+    '<p class="litpt">'+esc(BENTO.pt)+'</p>'+
+    '<p class="litsrc">Latim: inscrições da medalha de São Bento (domínio público, Ordem de São Bento). Tradução própria.</p>'+
+    '</div>';
+}
+function bentoPlay(){
+  var a=lrefEl(), btn=document.getElementById('bentoplayBtn');
+  a.onwaiting=a.onplaying=a.ontimeupdate=a.onended=a.onpause=a.onerror=null;
+  if(!a.paused && a._lit==='bento'){ a.pause(); return; }
+  lbtnWire(a,btn);
+  if(btn){ btn.classList.remove('playing'); btn.classList.add('busy'); btn.style.removeProperty('--ap'); }
+  a._lit='bento';
+  a.src='audio/la/bento.mp3';
+  try{ a.playbackRate=S.vrate||1; }catch(e){}
+  a.play().catch(function(){ if(btn) btn.classList.remove('busy','playing'); });
 }
 
 /* Bios curtas e factuais de santos conhecidos (chave MM-DD). O que não estiver aqui
@@ -1761,6 +1797,17 @@ function joaoPlay(){
   try{ a.playbackRate=S.vrate||1; }catch(e){}
   a.play().catch(function(){ if(btn) btn.classList.remove('busy','playing'); });
 }
+function ordoPlay(id){
+  var a=lrefEl(), btn=document.getElementById('ordo_'+id), key='ordo_'+id;
+  a.onwaiting=a.onplaying=a.ontimeupdate=a.onended=a.onpause=a.onerror=null;
+  if(!a.paused && a._lit===key){ a.pause(); return; }
+  lbtnWire(a,btn);
+  if(btn){ btn.classList.remove('playing'); btn.classList.add('busy'); btn.style.removeProperty('--ap'); }
+  a._lit=key;
+  a.src='audio/la/ordo/'+id+'.mp3';
+  try{ a.playbackRate=S.vrate||1; }catch(e){}
+  a.play().catch(function(){ if(btn) btn.classList.remove('busy','playing'); });
+}
 /* ---------- Auto-avanço da Liturgia da Palavra (playlist da semana) ----------
    Toca em sequência 1ª leitura → Salmo → 2ª leitura → Evangelho, navegando
    para o leitor de cada trecho e tocando o áudio; ao terminar um, avança para
@@ -1873,6 +1920,7 @@ function liturgiaView(){
     '<div class="scroll">'+
     plano+
     '<button class="joaobox" data-act="go-joao"><div class="joaotxt"><p class="eyebrow planoeye">Evangelho completo</p><div class="joaoh">São João, em latim</div><p class="joadesc">Os 21 capítulos da Vulgata — ler e ouvir.</p></div><span class="joaoarrow">›</span></button>'+
+    '<button class="joaobox" data-act="go-bento"><div class="joaotxt"><p class="eyebrow planoeye">Proteção</p><div class="joaoh">Oração de São Bento</div><p class="joadesc">Os versos da medalha de São Bento, em latim e português — ler e ouvir.</p></div><span class="joaoarrow">›</span></button>'+
     '<p class="note litintro">Passagens marcantes da Bíblia em latim (Vulgata) com tradução. Toque para ler e ouvir.</p>'+
     secs+
     '</div>';
@@ -2667,10 +2715,11 @@ function learnView(){
        (hasRec?'<button class="pbtn" data-act="lmine" id="lmineBtn">'+IC.play+'<span class="pblbl">Você</span><i class="aprog"></i></button>':'')+
      '</div>'+
      '<p class="note" style="text-align:center;margin-top:10px">Ouça a referência, grave a sua voz e compare. A pronúncia é eclesiástica (de igreja).</p>'+
+     '<button class="btn ghost" data-act="lall" style="margin-top:12px">▶ Ouvir todas as frases</button>'+
    '</div>'+
    '<div class="row">'+
      '<button class="btn ghost" data-act="lprev" aria-label="Frase anterior"'+(S.li===0?' disabled':'')+'>←</button>'+
-     (S.li<n-1?'<button class="btn" data-act="lnext">Próxima frase</button>':'<button class="btn" data-act="lall">▶ Ouvir tudo</button>')+
+     '<button class="btn" data-act="lnext" aria-label="Próxima frase"'+(S.li>=n-1?' disabled':'')+'>Próxima frase →</button>'+
    '</div>';
   var sc=app.querySelector('.scroll'); if(sc) sc.scrollTop=0;
 }
@@ -3280,7 +3329,7 @@ function render(){
   applyTheme();
   applyAccent();
   document.documentElement.style.setProperty('--fs', S.fontScale||1);
-  if(S.view==='home') home(); else if(S.view==='pray'){ pray(); schedule(); } else if(S.view==='angelus') angelusView(); else if(S.view==='album') albumView(); else if(S.view==='learn') learnView(); else if(S.view==='calendar') calendarView(); else if(S.view==='settings') settingsView(); else if(S.view==='devocoes'){ if(S.showDevo) devocoesView(); else { S.view='home'; home(); } } else if(S.view==='liturgia') liturgiaView(); else if(S.view==='joao') joaoView(); else if(S.view==='ordo') ordoLaView(); else if(S.view==='historico') historicoView(); else done();
+  if(S.view==='home') home(); else if(S.view==='pray'){ pray(); schedule(); } else if(S.view==='angelus') angelusView(); else if(S.view==='album') albumView(); else if(S.view==='learn') learnView(); else if(S.view==='calendar') calendarView(); else if(S.view==='settings') settingsView(); else if(S.view==='devocoes'){ if(S.showDevo) devocoesView(); else { S.view='home'; home(); } } else if(S.view==='liturgia') liturgiaView(); else if(S.view==='joao') joaoView(); else if(S.view==='ordo') ordoLaView(); else if(S.view==='bento') bentoView(); else if(S.view==='historico') historicoView(); else done();
   app.insertAdjacentHTML('afterbegin', clockBar());
   if(NAVVIEWS[S.view]) app.insertAdjacentHTML('beforeend', navBar());
   if(SHEET) renderSheet();
@@ -3360,6 +3409,9 @@ app.addEventListener('click', function(e){
   if(a==='litplay'){ litPlay(); return; }
   if(a==='go-joao'){ joaoSel=null; S.view='joao'; RSCROLL=0; render(); return; }
   if(a==='go-ordo'){ S.view='ordo'; RSCROLL=0; render(); return; }
+  if(a==='ordoplay'){ ordoPlay(t.dataset.k); return; }
+  if(a==='go-bento'){ S.view='bento'; RSCROLL=0; render(); return; }
+  if(a==='bentoplay'){ bentoPlay(); return; }
   if(a==='missa-play'){ missaStart(); return; }
   if(a==='joao-sel'){ joaoSel=parseInt(t.dataset.k,10)||1; RSCROLL=0; render(); return; }
   if(a==='joao-back'){ joaoSel=null; RSCROLL=0; render(); return; }
