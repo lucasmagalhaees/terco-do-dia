@@ -350,7 +350,7 @@ test('Evangelho de João: abre o leitor, lê um capítulo com áudio e um só-te
   await page.locator('.navitem[aria-label="Passagens da Bíblia em latim"]').click();
   await page.locator('.joaobox', { hasText: 'São João, em latim' }).click();
   await expect(page.locator('.joaocap')).toHaveCount(21);
-  await expect(page.locator('.joadot')).toHaveCount(18);
+  await expect(page.locator('.joadot')).toHaveCount(21); // todos os capítulos com áudio
   // capítulo 1 (com áudio)
   await page.getByText('João 1', { exact: true }).click();
   await expect(page.locator('.litname')).toHaveText('Caput 1');
@@ -363,12 +363,38 @@ test('Evangelho de João: abre o leitor, lê um capítulo com áudio e um só-te
     a.load(); setTimeout(() => res(0), 5000);
   }));
   expect(dur).toBeGreaterThan(60);
-  // volta e abre o capítulo 15 (só texto, sem botão de áudio)
+  // capítulo 15 agora também tem áudio
   await page.locator('[data-act="joao-back"]').click();
   await page.getByText('João 15', { exact: true }).click();
   await expect(page.locator('.litname')).toHaveText('Caput 15');
   await expect(page.locator('.joabody')).toContainText('Ego sum vitis vera');
-  await expect(page.locator('#joaoplayBtn')).toHaveCount(0);
+  await expect(page.locator('#joaoplayBtn')).toBeVisible();
+  const dur15 = await page.evaluate(() => new Promise(res => {
+    const a = new Audio('audio/lit/joao/joao15.mp3');
+    a.addEventListener('loadedmetadata', () => res(a.duration));
+    a.addEventListener('error', () => res(-1));
+    a.load(); setTimeout(() => res(0), 5000);
+  }));
+  expect(dur15).toBeGreaterThan(30);
+});
+
+test('Atos dos Apóstolos: card na Liturgia abre os 28 capítulos com áudio', async ({ page }) => {
+  await page.goto(url);
+  await page.locator('.navitem[aria-label="Passagens da Bíblia em latim"]').click();
+  await page.locator('.joaobox', { hasText: 'Atos dos Apóstolos, em latim' }).click();
+  await expect(page.locator('.joaocap')).toHaveCount(28);
+  await expect(page.locator('.joadot')).toHaveCount(28);
+  await page.getByText('Atos 2', { exact: true }).click();
+  await expect(page.locator('.litname')).toHaveText('Caput 2');
+  await expect(page.locator('.litref')).toContainText('Actus Apostolorum');
+  await expect(page.locator('#atosplayBtn')).toBeVisible();
+  const dur = await page.evaluate(() => new Promise(res => {
+    const a = new Audio('audio/lit/atos/atos2.mp3');
+    a.addEventListener('loadedmetadata', () => res(a.duration));
+    a.addEventListener('error', () => res(-1));
+    a.load(); setTimeout(() => res(0), 5000);
+  }));
+  expect(dur).toBeGreaterThan(20);
 });
 
 test('Ordinário da Missa em latim: abre pela aba Missa e mostra o Cânon Romano', async ({ page }) => {
@@ -419,7 +445,7 @@ test('Aprender: avançar e ouvir tudo são botões distintos', async ({ page }) 
 test('auto-avanço: Tocar a Liturgia da Palavra encadeia 1ª → Salmo → 2ª → Evangelho', async ({ page }) => {
   await page.goto(url);
   await page.locator('.navitem[aria-label="Passagens da Bíblia em latim"]').click();
-  // semana 1: 1ª leitura = A Criação, Salmo = Bem-aventurado o homem justo, 2ª = Pentecostes, Evangelho = João 1
+  // semana 1: 1ª = A Criação, Salmo = Bem-aventurado o homem justo, 2ª = Atos 1, Evangelho = João 1
   await page.locator('[data-act="missa-play"]').click();
   await expect(page.locator('.litname')).toHaveText('A Criação');
   // simula o fim de cada áudio para avançar a playlist.
@@ -431,12 +457,16 @@ test('auto-avanço: Tocar a Liturgia da Palavra encadeia 1ª → Salmo → 2ª �
   await fireEnded();
   await expect(page.locator('.litname')).toHaveText('Bem-aventurado o homem justo');
   await fireEnded();
-  await expect(page.locator('.litname')).toHaveText('Pentecostes');
+  // 2ª leitura: Atos capítulo 1 (leitor de Atos)
+  await expect(page.locator('.litref')).toContainText('Actus Apostolorum');
+  await expect(page.locator('.litname')).toHaveText('Caput 1');
   await fireEnded();
-  await expect(page.locator('.litname')).toHaveText('Caput 1'); // Evangelho: João capítulo 1
+  // Evangelho: João capítulo 1 (leitor do Evangelho)
+  await expect(page.locator('.litref')).toContainText('Evangelium secundum Ioannem');
+  await expect(page.locator('.litname')).toHaveText('Caput 1');
   // fim do último: a playlist encerra e a view permanece no Evangelho
   await fireEnded();
-  await expect(page.locator('.litname')).toHaveText('Caput 1');
+  await expect(page.locator('.litref')).toContainText('Evangelium secundum Ioannem');
   const mq = await page.evaluate(() => (typeof MQ === 'undefined' ? 'undef' : MQ));
   expect(mq).toBeNull();
 });

@@ -166,6 +166,7 @@ test('plano de 1 ano (formato Missa): 52 semanas com 4 encaixes e progresso pers
   assert.strictEqual(w.WEEKS.length, 52);
   const salmos = new Set(['salmo1', 'salmo22', 'salmo50', 'salmo90', 'salmo102', 'salmo120', 'salmo129']);
   const evSet = new Set();
+  const secAtosSet = new Set();
   w.WEEKS.forEach((wk, i) => {
     assert.strictEqual(wk.n, i + 1, 'semana numerada errada');
     assert.ok(wk.t && wk.t.length > 2, 'semana sem tema');
@@ -174,14 +175,18 @@ test('plano de 1 ano (formato Missa): 52 semanas com 4 encaixes e progresso pers
     assert.ok(pri && pri.g === 'at' && !salmos.has(wk.pri), 'semana ' + wk.n + ': 1ª leitura inválida');
     // Salmo responsorial
     assert.ok(salmos.has(wk.sal), 'semana ' + wk.n + ': salmo inválido');
-    // 2ª leitura: carta ou Atos — existe no acervo
-    assert.ok(w.litById(wk.sec), 'semana ' + wk.n + ': 2ª leitura inexistente');
+    // 2ª leitura: carta (id da Liturgia) ou capítulo real de Atos ('atos:N', 1..28)
+    const an = w.secAtos(wk.sec);
+    if (an) { assert.ok(an >= 1 && an <= 28 && w.atosChap(an), 'semana ' + wk.n + ': capítulo de Atos inválido'); secAtosSet.add(an); }
+    else { assert.ok(w.litById(wk.sec), 'semana ' + wk.n + ': 2ª leitura inexistente'); }
     // Evangelho: um capítulo de João (1..21) girando a cada semana
     assert.ok(wk.ev >= 1 && wk.ev <= 21 && w.joaoChap(wk.ev), 'semana ' + wk.n + ': evangelho inválido');
     evSet.add(wk.ev);
   });
   // o Evangelho percorre todos os 21 capítulos de João ao longo do ano
   assert.strictEqual(evSet.size, 21);
+  // a 2ª leitura percorre os 28 capítulos de Atos de verdade
+  assert.strictEqual(secAtosSet.size, 28);
   // progresso: planSet/planGet via localStorage
   w.planSet(5, [1, 2, 3]);
   const ps = w.planGet();
@@ -295,11 +300,10 @@ test('Evangelho de João: 21 capítulos em latim, flags de áudio e lookup', () 
   // primeiro versículo exato (Vulgata)
   assert.strictEqual(w.JOAO[0].v[0][0], '1');
   assert.ok(w.JOAO[0].v[0][1].indexOf('In principio erat Verbum') === 0);
-  // capítulos com áudio: 1-13 e 16-20 (18); sem áudio: 14, 15, 21
+  // todos os 21 capítulos têm áudio (14, 15 e 21 foram completados)
   const comAudio = w.JOAO.filter(c => c.a === 1).map(c => c.n);
-  assert.strictEqual(comAudio.length, 18);
-  [14, 15, 21].forEach(n => assert.strictEqual(w.joaoChap(n).a, 0, 'cap ' + n + ' não deveria ter áudio'));
-  [1, 13, 16, 20].forEach(n => assert.strictEqual(w.joaoChap(n).a, 1, 'cap ' + n + ' deveria ter áudio'));
+  assert.strictEqual(comAudio.length, 21);
+  [14, 15, 21].forEach(n => assert.strictEqual(w.joaoChap(n).a, 1, 'cap ' + n + ' deveria ter áudio'));
   assert.strictEqual(w.joaoChap(99), null);
 });
 
@@ -307,22 +311,42 @@ test('Evangelho de João: leitor renderiza lista, capítulo e botão de áudio',
   const w = freshWindow();
   w.S.view = 'joao'; w.joaoSel = null; w.render();
   assert.strictEqual(w.document.querySelectorAll('.joaocap').length, 21);
-  assert.strictEqual(w.document.querySelectorAll('.joadot').length, 18); // marcador de áudio
+  assert.strictEqual(w.document.querySelectorAll('.joadot').length, 21); // todos com áudio
   // capítulo com áudio mostra botão
   w.joaoSel = 1; w.render();
   assert.ok(w.document.getElementById('joaoplayBtn'), 'cap 1 deveria ter botão de áudio');
   assert.ok(w.document.querySelector('.joabody').textContent.indexOf('In principio') >= 0);
-  // capítulo sem áudio não mostra botão
+  // capítulo 15 agora tem áudio
   w.joaoSel = 15; w.render();
-  assert.ok(!w.document.getElementById('joaoplayBtn'), 'cap 15 não deveria ter botão de áudio');
-  // cards de entrada na aba Liturgia: Evangelho e Oração de São Bento (o Ordinário virou aba própria)
+  assert.ok(w.document.getElementById('joaoplayBtn'), 'cap 15 agora deveria ter botão de áudio');
+  // cards de entrada na aba Liturgia: Evangelho, Atos e Oração de São Bento (o Ordinário virou aba própria)
   w.S.view = 'liturgia'; w.joaoSel = null; w.render();
   const boxes = [...w.document.querySelectorAll('.joaobox')].map(b => b.textContent);
-  assert.strictEqual(boxes.length, 2);
+  assert.strictEqual(boxes.length, 3);
   assert.ok(boxes.some(t => t.indexOf('São João, em latim') >= 0), 'falta o card do Evangelho');
+  assert.ok(boxes.some(t => t.indexOf('Atos dos Apóstolos, em latim') >= 0), 'falta o card de Atos');
   assert.ok(boxes.some(t => t.indexOf('Oração de São Bento') >= 0), 'falta o card de São Bento');
   // o Ordinário é acessível pela aba Missa na navbar
   assert.ok(w.navBar().indexOf('Ordinário da Missa') >= 0, 'falta a aba Missa');
+});
+
+test('Atos dos Apóstolos: 28 capítulos em latim, todos com áudio, e leitor', () => {
+  const w = freshWindow();
+  assert.strictEqual(w.ATOS.length, 28);
+  w.ATOS.forEach((ch, i) => {
+    assert.strictEqual(ch.n, i + 1, 'capítulo numerado errado');
+    assert.ok(Array.isArray(ch.v) && ch.v.length >= 1, 'capítulo sem versículos: ' + ch.n);
+    assert.strictEqual(ch.a, 1, 'cap ' + ch.n + ' deveria ter áudio');
+  });
+  assert.ok(w.ATOS[0].v[0][1].indexOf('Primum quidem sermonem') === 0, 'Atos 1,1 errado');
+  assert.strictEqual(w.atosChap(99), null);
+  // leitor: lista e capítulo
+  w.S.view = 'atos'; w.atosSel = null; w.render();
+  assert.strictEqual(w.document.querySelectorAll('.joaocap').length, 28);
+  w.atosSel = 2; w.render();
+  assert.strictEqual(w.document.querySelector('.litname').textContent, 'Caput 2');
+  assert.ok(w.document.querySelector('.litref').textContent.indexOf('Actus Apostolorum') >= 0);
+  assert.ok(w.document.getElementById('atosplayBtn'), 'cap 2 deveria ter botão de áudio');
 });
 
 test('stepStd: essencial x opcional no terço padrão', () => {
