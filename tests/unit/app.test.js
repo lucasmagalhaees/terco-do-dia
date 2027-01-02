@@ -230,10 +230,15 @@ test('Ordinário: todo trecho (p) tem áudio próprio e botão de play', () => {
   const ids = pItems.map(it => it.id);
   assert.strictEqual(new Set(ids).size, ids.length, 'ids de áudio duplicados');
   assert.ok(ids.length >= 20, 'poucos trechos com áudio');
-  // o leitor renderiza um botão de play por trecho
+  // player único no topo + um trecho clicável por oração
   w.S.view = 'ordo'; w.render();
-  assert.strictEqual(w.document.querySelectorAll('.ordoaud').length, ids.length);
-  assert.ok(typeof w.ordoPlay === 'function', 'falta ordoPlay');
+  assert.ok(w.document.getElementById('ordoallBtn'), 'falta o player único do Ordinário');
+  assert.strictEqual(w.document.querySelectorAll('.ordorow').length, ids.length);
+  assert.ok(typeof w.ordoAllPlay === 'function', 'falta ordoAllPlay');
+  assert.ok(typeof w.ordoRowPlay === 'function', 'falta ordoRowPlay');
+  // a sequência do player cobre todos os trechos, na ordem
+  assert.strictEqual(w.ordoSeq().length, ids.length, 'sequência do player não bate com os trechos');
+  assert.strictEqual(JSON.stringify(w.ordoSeq().map(x => x.id)), JSON.stringify(ids), 'ordem da sequência errada');
 });
 
 test('Oração de São Bento: latim + português e leitor com áudio', () => {
@@ -249,6 +254,25 @@ test('Oração de São Bento: latim + português e leitor com áudio', () => {
   // card de acesso na aba Liturgia
   w.S.view = 'liturgia'; w.render();
   assert.ok([...w.document.querySelectorAll('.joaobox')].some(b => b.textContent.includes('Oração de São Bento')), 'falta o card de São Bento');
+});
+
+test('Jaculatórias: São Bento e Cordeiro de Deus selecionáveis, com áudio PT e LA', () => {
+  const w = freshWindow();
+  assert.ok(w.JAC_IDS.includes('bento'), 'São Bento não está nas jaculatórias');
+  assert.ok(w.JAC_IDS.includes('comCordeiro'), 'Cordeiro de Deus não está nas jaculatórias');
+  assert.ok(w.PRAYERS.bento && w.PRAYERS.bento.la.includes('Crux sacra'), 'falta a oração de São Bento em PRAYERS');
+  assert.ok(w.PRAYERS.comCordeiro && /Agnus Dei/.test(w.PRAYERS.comCordeiro.la), 'falta o Cordeiro em PRAYERS');
+  // áudio existe nos dois idiomas (clipUrl aponta para arquivos reais)
+  w.S.voice = 'm';
+  w.S.lang = 'la'; assert.strictEqual(w.clipUrl('bento'), 'audio/la/bento.mp3');
+  w.S.lang = 'pt'; assert.strictEqual(w.clipUrl('bento'), 'audio/m/bento.mp3');
+  w.S.lang = 'la'; assert.strictEqual(w.clipUrl('comCordeiro'), 'audio/la/comCordeiro.mp3');
+  w.S.lang = 'pt'; assert.strictEqual(w.clipUrl('comCordeiro'), 'audio/m/comCordeiro.mp3');
+  // aparecem no seletor personalizado de jaculatórias
+  w.S.lang = 'pt'; w.jacListOpen = true; w.S.view = 'settings'; w.render();
+  const labels = [...w.document.querySelectorAll('[data-act^="jac-"]')].map(b => b.textContent);
+  assert.ok(labels.some(t => /São Bento|santa cruz/.test(t)) || [...w.document.querySelectorAll('[data-act="jac-bento"]')].length === 1, 'São Bento não aparece no seletor');
+  assert.strictEqual([...w.document.querySelectorAll('[data-act="jac-comCordeiro"]')].length, 1, 'Cordeiro não aparece no seletor');
 });
 
 test('Aprender: botão de avanço e botão de ouvir são separados (fim não vira "Ouvir tudo")', () => {

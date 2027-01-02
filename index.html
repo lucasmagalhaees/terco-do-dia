@@ -300,10 +300,16 @@ h2{font-size:clamp(1.35rem,5.5vw,1.7rem);line-height:1.2}
 .ordolah{margin:16px 0 4px}
 .ordolan{font-style:italic;margin:6px 0}
 .ordolap{font-size:1.02rem;margin:0}
-.ordorow{display:flex;align-items:flex-start;gap:12px;margin:0 0 14px}
+.ordoplayer{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0 10px;margin:0 0 4px}
+.ordoall{width:100%}
+.ordorow{display:flex;align-items:flex-start;gap:10px;margin:0 0 12px;padding:8px 10px;border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .18s ease}
+.ordorow:hover{background:var(--line)}
+.ordorow:active{transform:scale(.99)}
 .ordorow .ordolap{flex:1;min-width:0}
-.ordoaud{flex:0 0 44px;width:44px;min-height:44px;padding:0;margin-top:2px}
-.ordoaud svg{width:15px;height:15px}
+.ordodot{flex:0 0 7px;width:7px;height:7px;border-radius:50%;margin-top:9px;background:var(--line);transition:background .18s ease,transform .18s ease}
+.ordorow.ordoplaying{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.ordorow.ordoplaying .ordodot{background:var(--accent);transform:scale(1.5)}
+.ordorow.ordoplaying .ordolap{color:var(--accent)}
 .planolist{margin-top:12px;display:flex;flex-direction:column;gap:4px;max-height:320px;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .planowk{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:none;border-radius:10px;padding:8px 10px;cursor:pointer;color:var(--ink)}
 .planowk:hover{background:var(--line)}
@@ -664,7 +670,12 @@ Object.assign(PRAYERS, {
   jacMiguelArc:{ name:{pt:'Jaculatória',la:'Iaculatoria'}, pt:'São Miguel Arcanjo, protegei-nos no combate.', la:'Sancte Michael Archangele, defende nos in proelio.' },
   jacJesusManso:{ name:{pt:'Jaculatória',la:'Iaculatoria'}, pt:'Ó Jesus, manso e humilde de coração, fazei o nosso coração semelhante ao vosso.', la:'Cor Iesu, mitis et humilis corde, fac cor nostrum secundum cor tuum.' }
 });
-var JAC_IDS=['jacMariaConceb','jacJoseCast','jacMiguelArc','jacJesusManso','jacConfio','jacMiseric','jacSCJ','jacICM','jacJMJ','jacAgonia','jacLouvado','jacFe','jacDavi','jacSangue','jacRosario','jacFatima','jacDoceCor','jacEucar','jacAnjo','jacMaeConf','jacVindeJ','jacReino','jacEspirito','jacVirgem','jacReiMiseric','jacMisericMundo','jacPedroPaulo','jacJoao','jacAndre','jacTiago','jacTome','jacJorge','jacBarbara','jacCristovao','jacBras','jacCatarina','jacSagFamilia','jacBoaMorte','jacMaeAgonizantes'];
+/* São Bento como jaculatória (texto da medalha). Cordeiro de Deus reusa o id
+   comCordeiro, que já tem áudio PT e LA. */
+Object.assign(PRAYERS, {
+  bento:{ name:{pt:'Oração de São Bento',la:'Versus S. Benedicti'}, pt:'Que a santa cruz seja a minha luz! Que o dragão jamais seja o meu guia! Retira-te, Satanás! Nunca me aconselhes coisas vãs! É mau o que me ofereces; bebe tu mesmo o teu veneno!', la:'Crux sacra sit mihi lux! Nunquam draco sit mihi dux! Vade retro, Satana! Nunquam suade mihi vana! Sunt mala quæ libas. Ipse venena bibas!' }
+});
+var JAC_IDS=['jacMariaConceb','jacJoseCast','jacMiguelArc','jacJesusManso','jacConfio','jacMiseric','jacSCJ','jacICM','jacJMJ','jacAgonia','jacLouvado','jacFe','jacDavi','jacSangue','jacRosario','jacFatima','jacDoceCor','jacEucar','jacAnjo','jacMaeConf','jacVindeJ','jacReino','jacEspirito','jacVirgem','jacReiMiseric','jacMisericMundo','jacPedroPaulo','jacJoao','jacAndre','jacTiago','jacTome','jacJorge','jacBarbara','jacCristovao','jacBras','jacCatarina','jacSagFamilia','jacBoaMorte','jacMaeAgonizantes','comCordeiro','bento'];
 var JAC_KITS=[
   {id:'invoc', name:'Invocações', ids:['jacMariaConceb','jacJoseCast','jacMiguelArc','jacJesusManso','jacICM']},
   {id:'jesus', name:'A Jesus', ids:['jacConfio','jacSCJ','jacMiseric','jacEucar','jacReino']},
@@ -1093,18 +1104,19 @@ function ordoLaView(){
     sec.items.forEach(function(it){
       if(it.h){ body+='<p class="eyebrow label ordolah">'+esc(it.h)+'</p>'; return; }
       if(it.n){ body+='<p class="note ordolan">'+esc(it.n)+'</p>'; return; }
-      var pbtn = it.id ? '<button class="pbtn ordoaud" data-act="ordoplay" data-k="'+it.id+'" id="ordo_'+it.id+'" aria-label="Ouvir em latim">'+IC.play+'<i class="aprog"></i></button>' : '';
-      body+='<div class="ordorow">'+pbtn+'<p class="prayer litla ordolap">'+esc(it.p).replace(/\n/g,'<br>')+'</p></div>';
+      body+='<div class="ordorow" id="ordorow_'+it.id+'" data-act="ordorowplay" data-k="'+it.id+'" role="button" tabindex="0" aria-label="Tocar este trecho em latim"><span class="ordodot" aria-hidden="true"></span><p class="prayer litla ordolap">'+esc(it.p).replace(/\n/g,'<br>')+'</p></div>';
     });
   });
   app.innerHTML='<div class="top"><button class="exit" data-act="home" aria-label="Voltar ao início">✕</button><p class="eyebrow" style="flex:1;align-self:center">Ordinário da Missa</p></div>'+
     '<div class="scroll">'+
     '<p class="litref eyebrow">Ordo Missæ · latim</p>'+
     '<h2 class="litname">Ordinário da Missa</h2>'+
-    '<p class="note litintro">As partes fixas da Missa em latim de domínio público (Missal tradicional, textos pré-1964). As leituras e orações próprias mudam a cada dia. Os títulos e rubricas em português são apenas indicações.</p>'+
+    '<div class="ordoplayer"><button class="pbtn ordoall" data-act="ordoall" id="ordoallBtn" aria-label="Ouvir a Missa inteira em latim">'+IC.play+'<span class="pblbl" id="ordoallLbl">Ouvir a Missa inteira</span><i class="aprog"></i></button></div>'+
+    '<p class="note litintro">As partes fixas da Missa em latim de domínio público (Missal tradicional, textos pré-1964). Toque no player pra ouvir tudo em sequência, ou num trecho pra ouvir só ele. As leituras e orações próprias mudam a cada dia.</p>'+
     body+
     '<p class="litsrc">Latim: Ordo Missæ e Cânon Romano (domínio público). Conferido em fontes do rito tradicional.</p>'+
     '</div>';
+  ordoReapply();
 }
 /* ---------- Oração de São Bento (medalha) ----------
    Versos da medalha de São Bento, em latim de domínio público (fonte: Ordem de
@@ -1798,17 +1810,37 @@ function joaoPlay(){
   try{ a.playbackRate=S.vrate||1; }catch(e){}
   a.play().catch(function(){ if(btn) btn.classList.remove('busy','playing'); });
 }
-function ordoPlay(id){
-  var a=lrefEl(), btn=document.getElementById('ordo_'+id), key='ordo_'+id;
-  a.onwaiting=a.onplaying=a.ontimeupdate=a.onended=a.onpause=a.onerror=null;
-  if(!a.paused && a._lit===key){ a.pause(); return; }
-  lbtnWire(a,btn);
-  if(btn){ btn.classList.remove('playing'); btn.classList.add('busy'); btn.style.removeProperty('--ap'); }
-  a._lit=key;
-  a.src='audio/la/ordo/'+id+'.mp3';
-  try{ a.playbackRate=S.vrate||1; }catch(e){}
-  a.play().catch(function(){ if(btn) btn.classList.remove('busy','playing'); });
+/* ---------- Player único do Ordinário (toca os trechos em sequência) ---------- */
+var ORDO_SEQ=null, OQ=null;
+function ordoSeq(){ if(ORDO_SEQ) return ORDO_SEQ; ORDO_SEQ=[]; ORDOLA.forEach(function(sec){ var lh=''; sec.items.forEach(function(it){ if(it.h){ lh=it.h; return; } if(it.id) ORDO_SEQ.push({id:it.id, sec:sec.t, h:lh}); }); }); return ORDO_SEQ; }
+function ordoIdx(id){ var s=ordoSeq(); for(var i=0;i<s.length;i++){ if(s[i].id===id) return i; } return -1; }
+function ordoHiCurrent(i){ var s=ordoSeq(); for(var k=0;k<s.length;k++){ var r=document.getElementById('ordorow_'+s[k].id); if(r) r.classList.toggle('ordoplaying', k===i); } if(i>=0){ var cur=document.getElementById('ordorow_'+s[i].id); if(cur&&cur.scrollIntoView){ try{ cur.scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} } } }
+function ordoSetLbl(item){ var l=document.getElementById('ordoallLbl'); if(l) l.textContent = item ? item.h : 'Ouvir a Missa inteira'; }
+function ordoBind(btn){ var a=lrefEl();
+  a.onwaiting=function(){ if(btn) btn.classList.add('busy'); };
+  a.onplaying=function(){ if(btn){ btn.classList.remove('busy'); btn.classList.add('playing'); btnIcon(btn,'pause'); } };
+  a.ontimeupdate=function(){ if(btn&&a.duration) btn.style.setProperty('--ap',(a.currentTime/a.duration*100)+'%'); };
+  a.onpause=function(){ if(btn){ btn.classList.remove('busy','playing'); btn.style.removeProperty('--ap'); btnIcon(btn,'play'); } };
+  a.onerror=function(){ if(btn){ btn.classList.remove('busy','playing'); btn.style.removeProperty('--ap'); btnIcon(btn,'play'); } };
+  a.onended=function(){ if(S.view!=='ordo'){ OQ=null; return; } if(OQ&&OQ.on){ OQ.idx++; ordoSeqPlay(OQ.idx); } };
 }
+function ordoSeqPlay(i){
+  var seq=ordoSeq();
+  if(i<0||i>=seq.length){ OQ=null; ordoHiCurrent(-1); ordoSetLbl(null); var b0=document.getElementById('ordoallBtn'); if(b0){ b0.classList.remove('busy','playing'); b0.style.removeProperty('--ap'); btnIcon(b0,'play'); } return; }
+  OQ={idx:i,on:true};
+  var item=seq[i], a=lrefEl(), btn=document.getElementById('ordoallBtn');
+  a.onwaiting=a.onplaying=a.ontimeupdate=a.onended=a.onpause=a.onerror=null;
+  ordoBind(btn);
+  if(btn){ btn.classList.remove('playing'); btn.classList.add('busy'); btn.style.removeProperty('--ap'); }
+  a._lit='ordoseq_'+item.id;
+  a.src='audio/la/ordo/'+item.id+'.mp3';
+  try{ a.playbackRate=S.vrate||1; }catch(e){}
+  ordoHiCurrent(i); ordoSetLbl(item);
+  a.play().catch(function(){ if(btn){ btn.classList.remove('busy','playing'); btnIcon(btn,'play'); } });
+}
+function ordoAllPlay(){ var a=lrefEl(); if(!a.paused && a._lit && a._lit.indexOf('ordoseq')===0){ a.pause(); return; } if(!OQ||!OQ.on) OQ={idx:0,on:true}; ordoSeqPlay(OQ.idx); }
+function ordoRowPlay(id){ var i=ordoIdx(id); if(i>=0) ordoSeqPlay(i); }
+function ordoReapply(){ if(!OQ||!OQ.on) return; var a=lrefEl(); if(!(a._lit&&a._lit.indexOf('ordoseq')===0)) return; var btn=document.getElementById('ordoallBtn'); ordoBind(btn); ordoHiCurrent(OQ.idx); var seq=ordoSeq(); ordoSetLbl(seq[OQ.idx]); if(btn && !a.paused){ btn.classList.remove('busy'); btn.classList.add('playing'); btnIcon(btn,'pause'); } }
 /* ---------- Auto-avanço da Liturgia da Palavra (playlist da semana) ----------
    Toca em sequência 1ª leitura → Salmo → 2ª leitura → Evangelho, navegando
    para o leitor de cada trecho e tocando o áudio; ao terminar um, avança para
@@ -2689,10 +2721,11 @@ var LEARN={
 var LAUD=null, MR=null, RECURL={}, recActive=false;
 function learnClip(set,i){ return (LEARN[set]&&LEARN[set].whole) ? 'audio/la/'+set+'.mp3' : 'audio/la/learn/'+set+'/'+i+'.mp3'; }
 function lrefEl(){ if(!LAUD){ LAUD=new Audio(); LAUD.preload='auto'; LAUD.setAttribute('playsinline',''); } return LAUD; }
+function btnIcon(btn,name){ if(!btn) return; var s=btn.querySelector('svg'); if(!s) return; var t=document.createElement('span'); t.innerHTML=IC[name]||''; var ns=t.firstChild; if(ns) s.parentNode.replaceChild(ns,s); }
 function lbtnWire(a,btn){ if(!btn) return;
-  function clr(){ btn.classList.remove('busy','playing'); btn.style.removeProperty('--ap'); }
+  function clr(){ btn.classList.remove('busy','playing'); btn.style.removeProperty('--ap'); btnIcon(btn,'play'); }
   a.onwaiting=function(){ btn.classList.add('busy'); };
-  a.onplaying=function(){ btn.classList.remove('busy'); btn.classList.add('playing'); };
+  a.onplaying=function(){ btn.classList.remove('busy'); btn.classList.add('playing'); btnIcon(btn,'pause'); };
   a.ontimeupdate=function(){ if(a.duration) btn.style.setProperty('--ap',(a.currentTime/a.duration*100)+'%'); };
   a.onended=clr; a.onpause=clr; a.onerror=clr;
 }
@@ -2938,7 +2971,7 @@ function settingsView(){
     '<div class="stack">'+ JAC_KITS.map(function(kit){ var on=jacSameSel(S.jacs,kit.ids); var auto=(!S.jacs.length && kit.id===JAC_DEFAULT); return '<button class="btn ghost'+(on||auto?' on':'')+'" data-act="jackit-'+kit.id+'">'+kit.name+': '+(on?'fixado':auto?'padrão':'usar')+'</button>'; }).join('')+
       '<button class="btn ghost'+((S.jacs.length&&!JAC_KITS.some(function(k){return jacSameSel(S.jacs,k.ids);}))?' on':'')+'" data-act="jac-toggle-list">Personalizado'+(S.jacs.length?' ('+S.jacs.length+')':'')+' '+(jacListOpen?'▲':'▼')+'</button>'+
     '</div>'+
-    (jacListOpen ? '<div class="stack" style="margin-top:6px">'+ JAC_IDS.map(function(id){ var pos=S.jacs.indexOf(id), on=pos>=0; return '<button class="btn ghost'+(on?' on':'')+'" data-act="jac-'+id+'">'+PRAYERS[id].pt+(on?' → '+(pos+1)+'ª dezena':'')+'</button>'; }).join('')+
+    (jacListOpen ? '<div class="stack" style="margin-top:6px">'+ JAC_IDS.map(function(id){ var pos=S.jacs.indexOf(id), on=pos>=0; return '<button class="btn ghost'+(on?' on':'')+'" data-act="jac-'+id+'">'+PRAYERS[id].pt.replace(/<br>/g,' ')+(on?' → '+(pos+1)+'ª dezena':'')+'</button>'; }).join('')+
       (S.jacs.length?'<button class="btn ghost" data-act="jac-clear">Limpar seleção</button>':'')+'</div>'+
       '<p class="note" style="margin:6px 0 0;font-size:.85rem">Marque até 5 — entram na ordem da lista, uma ao fim de cada dezena (depois do "Ó meu Jesus").</p>' : '')+
     '<p class="eyebrow label">Orações finais (depois do terço)</p>'+
@@ -3458,7 +3491,8 @@ app.addEventListener('click', function(e){
   if(a==='litplay'){ litPlay(); return; }
   if(a==='go-joao'){ joaoSel=null; S.view='joao'; RSCROLL=0; render(); return; }
   if(a==='go-ordo'){ S.view='ordo'; RSCROLL=0; render(); return; }
-  if(a==='ordoplay'){ ordoPlay(t.dataset.k); return; }
+  if(a==='ordoall'){ ordoAllPlay(); return; }
+  if(a==='ordorowplay'){ ordoRowPlay(t.dataset.k); return; }
   if(a==='go-bento'){ S.view='bento'; RSCROLL=0; render(); return; }
   if(a==='bentoplay'){ bentoPlay(); return; }
   if(a==='missa-play'){ missaStart(); return; }
