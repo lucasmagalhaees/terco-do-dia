@@ -487,3 +487,21 @@ test('reza: swipe para a esquerda avança a oração', async ({ page }) => {
   expect(r.afterLeft).toBe(r.before + 1); // swipe ← avança
   expect(r.afterRight).toBe(r.before);    // swipe → volta
 });
+
+test('jaculatórias: selecionar uma não joga o scroll pro topo', async ({ page }) => {
+  await page.goto(url);
+  await page.getByRole('button', { name: 'Ajustes' }).click();
+  // abre a lista personalizada de jaculatórias
+  await page.getByRole('button', { name: /^Personalizado/ }).click();
+  await page.locator('[data-act="jac-comCordeiro"]').waitFor();
+  // rola a tela de ajustes para baixo
+  await page.locator('.scroll').evaluate(el => { el.scrollTop = 400; });
+  const before = await page.locator('.scroll').evaluate(el => el.scrollTop);
+  expect(before).toBeGreaterThan(100);
+  // dispara o clique pelo DOM (sem o auto-scroll que o Playwright faz ao clicar)
+  await page.evaluate(() => document.querySelector('[data-act="jac-comCordeiro"]').click());
+  await page.waitForTimeout(150);
+  const after = await page.locator('.scroll').evaluate(el => el.scrollTop);
+  // o bug era voltar pro topo (scrollTop 0); agora mantém a posição
+  expect(Math.abs(after - before)).toBeLessThan(60);
+});

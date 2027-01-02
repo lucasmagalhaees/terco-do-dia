@@ -3115,6 +3115,8 @@ function pray(){
   var sc=app.querySelector('.scroll'); if(sc) sc.scrollTop=0;
   if(!S.devo) mountRosary();   /* o rosário virtual é só do terço */
 }
+/* Re-renderiza os Ajustes sem perder a posição de scroll (ex.: selecionar jaculatória). */
+function settingsKeep(){ var s0=app.querySelector('.scroll'), y=s0?s0.scrollTop:0; settingsView(); var s1=app.querySelector('.scroll'); if(s1){ s1.scrollTop=y; requestAnimationFrame(function(){ var s=app.querySelector('.scroll'); if(s) s.scrollTop=y; }); } }
 
 /* ---------- Terço virtual ---------- */
 var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -3515,10 +3517,10 @@ app.addEventListener('click', function(e){
   if(a==='tg-trindade'){ S.finals.trindade=!S.finals.trindade; save(); settingsView(); return; }
   if(a==='tg-devo'){ S.showDevo=!S.showDevo; if(!S.showDevo && S.view==='devocoes') S.view='home'; save(); settingsView(); return; }
   if(a==='tg-purglonga'){ S.finals.purgLonga=!S.finals.purgLonga; save(); settingsView(); return; }
-  if(a.indexOf('jackit-')===0){ var kid=a.slice(7); var kit=JAC_KITS.filter(function(k){ return k.id===kid; })[0]; if(kit){ S.jacs = jacSameSel(S.jacs,kit.ids) ? [] : kit.ids.slice(); save(); settingsView(); } return; }
-  if(a==='jac-toggle-list'){ jacListOpen=!jacListOpen; settingsView(); return; }
-  if(a==='jac-clear'){ S.jacs=[]; save(); settingsView(); return; }
-  if(a.indexOf('jac-')===0){ var jid=a.slice(4); var ji=S.jacs.indexOf(jid); if(ji>=0){ S.jacs.splice(ji,1); } else if(S.jacs.length<5){ S.jacs.push(jid); S.jacs.sort(function(x,y){ return JAC_IDS.indexOf(x)-JAC_IDS.indexOf(y); }); } save(); settingsView(); return; }
+  if(a.indexOf('jackit-')===0){ var kid=a.slice(7); var kit=JAC_KITS.filter(function(k){ return k.id===kid; })[0]; if(kit){ S.jacs = jacSameSel(S.jacs,kit.ids) ? [] : kit.ids.slice(); save(); settingsKeep(); } return; }
+  if(a==='jac-toggle-list'){ jacListOpen=!jacListOpen; settingsKeep(); return; }
+  if(a==='jac-clear'){ S.jacs=[]; save(); settingsKeep(); return; }
+  if(a.indexOf('jac-')===0){ var jid=a.slice(4); var ji=S.jacs.indexOf(jid); if(ji>=0){ S.jacs.splice(ji,1); } else if(S.jacs.length<5){ S.jacs.push(jid); S.jacs.sort(function(x,y){ return JAC_IDS.indexOf(x)-JAC_IDS.indexOf(y); }); } save(); settingsKeep(); return; }
   if(a==='tg-patricio'){ S.finals.patricio=!S.finals.patricio; save(); settingsView(); return; }
   if(a==='tg-family'){ S.family=!S.family; save(); settingsView(); return; }
   if(a==='tg-haptic'){ S.haptic=!S.haptic; save(); if(S.haptic && navigator.vibrate){ try{ navigator.vibrate(12); }catch(e){} } settingsView(); return; }
