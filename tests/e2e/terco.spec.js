@@ -404,8 +404,9 @@ test('Ordinário da Missa em latim: abre pela aba Missa e mostra o Cânon Romano
   await expect(page.locator('.ordosec', { hasText: 'Liturgia da Eucaristia' })).toHaveCount(1);
   await expect(page.locator('.ordolap', { hasText: 'HOC EST ENIM CORPUS MEUM' })).toHaveCount(1);
   await expect(page.locator('.ordolap', { hasText: 'Confíteor Deo omnipoténti' })).toHaveCount(1);
-  // cada trecho tem botão de áudio próprio e o mp3 do Confíteor existe
-  await expect(page.locator('.ordoaud')).toHaveCount(24);
+  // player único no topo + trechos clicáveis; o mp3 do Confíteor existe
+  await expect(page.locator('#ordoallBtn')).toBeVisible();
+  await expect(page.locator('.ordorow')).toHaveCount(24);
   const dur = await page.evaluate(() => new Promise(res => {
     const a = new Audio('audio/la/ordo/confiteor.mp3');
     a.addEventListener('loadedmetadata', () => res(a.duration));
