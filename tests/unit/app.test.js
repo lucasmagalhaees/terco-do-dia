@@ -269,14 +269,17 @@ test('Jaculatórias: São Bento e Cordeiro de Deus selecionáveis, com áudio PT
   w.S.lang = 'la'; assert.strictEqual(w.clipUrl('comCordeiro'), 'audio/la/comCordeiro.mp3');
   w.S.lang = 'pt'; assert.strictEqual(w.clipUrl('comCordeiro'), 'audio/m/comCordeiro.mp3');
   // trechos da Missa como jaculatória (texto enxuto + áudio PT e LA próprios)
-  ['jacPaz','jacDigno'].forEach(id => {
+  ['jacPaz','jacDigno','jacVida'].forEach(id => {
     assert.ok(w.JAC_IDS.includes(id), id + ' não está nas jaculatórias');
     assert.ok(w.PRAYERS[id] && w.PRAYERS[id].pt && w.PRAYERS[id].la, 'falta ' + id + ' em PRAYERS');
     w.S.lang = 'la'; assert.strictEqual(w.clipUrl(id), 'audio/la/' + id + '.mp3');
     w.S.lang = 'pt'; assert.strictEqual(w.clipUrl(id), 'audio/m/' + id + '.mp3');
   });
+  // "paz e a unidade" com a abertura (dissestes aos Apóstolos) e o fecho
+  assert.ok(/dissestes aos vossos Apóstolos/.test(w.PRAYERS.jacPaz.pt), 'falta a abertura da paz');
   assert.ok(w.PRAYERS.jacPaz.pt.includes('a paz e a unidade'), 'paz/unidade incompleto');
   assert.ok(/não sou digno/.test(w.PRAYERS.jacDigno.pt), 'não sou digno errado');
+  assert.ok(/vida eterna/.test(w.PRAYERS.jacVida.pt), 'palavras de vida eterna erradas');
   // aparecem no seletor personalizado de jaculatórias
   w.S.lang = 'pt'; w.jacListOpen = true; w.S.view = 'settings'; w.render();
   const labels = [...w.document.querySelectorAll('[data-act^="jac-"]')].map(b => b.textContent);
